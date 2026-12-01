@@ -21,11 +21,10 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from src import config
-from src.config import EMBEDDING_MODEL, NVIDIA_PROCESSED_DIR
+from src.config import CHUNKS_PATH, EMBEDDING_MODEL, PROCESSED_DATA_DIR
 
-CHUNKS_PATH = NVIDIA_PROCESSED_DIR / "chunks.json"
-INDEX_PATH = NVIDIA_PROCESSED_DIR / "vector.index"
-META_PATH = NVIDIA_PROCESSED_DIR / "vector.index.meta.json"
+INDEX_PATH = PROCESSED_DATA_DIR / "vector.index"
+META_PATH = PROCESSED_DATA_DIR / "vector.index.meta.json"
 
 QUERY_PREFIX = getattr(config, "EMBEDDING_QUERY_PREFIX", "")
 

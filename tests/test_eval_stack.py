@@ -98,7 +98,7 @@ def test_split_table_small_table_untouched():
 # ---------------------------------------------------------------- retrieval
 def make_chunks():
     def c(i, fy, form, text, section="Item 7. MD&A"):
-        return {"chunk_id": f"c{i}", "fiscal_year": fy, "filing_type": form, "fiscal_period": "FY",
+        return {"chunk_id": f"c{i}", "ticker": "NVDA", "company": "NVIDIA", "fiscal_year": fy, "filing_type": form, "fiscal_period": "FY",
                 "section": section, "chunk_type": "text", "text": text,
                 "search_text": f"NVIDIA {form} FY{fy} | {section}\n{text}"}
     return [
@@ -257,7 +257,7 @@ def fake_facts():
 
 
 def test_xbrl_question_generation():
-    qs = build_questions(fake_facts(), n_years=2)
+    qs = build_questions(fake_facts(), "NVDA")
     by_text = {q["question"]: q for q in qs}
     rev = by_text["What was NVIDIA's total revenue in fiscal 2025?"]
     assert rev["gold_numeric"]["value"] == 130497 and rev["gold_evidence_snippets"] == ["130,497"]

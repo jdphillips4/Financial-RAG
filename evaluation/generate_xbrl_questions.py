@@ -3,12 +3,12 @@
 Why: ground truth that comes from the SEC's structured data is independent of both the
 retriever and the LLM - exactly what a reviewer means by "independently validated".
 
-    python -m evaluation.generate_xbrl_questions --years 4 --out evaluation/questions_xbrl.json
-    python -m evaluation.generate_xbrl_questions --years 4 --merge        # append into questions.json
-    python -m evaluation.generate_xbrl_questions --from-file companyfacts.json   # offline
+    python -m evaluation.generate_xbrl_questions --merge                      # all six companies
+    python -m evaluation.generate_xbrl_questions --tickers QCOM,NVDA --merge
+    python -m evaluation.generate_xbrl_questions --from-dir facts/ --out q.json   # offline: facts/QCOM.json ...
 
 Produces two categories:
-  reported_fact  - "What was NVIDIA's <metric> in fiscal <year>?"
+  reported_fact  - "What was <Company>'s <metric> in fiscal <year>?"
   calculation    - YoY growth %, gross margin %, operating margin %
 
 Each question carries the formatted figure as a gold evidence snippet (e.g. "130,497"),
@@ -20,7 +20,8 @@ import json
 from datetime import date
 
 from evaluation.common import QUESTIONS_PATH
-from src.ingestion.chunk_documents import fiscal_info
+from src.config import COMPANIES, DEFAULT_TICKERS
+from src.ingestion.fiscal import fiscal_info
 
 COMPANYFACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 
@@ -36,17 +37,20 @@ METRICS = [
 ]
 
 
-def fetch_companyfacts():
+def fetch_companyfacts(ticker):
+    import time
+
     import requests
 
-    from src.config import NVIDIA_CIK, SEC_HEADERS
+    from src.config import SEC_HEADERS
 
-    resp = requests.get(COMPANYFACTS_URL.format(cik=NVIDIA_CIK), headers=SEC_HEADERS, timeout=60)
+    time.sleep(0.2)
+    resp = requests.get(COMPANYFACTS_URL.format(cik=COMPANIES[ticker]["cik"]), headers=SEC_HEADERS, timeout=60)
     resp.raise_for_status()
     return resp.json()
 
 
-def annual_values(facts, concepts, unit):
+def annual_values(facts, concepts, unit, ticker="NVDA"):
     """{fiscal_year: value} from 10-K full-year facts (latest filing wins on restatement)."""
     gaap = facts.get("facts", {}).get("us-gaap", {})
     for concept in concepts:
@@ -60,7 +64,7 @@ def annual_values(facts, concepts, unit):
             days = (date.fromisoformat(e["end"]) - date.fromisoformat(e["start"])).days
             if not 350 <= days <= 380:
                 continue
-            fy, _ = fiscal_info(e["end"], "10-K")
+            fy, _ = fiscal_info(e["end"], "10-K", ticker)
             if fy not in best or e["filed"] > best[fy]["filed"]:
                 best[fy] = e
         if best:
@@ -68,34 +72,38 @@ def annual_values(facts, concepts, unit):
     return {}, None
 
 
-def fmt(key, value):
-    return f"{value:.2f}" if key == "diluted_eps" else f"{value / 1e6:,.0f}"
+def fmt(key, value, ticker="NVDA"):
+    """The figure as printed in the filing's table (Adobe reports in thousands, the rest in millions)."""
+    if key == "diluted_eps":
+        return f"{value:.2f}"
+    return f"{value / (1e3 if COMPANIES[ticker]['units'] == 'thousands' else 1e6):,.0f}"
 
 
-def sources_for(fy, years=3):
-    """10-Ks that contain fiscal year `fy` (an income statement spans three years)."""
-    return [{"filing_type": "10-K", "fiscal_year": fy + i} for i in range(years)]
+def sources_for(ticker, fy, years=3):
+    """10-Ks that contain fiscal year `fy` (an income statement spans three years) and are in the corpus."""
+    have = set(COMPANIES[ticker]["fy_wanted"])
+    return [{"ticker": ticker, "filing_type": "10-K", "fiscal_year": fy + i} for i in range(years) if fy + i in have]
 
 
-def build_questions(facts, n_years):
+def build_questions(facts, ticker="NVDA", start_id=1):
+    name = COMPANIES[ticker]["short"]
+    years = COMPANIES[ticker]["xbrl_fys"]
     values = {}
     for key, label, concepts, unit in METRICS:
-        vals, concept = annual_values(facts, concepts, unit)
+        vals, concept = annual_values(facts, concepts, unit, ticker)
         if vals:
             values[key] = (label, vals, concept, unit)
 
     if not values:
         raise SystemExit("No annual 10-K facts found - check the companyfacts payload.")
 
-    all_years = sorted({fy for _, vals, _, _ in values.values() for fy in vals})
-    years = all_years[-n_years:]
-    questions, n = [], 0
+    questions, n = [], start_id - 1
 
     def add(**kw):
         nonlocal n
         n += 1
         questions.append({
-            "id": f"xq{n:03d}", "difficulty": "easy", "should_abstain": False,
+            "id": f"xq_{ticker}_{n:03d}", "ticker": ticker, "difficulty": "easy", "should_abstain": False,
             "gold_source": "sec_xbrl_companyfacts", "verified": True, "annotator": "xbrl",
             "gold_chunk_ids": [], **kw,
         })
@@ -107,15 +115,15 @@ def build_questions(facts, n_years):
             v = vals[fy]
             is_eps = unit == "USD/shares"
             add(
-                question=f"What was NVIDIA's {label} in fiscal {fy}?",
-                category="reported_fact",
+                question=f"What was {name}'s {label} in fiscal {fy}?",
+                category="reported_fact", fiscal_year=fy, metric_label=label, metric_key=key,
                 gold_answer=(f"${v:.2f} per diluted share" if is_eps else f"${v / 1e6:,.0f} million"),
                 gold_numeric={"value": v if is_eps else v / 1e6,
                               "unit": "usd" if is_eps else "usd_millions",
                               "tolerance_rel": 0.005 if not is_eps else None,
                               "tolerance_abs": 0.011 if is_eps else None},
-                gold_evidence_snippets=[fmt(key, v)],
-                acceptable_sources=sources_for(fy),
+                gold_evidence_snippets=[fmt(key, v, ticker)],
+                acceptable_sources=sources_for(ticker, fy),
                 scoring_notes=f"XBRL concept {concept}",
             )
 
@@ -127,12 +135,12 @@ def build_questions(facts, n_years):
             if fy in vals and fy - 1 in vals and vals[fy - 1]:
                 pct = (vals[fy] / vals[fy - 1] - 1) * 100
                 add(
-                    question=f"By what percentage did NVIDIA's {label} change between fiscal {fy - 1} and fiscal {fy}?",
+                    question=f"By what percentage did {name}'s {label} change between fiscal {fy - 1} and fiscal {fy}?",
                     category="calculation", difficulty="medium",
                     gold_answer=f"{pct:.1f}% ({'increase' if pct >= 0 else 'decrease'})",
                     gold_numeric={"value": round(pct, 2), "unit": "percent", "tolerance_abs": 0.3},
-                    gold_evidence_snippets=[fmt(key, vals[fy]), fmt(key, vals[fy - 1])],
-                    acceptable_sources=sources_for(fy - 1, 3),
+                    gold_evidence_snippets=[fmt(key, vals[fy], ticker), fmt(key, vals[fy - 1], ticker)],
+                    acceptable_sources=sources_for(ticker, fy - 1, 3),
                     scoring_notes="Needs both years' figures; percent change computed from XBRL values.",
                 )
 
@@ -144,12 +152,12 @@ def build_questions(facts, n_years):
             if fy in num and fy in den and den[fy]:
                 pct = num[fy] / den[fy] * 100
                 add(
-                    question=f"What was NVIDIA's {label} in fiscal {fy}, as a percentage of revenue?",
+                    question=f"What was {name}'s {label} in fiscal {fy}, as a percentage of revenue?",
                     category="calculation", difficulty="medium",
                     gold_answer=f"{pct:.1f}%",
                     gold_numeric={"value": round(pct, 2), "unit": "percent", "tolerance_abs": 0.3},
-                    gold_evidence_snippets=[fmt(num_key, num[fy]), fmt(den_key, den[fy])],
-                    acceptable_sources=sources_for(fy),
+                    gold_evidence_snippets=[fmt(num_key, num[fy], ticker), fmt(den_key, den[fy], ticker)],
+                    acceptable_sources=sources_for(ticker, fy),
                     scoring_notes="Ratio of two XBRL figures; the filing may also state the margin directly.",
                 )
 
@@ -162,14 +170,25 @@ def build_questions(facts, n_years):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--years", type=int, default=4)
-    ap.add_argument("--from-file", default=None)
+    ap.add_argument("--tickers", default=",".join(DEFAULT_TICKERS))
+    ap.add_argument("--from-dir", default=None, help="offline: directory with <TICKER>.json companyfacts files")
     ap.add_argument("--out", default="evaluation/questions_xbrl.json")
     ap.add_argument("--merge", action="store_true", help="append into evaluation/questions.json")
     args = ap.parse_args()
 
-    facts = json.load(open(args.from_file, encoding="utf-8")) if args.from_file else fetch_companyfacts()
-    new = build_questions(facts, args.years)
+    new = []
+    for ticker in [t.strip().upper() for t in args.tickers.split(",") if t.strip()]:
+        try:
+            if args.from_dir:
+                facts = json.load(open(f"{args.from_dir}/{ticker}.json", encoding="utf-8"))
+            else:
+                facts = fetch_companyfacts(ticker)
+            got = build_questions(facts, ticker)
+        except (SystemExit, Exception) as exc:   # one company failing must not stop the others
+            print(f"{ticker}: skipped ({exc})")
+            continue
+        print(f"{ticker}: {len(got)} questions")
+        new += got
 
     if args.merge:
         data = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))

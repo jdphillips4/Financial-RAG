@@ -7,7 +7,7 @@ class HybridRetriever:
 
     Same output keys as before (vector_rank, keyword_rank, hybrid_score, ...), so
     existing scripts keep working. New: `boost_fiscal_year=True` multiplies the
-    fused score of chunks whose fiscal_year / filing_type match hints in the query.
+    fused score of chunks whose company / fiscal_year / filing_type match hints in the query.
     """
 
     def __init__(self, vector_store=None, bm25=None):
@@ -30,6 +30,7 @@ class HybridRetriever:
         boost_fiscal_year=False,
         fy_boost=1.6,
         form_boost=1.25,
+        company_boost=2.0,
         pool=None,
     ):
         # Over-fetch so the boost has real candidates to promote.
@@ -65,6 +66,8 @@ class HybridRetriever:
             score = item["rrf_score"]
 
             if hints:
+                if hints["tickers"] and chunk.get("ticker") in hints["tickers"]:
+                    score *= company_boost
                 if hints["fiscal_years"] and chunk.get("fiscal_year") in hints["fiscal_years"]:
                     score *= fy_boost
                 if hints["filing_type"] and chunk.get("filing_type") == hints["filing_type"]:

@@ -2,9 +2,9 @@
 
 Changes vs. your version (each one targets a retrieval-quality problem):
 
-  1. fiscal_year / fiscal_period metadata. NVIDIA's fiscal year ends in late January,
-     so the 10-K filed in Feb 2025 is FY2025. Without this, "fiscal 2025" questions
-     cannot be matched to the right filing, and all filings look near-identical.
+  1. fiscal_year / fiscal_period metadata, per company (src/ingestion/fiscal.py).
+     NVIDIA's year ends in late January, Qualcomm's in September, Microsoft's in June...
+     Without this, "fiscal 2025" questions cannot be matched to the right filing.
   2. Section labels come from short heading lines only (not from any "Item 7." that
      appears inside prose such as "see Item 1A. Risk Factors"), and a new chunk
      always starts when the section changes.
@@ -13,14 +13,17 @@ Changes vs. your version (each one targets a retrieval-quality problem):
      kept as one giant chunk that the embedding model silently truncates.
   5. A short caption line just above a table ("Revenue by Reportable Segments")
      is attached to that table so the table chunk carries its topic.
-  6. Every chunk gets `search_text` = "NVIDIA 10-K FY2025 | Item 7 ... \\n text".
+  6. Every chunk gets `search_text` = "NVIDIA (NVDA) 10-K FY2025 | Item 7 ... \\n text".
      BM25 and the vector store index this, so the filing/year/section are searchable.
 """
 
 import json
 import re
 
-from src.config import CHUNK_OVERLAP, CHUNK_SIZE, NVIDIA_PROCESSED_DIR, NVIDIA_RAW_DIR
+from src.config import (
+    CHUNKS_PATH, CHUNK_OVERLAP, CHUNK_SIZE, COMPANIES, DEFAULT_TICKERS, processed_dir, raw_dir,
+)
+from src.ingestion.fiscal import fiscal_info  # noqa: F401  (re-exported for older imports)
 
 HEADING_RE = re.compile(
     r"^(?:PART\s+(?P<part>I{1,3}|IV)\b[\s.\-–—,:]*)?"
@@ -35,9 +38,9 @@ MAX_CAPTION_WORDS = 30
 # --------------------------------------------------------------------------- #
 # metadata
 # --------------------------------------------------------------------------- #
-def load_filing_index():
-    """accession (no dashes) -> {report_date, form} from data/raw/nvidia/filings.json."""
-    path = NVIDIA_RAW_DIR / "filings.json"
+def load_filing_index(ticker):
+    """accession (no dashes) -> {report_date, form} from data/raw/<company>/filings.json."""
+    path = raw_dir(ticker) / "filings.json"
     if not path.exists():
         return {}
     filings = json.loads(path.read_text(encoding="utf-8"))
@@ -50,23 +53,7 @@ def load_filing_index():
     }
 
 
-def fiscal_info(report_date, form):
-    """NVIDIA fiscal calendar: year ends last Sunday of January.
-
-    report 2025-01-26 (10-K) -> FY2025 / 'FY'
-    report 2025-04-27 (10-Q) -> FY2026 / 'Q1'   (Jul -> Q2, Oct -> Q3)
-    """
-    if not report_date:
-        return None, None
-    year, month = int(report_date[:4]), int(report_date[5:7])
-    fiscal_year = year + 1 if month >= 2 else year
-    if form == "10-K":
-        return fiscal_year, "FY"
-    quarter = {4: "Q1", 5: "Q1", 7: "Q2", 8: "Q2", 10: "Q3", 11: "Q3"}.get(month)
-    return fiscal_year, quarter
-
-
-def extract_metadata(filename, filing_index=None):
+def extract_metadata(filename, filing_index=None, ticker="NVDA"):
     match = re.match(r"(\d{4}-\d{2}-\d{2})_(10-K|10-Q)_(\d+)", filename)
     if not match:
         return {"filing_date": None, "filing_type": None, "report_date": None,
@@ -74,13 +61,13 @@ def extract_metadata(filename, filing_index=None):
 
     filing_date, form, accession = match.groups()
     report_date = (filing_index or {}).get(accession, {}).get("report_date")
-    fiscal_year, fiscal_period = fiscal_info(report_date, form)
+    fy, period = fiscal_info(report_date, form, ticker)
     return {
         "filing_date": filing_date,
         "filing_type": form,
         "report_date": report_date,
-        "fiscal_year": fiscal_year,
-        "fiscal_period": fiscal_period,
+        "fiscal_year": fy,
+        "fiscal_period": period,
     }
 
 
@@ -214,8 +201,8 @@ def chunk_blocks(blocks, chunk_size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
     return chunks
 
 
-def make_header(meta, section, part):
-    bits = ["NVIDIA", meta.get("filing_type") or "filing"]
+def make_header(meta, section, part, ticker="NVDA"):
+    bits = [COMPANIES[ticker]["short"], f"({ticker})", meta.get("filing_type") or "filing"]
     if meta.get("fiscal_year"):
         bits.append(f"FY{meta['fiscal_year']}")
     if meta.get("fiscal_period") and meta["fiscal_period"] != "FY":
@@ -227,38 +214,47 @@ def make_header(meta, section, part):
     return f"{header} | {where}" if where else header
 
 
-def build_chunks():
-    filing_index = load_filing_index()
-    if not filing_index:
-        print("WARNING: data/raw/nvidia/filings.json not found - fiscal_year will be None.")
-
+def build_chunks(tickers=None):
+    """Chunk every company's parsed filings into ONE combined data/processed/chunks.json."""
     all_chunks = []
-    for path in sorted(NVIDIA_PROCESSED_DIR.glob("*.txt")):
-        meta = extract_metadata(path.name, filing_index)
-        blocks = split_into_blocks(path.read_text(encoding="utf-8"))
+    for ticker in tickers or DEFAULT_TICKERS:
+        filing_index = load_filing_index(ticker)
+        paths = sorted(processed_dir(ticker).glob("*.txt"))
+        if not paths:
+            print(f"{ticker}: no parsed filings in {processed_dir(ticker)} - skipped")
+            continue
+        if not filing_index:
+            print(f"WARNING: {raw_dir(ticker) / 'filings.json'} not found - {ticker} fiscal_year will be None.")
 
-        for i, chunk in enumerate(chunk_blocks(blocks)):
-            header = make_header(meta, chunk["section"], chunk["part"])
-            all_chunks.append({
-                "chunk_id": f"{path.stem}_{i}",
-                "source_file": path.name,
-                "company": "NVIDIA",
-                "ticker": "NVDA",
-                **meta,
-                "part": chunk["part"],
-                "section": chunk["section"],
-                "chunk_type": chunk["chunk_type"],
-                "word_count": len(chunk["text"].split()),
-                "text": chunk["text"],
-                "search_text": f"{header}\n{chunk['text']}",
-            })
+        n_before = len(all_chunks)
+        for path in paths:
+            meta = extract_metadata(path.name, filing_index, ticker)
+            blocks = split_into_blocks(path.read_text(encoding="utf-8"))
 
-    out = NVIDIA_PROCESSED_DIR / "chunks.json"
-    out.write_text(json.dumps(all_chunks, indent=2), encoding="utf-8")
-    print(f"Created {len(all_chunks)} chunks -> {out}")
-    print("REBUILD THE VECTOR INDEX NOW (the index is tied to chunks.json).")
+            for i, chunk in enumerate(chunk_blocks(blocks)):
+                header = make_header(meta, chunk["section"], chunk["part"], ticker)
+                all_chunks.append({
+                    "chunk_id": f"{ticker}_{path.stem}_{i}",
+                    "source_file": path.name,
+                    "company": COMPANIES[ticker]["short"],
+                    "ticker": ticker,
+                    **meta,
+                    "part": chunk["part"],
+                    "section": chunk["section"],
+                    "chunk_type": chunk["chunk_type"],
+                    "word_count": len(chunk["text"].split()),
+                    "text": chunk["text"],
+                    "search_text": f"{header}\n{chunk['text']}",
+                })
+        print(f"{ticker}: {len(paths)} filings -> {len(all_chunks) - n_before} chunks")
+
+    CHUNKS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CHUNKS_PATH.write_text(json.dumps(all_chunks, indent=2), encoding="utf-8")
+    print(f"Created {len(all_chunks)} chunks -> {CHUNKS_PATH}")
+    print("The vector index rebuilds itself on next use (it is tied to chunks.json).")
     return all_chunks
 
 
 if __name__ == "__main__":
-    build_chunks()
+    import sys
+    build_chunks([t.upper() for t in sys.argv[1].split(",")] if len(sys.argv) > 1 else None)

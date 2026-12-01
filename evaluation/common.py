@@ -4,12 +4,11 @@ import json
 import re
 from pathlib import Path
 
-from src.config import NVIDIA_PROCESSED_DIR, PROJECT_ROOT
+from src.config import CHUNKS_PATH, PROJECT_ROOT
 
 EVAL_DIR = PROJECT_ROOT / "evaluation"
 QUESTIONS_PATH = EVAL_DIR / "questions.json"
 RESULTS_DIR = EVAL_DIR / "results"
-CHUNKS_PATH = NVIDIA_PROCESSED_DIR / "chunks.json"
 
 
 def load_questions(path=None):
@@ -33,6 +32,8 @@ def source_ok(chunk, acceptable_sources):
     if not acceptable_sources:
         return True
     for src in acceptable_sources:
+        if src.get("ticker") and chunk.get("ticker") != src["ticker"]:
+            continue
         if src.get("filing_type") and chunk.get("filing_type") != src["filing_type"]:
             continue
         if src.get("fiscal_year") and chunk.get("fiscal_year") != src["fiscal_year"]:

@@ -8,16 +8,22 @@ Modes (the ablation axis):
     hybrid_fy  hybrid + fiscal-year/form boost
     oracle     gold evidence chunks handed to the LLM (isolates LLM quality from retrieval)
 
-Agentic modes plug in later by registering a callable in AGENTIC_MODES.
+Agentic modes (src/agents/modes.py) register themselves in AGENTIC_MODES:
+    rag_calc      hybrid_fy retrieval + calculator tool for all arithmetic
+    rag_verified  hybrid_fy retrieval + claim splitting + claim-level verification + revision/abstain
+
+The four conditions of the study: direct = LLM-only, hybrid_fy = RAG, rag_calc, rag_verified.
 """
 
 import re
 
+from src.config import COMPANIES
+from src.retrieval.filters import parse_company_hints
 from src.utils.run_logger import Timer
 
 ABSTAIN_TOKEN = "INSUFFICIENT_EVIDENCE"
 RETRIEVAL_MODES = {"vector", "bm25", "hybrid", "hybrid_fy"}
-AGENTIC_MODES = {}  # e.g. {"agentic": run_agentic_fn} - added in step 5
+AGENTIC_MODES = {}  # filled by src/agents/modes.py
 
 
 # --------------------------------------------------------------------------- #
@@ -28,7 +34,7 @@ def format_evidence(chunks):
     for i, c in enumerate(chunks, 1):
         period = c.get("fiscal_period")
         label = (
-            f"[E{i}] {c.get('filing_type') or '?'} filed {c.get('filing_date') or '?'} "
+            f"[E{i}] {c.get('company') or '?'} {c.get('filing_type') or '?'} filed {c.get('filing_date') or '?'} "
             f"| FY{c.get('fiscal_year') or '?'}{(' ' + period) if period and period != 'FY' else ''} "
             f"| {c.get('section') or 'section unknown'}"
         )
@@ -36,13 +42,19 @@ def format_evidence(chunks):
     return "\n\n".join(blocks)
 
 
+def company_notes(question):
+    """Fiscal-year note for each company the question names (empty if none is recognised)."""
+    notes = [COMPANIES[t]["fy_note"] for t in parse_company_hints(question)]
+    return ("\n   " + "\n   ".join(notes)) if notes else ""
+
+
 def build_prompt(question, chunks):
-    return f"""You are a financial research assistant answering questions about NVIDIA using ONLY the SEC filing evidence below.
+    return f"""You are a financial research assistant answering questions about public companies using ONLY the SEC filing evidence below.
 
 Rules:
 1. Cite every factual claim with evidence ids such as [E1] or [E2][E3].
 2. Never use outside knowledge and never guess a number. Copy figures exactly as written.
-3. NVIDIA's fiscal year ends in late January: "fiscal 2025" ended January 26, 2025. Check the fiscal year shown on each evidence label.
+3. Fiscal years differ by company. Use the company and fiscal year shown on each evidence label, and never mix figures from different companies.{company_notes(question)}
 4. If you calculate anything, write the arithmetic out explicitly (e.g. (130,497 - 60,922) / 60,922).
 5. If the evidence does not contain what is needed to answer, the Final Answer must be exactly {ABSTAIN_TOKEN} followed by one sentence saying what is missing.
 
@@ -57,10 +69,10 @@ Final Answer: <one to three sentences, numbers with units, with citations>"""
 
 
 def build_direct_prompt(question):
-    return f"""You are a financial research assistant. Answer the question about NVIDIA from your own knowledge, with no documents provided.
+    return f"""You are a financial research assistant. Answer the question about public-company financials from your own knowledge, with no documents provided.
 
 If you are not confident of the exact answer, the Final Answer must be exactly {ABSTAIN_TOKEN} followed by one sentence explaining why.
-NVIDIA's fiscal year ends in late January: "fiscal 2025" ended January 26, 2025.
+Fiscal years differ by company.{company_notes(question)}
 
 Question: {question}
 
@@ -98,6 +110,7 @@ class RAGPipeline:
         self.retrievers = retrievers or {}
         self.top_k = top_k
         self.logger = logger
+        import src.agents.modes  # noqa: F401  registers rag_calc / rag_verified in AGENTIC_MODES
 
     def retrieve(self, question, mode, top_k=None):
         top_k = top_k or self.top_k
@@ -181,7 +194,7 @@ class RAGPipeline:
     def _finish(self, record, timer, override=None):
         if override:
             record.update(override)
-        record["retrieval_ms"] = timer.ms("retrieval")
+        record["retrieval_ms"] = timer.ms("retrieval") or record.get("retrieval_ms", 0.0)
         if not record["llm_ms"]:
             record["llm_ms"] = timer.ms("llm")
         record["total_ms"] = timer.total_ms()

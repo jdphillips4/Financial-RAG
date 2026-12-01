@@ -8,3 +8,6 @@ faiss-cpu
 rank-bm25
 python-dotenv
 google-genai
+openai
+matplotlib
+pytest

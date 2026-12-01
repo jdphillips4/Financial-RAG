@@ -27,7 +27,11 @@ from src.utils.run_logger import read_jsonl  # noqa: E402
 SURFACE, INK, INK2, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]
 
-MODE_ORDER = ["direct", "vector", "bm25", "hybrid", "hybrid_fy", "oracle", "agentic", "agentic_verified"]
+MODE_ORDER = ["direct", "vector", "bm25", "hybrid", "hybrid_fy", "oracle", "rag_calc", "rag_verified_flag", "rag_verified"]
+
+# The four conditions of the study, in the order of the headline table.
+CONDITIONS = {"direct": "LLM-only", "hybrid_fy": "RAG", "rag_calc": "RAG + calculator",
+              "rag_verified": "RAG + claim verification"}
 
 
 def md_table(df, floatfmt="{:.3f}"):
@@ -117,6 +121,39 @@ def latency_chart(lat, path):
     plt.close(fig)
 
 
+def condition_table(runs):
+    rows = []
+    done = runs[runs["error"].isna()].copy()
+    for (mode, model), g in done.groupby(["mode", "model"]):
+        if mode not in CONDITIONS:
+            continue
+        scorable = g[g["correct"].notna()]
+        ans = scorable[~scorable["should_abstain"].astype(bool)]
+        una = scorable[scorable["should_abstain"].astype(bool)]
+        wrong = ans[(ans["correct"] == 0) & (~ans["abstained"].astype(bool))]
+        rows.append({
+            "condition": CONDITIONS[mode], "model": model, "n": len(scorable),
+            "accuracy": scorable["correct"].astype(float).mean() if len(scorable) else np.nan,
+            "wrong_answer_rate": len(wrong) / len(ans) if len(ans) else np.nan,
+            "wrongly_answered_unanswerable": 1 - una["correct"].astype(float).mean() if len(una) else np.nan,
+            "false_abstain": ans["abstained"].astype(bool).mean() if len(ans) else np.nan,
+            "total_s": g["total_ms"].fillna(0).mean() / 1000,
+            "tokens": g["total_tokens"].fillna(0).mean(),
+        })
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(rows)
+    df["_o"] = df["condition"].map({v: i for i, v in enumerate(CONDITIONS.values())})
+    return df.sort_values(["model", "_o"]).drop(columns="_o").set_index(["model", "condition"])
+
+
+def verifier_summary(runs):
+    v = runs[runs["mode"].isin(["rag_verified", "rag_verified_flag"]) & runs["error"].isna()]
+    if v.empty or "verifier_outcome" not in v:
+        return pd.DataFrame()
+    return v.groupby(["mode", "verifier_outcome"]).size().rename("runs").to_frame()
+
+
 def load_prices():
     p = EVAL_DIR / "prices.json"
     return json.loads(p.read_text()) if p.exists() else {}
@@ -133,6 +170,14 @@ def main():
         scorable = runs[runs["correct"].notna()].copy()
         scorable["correct"] = scorable["correct"].astype(float)
 
+        # 0. THE comparison table: four conditions per model
+        cond = condition_table(runs)
+        if not cond.empty:
+            report += ["## Main comparison (four conditions)\n",
+                       "accuracy = correct / scorable answerable+unanswerable questions; wrong_answer_rate = answered "
+                       "an answerable question incorrectly; wrongly_answered_unanswerable = should have declined but "
+                       "answered; false_abstain = declined an answerable question.\n", md_table(cond)]
+
         # 1. headline: correctness by mode x model
         acc = scorable.pivot_table(index="mode", columns="model", values="correct", aggfunc="mean")
         acc = acc.reindex(order_modes(list(acc.index)))
@@ -143,6 +188,10 @@ def main():
             grouped_bars(acc, "Answer correctness by architecture", "share correct",
                          RESULTS_DIR / "chart_accuracy.png")
             report.append("![accuracy](chart_accuracy.png)\n")
+
+        vs = verifier_summary(runs)
+        if not vs.empty:
+            report += ["## What the verifier did\n", md_table(vs, "{:.0f}")]
 
         # 2. by category
         by_cat = scorable.pivot_table(index="category", columns="mode", values="correct", aggfunc="mean")
@@ -192,7 +241,7 @@ def main():
                    md_table(tok, "{:.5f}")]
 
         # 6. citations
-        cit = runs[runs["mode"].isin(["vector", "bm25", "hybrid", "hybrid_fy", "oracle"])]
+        cit = runs[runs["mode"].isin(["vector", "bm25", "hybrid", "hybrid_fy", "oracle", "rag_calc", "rag_verified"])]
         cit = cit.groupby("mode")[["has_citation", "citation_valid_rate", "citation_relevant_rate"]].mean()
         report += ["## Citation behaviour (attribution proxy)\n",
                    "citation_relevant_rate = share of cited chunks that contain gold evidence. This does not check that "

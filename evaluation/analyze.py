@@ -121,7 +121,21 @@ def latency_chart(lat, path):
     plt.close(fig)
 
 
+def run_cost(row, prices):
+    """USD for one run from its token counts (0 for local models, NaN if no price is filled in)."""
+    model = str(row.get("model"))
+    if model.startswith("ollama"):
+        return 0.0
+    p = prices.get(model) or prices.get(model.split(":", 1)[-1])
+    if not p or not (p.get("input_per_1m") or p.get("output_per_1m")):
+        return np.nan
+    return ((row.get("prompt_tokens") or 0) * p["input_per_1m"] + (row.get("completion_tokens") or 0) * p["output_per_1m"]) / 1e6
+
+
 def condition_table(runs):
+    prices = load_prices()
+    runs = runs.copy()
+    runs["cost_usd"] = runs.apply(lambda r: run_cost(r, prices), axis=1)
     rows = []
     done = runs[runs["error"].isna()].copy()
     for (mode, model), g in done.groupby(["mode", "model"]):
@@ -139,6 +153,9 @@ def condition_table(runs):
             "false_abstain": ans["abstained"].astype(bool).mean() if len(ans) else np.nan,
             "total_s": g["total_ms"].fillna(0).mean() / 1000,
             "tokens": g["total_tokens"].fillna(0).mean(),
+            "llm_calls": g["llm_calls"].fillna(1).mean() if "llm_calls" in g else 1.0,
+            "cost_per_q_usd": g["cost_usd"].mean(),
+            "cost_total_usd": g["cost_usd"].sum(min_count=1),
         })
     if not rows:
         return pd.DataFrame()

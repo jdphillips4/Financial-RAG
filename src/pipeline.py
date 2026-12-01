@@ -42,6 +42,26 @@ def format_evidence(chunks):
     return "\n\n".join(blocks)
 
 
+FEWSHOT = []   # filled by set_fewshot(); same examples go into EVERY condition/model
+
+
+def set_fewshot(examples):
+    """examples: [{"question", "evidence" (may be ""), "answer"}] from evaluation/fewshot_examples.json."""
+    FEWSHOT[:] = list(examples or [])
+
+
+def _fewshot_block(with_evidence):
+    if not FEWSHOT:
+        return ""
+    parts = ["Worked examples of the required format (different questions from the one you must answer):"]
+    for i, ex in enumerate(FEWSHOT, 1):
+        part = f"Example {i}\nQuestion: {ex['question']}\n"
+        if with_evidence and ex.get("evidence"):
+            part += f"Evidence:\n{ex['evidence']}\n"
+        parts.append(part + ex["answer"])
+    return "\n\n".join(parts) + "\n\n"
+
+
 def company_notes(question):
     """Fiscal-year note for each company the question names (empty if none is recognised)."""
     notes = [COMPANIES[t]["fy_note"] for t in parse_company_hints(question)]
@@ -58,7 +78,7 @@ Rules:
 4. If you calculate anything, write the arithmetic out explicitly (e.g. (130,497 - 60,922) / 60,922).
 5. If the evidence does not contain what is needed to answer, the Final Answer must be exactly {ABSTAIN_TOKEN} followed by one sentence saying what is missing.
 
-Question: {question}
+{_fewshot_block(True)}Question: {question}
 
 Evidence:
 {format_evidence(chunks)}
@@ -74,7 +94,7 @@ def build_direct_prompt(question):
 If you are not confident of the exact answer, the Final Answer must be exactly {ABSTAIN_TOKEN} followed by one sentence explaining why.
 Fiscal years differ by company.{company_notes(question)}
 
-Question: {question}
+{_fewshot_block(False)}Question: {question}
 
 Respond in this format:
 Reasoning: <brief>

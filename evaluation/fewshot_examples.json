@@ -1,0 +1,34 @@
+{
+  "examples": [
+    {
+      "question": "What was NVIDIA's operating income in fiscal 2023?",
+      "evidence": "[E1] NVIDIA 10-K | FY2023 | Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\nlions, except per share data)\nRevenue | $26,974 | $26,914 | —%\nGross margin | 56.9% | 64.9% | Down 8.0 pts\nOperating expenses | $11,132 | $7,434 | Up 50%\nIncome from operations | $4,224 | $10,041 | Down 58%\nNet income | $4,368 | $9,752 | Down 55%\nNet income per diluted share | $1.74 | $3.85 | Down 55%\n[/TABLE]",
+      "answer": "Reasoning: the figure(s) appear in [E1].\nFinal Answer: $4,224 million [E1]",
+      "source_id": "xq_NVDA_010"
+    },
+    {
+      "question": "What was Microsoft's net income in fiscal 2022?",
+      "evidence": "[E1] Microsoft 10-K | FY2022 | Item 7\nr share amounts) | 2022 | 2021 | Percentage Change\nRevenue | $198,270 | $168,088 | 18%\nGross margin | 135,620 | 115,856 | 17%\nOperating income | 83,383 | 69,916 | 19%\nNet income | 72,738 | 61,271 | 19%\nDiluted earnings per share | 9.65 | 8.05 | 20%\nAdjusted net income (non-GAAP) | 69,447 | 60,651 | 15%\nAdjusted diluted earnings per share (non-GAAP) | 9.21 |",
+      "answer": "Reasoning: the figure(s) appear in [E1].\nFinal Answer: $72,738 million [E1]",
+      "source_id": "xq_MSFT_007"
+    },
+    {
+      "question": "What was AMD's operating margin in fiscal 2023, as a percentage of revenue?",
+      "evidence": "[E1] AMD 10-K | FY2023 | Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\nd segment revenue and lower amortization of acquisition-related intangible assets, partially offset by lower Client segment revenue and product mix. Operating income for 2023 was $401 million compared to operating income of $1.3 billion for 2022. The decrease in operating income was primarily due to lower Client segment performance and increased R&D investme\n\n[E2] AMD 10-K | FY2023 | Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\nr 30, 2023 | December 31, 2022\n(In millions)\nNet revenue:\nData Center | $6,496 | $6,043\nClient | 4,651 | 6,201\nGaming | 6,212 | 6,805\nEmbedded | 5,321 | 4,552\nTotal net revenue | $22,680 | $23,601\nOperating income (loss):\nData Center | $1,267 | $1,848\nClient | (46) | 1,190\nGaming | 971 | 953\nEmbedded | 2,628 | 2,252\nAll Other | (4,419) | (4,979)\nTotal operat",
+      "answer": "Reasoning: the figure(s) appear in [E1], [E2].\nFinal Answer: 1.8% [E1][E2]",
+      "source_id": "xq_AMD_033"
+    },
+    {
+      "question": "What was AMD's net income in fiscal 2023?",
+      "evidence": "[E1] AMD 10-K | FY2023 | Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\nly due to lower Client segment performance and increased R&D investments, partially offset by lower amortization of acquisition-related intangible assets. Net income for 2023 was $854 million compared to $1.3 billion in the prior year. The decrease in net income was primarily driven by lower operating income.",
+      "answer": "Reasoning: the figure(s) appear in [E1].\nFinal Answer: $854 million [E1]",
+      "source_id": "xq_AMD_015"
+    },
+    {
+      "question": "How many AMD employees worked in Antarctica at the end of its latest fiscal year?",
+      "evidence": "[E1] AMD 10-K | FY2015 | \nSecurities registered pursuant to Section 12(g) of the Act:\nNone\nIndicate by check mark if the registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act. Yes\ný\nNo\n¨\nIndicate by check mark if the registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Exchange Act. Yes\n¨\nNo\ný\nIndicate by check mark whether the registrant (1) has filed all reports require",
+      "answer": "Reasoning: [E1] does not mention employees by country.\nFinal Answer: INSUFFICIENT_EVIDENCE The evidence does not say.",
+      "source_id": "abstain_example"
+    }
+  ]
+}

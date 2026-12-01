@@ -19,7 +19,7 @@ from evaluation.common import (
     RESULTS_DIR, build_retrievers, config_snapshot, gold_chunks_for, load_chunks, load_questions,
 )
 from src.models.llm import get_llm
-from src.pipeline import RAGPipeline
+from src.pipeline import RAGPipeline, set_fewshot
 from src.utils.run_logger import RunLogger
 
 MAX_ORACLE_CHUNKS = 6
@@ -36,7 +36,13 @@ def main():
     ap.add_argument("--sleep", type=float, default=0.0, help="seconds between calls (rate limits)")
     ap.add_argument("--out", default=str(RESULTS_DIR / "runs.jsonl"))
     ap.add_argument("--no-resume", action="store_true")
+    ap.add_argument("--fewshot", default=None, help="path to fewshot_examples.json (same examples for every run)")
     args = ap.parse_args()
+
+    if args.fewshot:
+        import json
+        from pathlib import Path
+        set_fewshot(json.loads(Path(args.fewshot).read_text(encoding="utf-8"))["examples"])
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
@@ -50,7 +56,7 @@ def main():
 
     chunks = load_chunks()
     retrievers = build_retrievers(modes) if set(modes) - {"direct", "oracle"} else {}
-    cfg = config_snapshot() | {"n_chunks": len(chunks)}
+    cfg = config_snapshot() | {"n_chunks": len(chunks), "fewshot": bool(args.fewshot)}
 
     logger = RunLogger(args.out)
     done = set() if args.no_resume else logger.completed(("qid", "mode", "model"))

@@ -126,6 +126,7 @@ class GeminiLLM(BaseLLM):
         order = [self.model] + [m for m in self.candidates if m != self.model]
         start = time.perf_counter()
         last_error = None
+        first_error = None   # the primary model's error is the informative one
 
         for model in order:
             for attempt in range(self.max_retries + 1):
@@ -146,6 +147,7 @@ class GeminiLLM(BaseLLM):
                     return result
                 except Exception as exc:
                     last_error = exc
+                    first_error = first_error or exc
                     if _looks_like(MODEL_MISSING_MARKERS, exc):
                         break  # try the next candidate model
                     if _looks_like(RETRYABLE_MARKERS, exc) and attempt < self.max_retries:
@@ -153,7 +155,8 @@ class GeminiLLM(BaseLLM):
                         continue
                     break
 
-        result.error = f"{type(last_error).__name__}: {last_error}"
+        err = first_error or last_error
+        result.error = f"{type(err).__name__}: {err}"
         result.latency_ms = round((time.perf_counter() - start) * 1000, 1)
         return result
 

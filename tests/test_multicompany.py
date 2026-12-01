@@ -328,3 +328,53 @@ def test_verifier_perturbation_harness():
     assert table["none"]["supported_rate"] == 1.0
     for kind in ("number_changed", "wrong_year", "scale_error"):
         assert table[kind]["detection_rate"] == 1.0, kind
+
+
+# ---------------------------------------------------------------- eval50 + few-shot + cost
+def test_eval50_selection_is_deterministic_and_balanced():
+    from evaluation.make_eval50 import select
+    qs = []
+    for t in ["NVDA", "QCOM", "AMD", "ADBE", "MSFT", "AMZN"]:
+        for i in range(12):
+            qs.append({"id": f"xq_{t}_{i}", "ticker": t, "category": "reported_fact" if i < 7 else "calculation",
+                       "gold_source": "sec_xbrl_companyfacts", "gold_numeric": {"value": 1}})
+        qs += [{"id": f"adv_{t}_{k}", "ticker": t, "should_abstain": True, "category": "insufficient_evidence"} for k in (1, 2)]
+    for t in ["AMD", "ADBE", "MSFT", "AMZN"]:
+        qs += [{"id": f"fb_{t}{i}", "ticker": t, "category": "calculation", "gold_source": "financebench",
+                "gold_answer": "x"} for i in range(5)]
+    a, b = select(qs), select(qs)
+    assert len(a) == 50 and [q["id"] for q in a] == [q["id"] for q in b]
+    assert sum(1 for q in a if q.get("should_abstain")) == 10
+
+
+def test_fewshot_goes_into_every_prompt_and_is_off_by_default():
+    from src.pipeline import FEWSHOT, build_direct_prompt, set_fewshot
+    assert "Worked examples" not in build_prompt("What was NVIDIA's revenue in fiscal 2025?", [])
+    set_fewshot([{"question": "Q?", "evidence": "[E1] x", "answer": "Reasoning: r\nFinal Answer: a [E1]"}])
+    try:
+        assert "Worked examples" in build_prompt("What was NVIDIA's revenue in fiscal 2025?", [])
+        assert "Worked examples" in build_direct_prompt("What was NVIDIA's revenue in fiscal 2025?")
+    finally:
+        set_fewshot([])
+    assert FEWSHOT == []
+
+
+def test_fewshot_builder_uses_gold_chunk_window():
+    from evaluation.make_fewshot import build_example
+    chunk = {"chunk_id": "a", "ticker": "NVDA", "company": "NVIDIA", "fiscal_year": 2025, "filing_type": "10-K",
+             "text": "[TABLE]\nYear | 2025 | 2024\nRevenue | $130,497 | $60,922\n[/TABLE]"}
+    q = {"id": "xq_1", "question": "What was NVIDIA's revenue in fiscal 2025?", "gold_answer": "$130,497 million",
+         "gold_evidence_snippets": ["130,497"], "acceptable_sources": [{"ticker": "NVDA", "filing_type": "10-K", "fiscal_year": 2025}]}
+    ex = build_example(q, [chunk])
+    assert "130,497" in ex["evidence"] and ex["answer"].endswith("[E1]")
+
+
+def test_cost_column_in_condition_table():
+    import pandas as pd
+    from evaluation import analyze
+    runs = pd.DataFrame([{"mode": "hybrid_fy", "model": "openai:gpt-4.1-mini", "error": None, "correct": 1.0,
+                          "should_abstain": False, "abstained": False, "total_ms": 2000, "total_tokens": 3000,
+                          "prompt_tokens": 2000, "completion_tokens": 1000, "llm_calls": 1}])
+    analyze.load_prices = lambda: {"gpt-4.1-mini": {"input_per_1m": 1.0, "output_per_1m": 2.0}}
+    t = analyze.condition_table(runs)
+    assert abs(t["cost_per_q_usd"].iloc[0] - 0.004) < 1e-9

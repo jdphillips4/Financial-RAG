@@ -3,10 +3,9 @@ import json
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from src.config import NVIDIA_PROCESSED_DIR
+from src.config import CHUNKS_PATH
 from src.retrieval.tokenize import tokenize
 
-CHUNKS_PATH = NVIDIA_PROCESSED_DIR / "chunks.json"
 
 
 class BM25Retriever:

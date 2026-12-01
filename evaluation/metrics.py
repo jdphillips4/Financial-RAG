@@ -141,7 +141,7 @@ def citation_metrics(record, question, chunk_by_id):
 # --------------------------------------------------------------------------- #
 # LLM judge (optional; validate against a human-labelled sample before trusting it)
 # --------------------------------------------------------------------------- #
-JUDGE_PROMPT = """You are grading an answer to a question about NVIDIA SEC filings.
+JUDGE_PROMPT = """You are grading an answer to a question about SEC filings.
 
 Question: {question}
 Reference answer: {gold}

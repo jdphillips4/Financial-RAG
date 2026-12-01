@@ -14,7 +14,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-from src.config import NVIDIA_PROCESSED_DIR, NVIDIA_RAW_DIR
+from src.config import COMPANIES, DEFAULT_TICKERS, processed_dir, raw_dir
 
 _SYMBOL_ONLY = re.compile(r"^[\$€£]+$")
 _CLOSERS = {")", "%", ")%", "%)"}
@@ -75,14 +75,23 @@ def parse_filing(path):
     return clean_text(path.read_text(encoding="utf-8"))
 
 
-def main():
-    NVIDIA_PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-
-    for path in sorted(NVIDIA_RAW_DIR.glob("*.html")):
-        text = parse_filing(path)
-        (NVIDIA_PROCESSED_DIR / f"{path.stem}.txt").write_text(text, encoding="utf-8")
-        print(f"Parsed: {path.name} ({len(text.split()):,} words)")
+def main(tickers=None):
+    for ticker in tickers or DEFAULT_TICKERS:
+        src_dir, out_dir = raw_dir(ticker), processed_dir(ticker)
+        paths = sorted(src_dir.glob("*.html"))
+        if not paths:
+            print(f"{ticker}: no raw filings in {src_dir} (run download_filings first)")
+            continue
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for path in paths:
+            out = out_dir / f"{path.stem}.txt"
+            if out.exists() and out.stat().st_mtime >= path.stat().st_mtime:
+                continue                              # already parsed
+            text = parse_filing(path)
+            out.write_text(text, encoding="utf-8")
+            print(f"{ticker} parsed: {path.name} ({len(text.split()):,} words)")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main([t.upper() for t in sys.argv[1].split(",")] if len(sys.argv) > 1 else None)

@@ -27,13 +27,15 @@ def cmd_search(args):
     results = retriever.search(args.query, top_k=args.k * 6)
     shown = 0
     for r in results:
+        if args.ticker and r.get("ticker") != args.ticker.upper():
+            continue
         if args.fy and r.get("fiscal_year") != args.fy:
             continue
         if args.form and r.get("filing_type") != args.form:
             continue
         shown += 1
         print("=" * 78)
-        print(f"{r['chunk_id']} | {r.get('filing_type')} FY{r.get('fiscal_year')} {r.get('fiscal_period')} "
+        print(f"{r['chunk_id']} | {r.get('ticker')} {r.get('filing_type')} FY{r.get('fiscal_year')} {r.get('fiscal_period')} "
               f"| {r.get('section')} | {r.get('chunk_type')} | bm25={r['score']:.1f}")
         print(r["text"][: args.chars])
         if shown >= args.k:
@@ -89,6 +91,7 @@ def main():
     s = sub.add_parser("search")
     s.add_argument("query")
     s.add_argument("--k", type=int, default=5)
+    s.add_argument("--ticker", default=None, help="e.g. QCOM")
     s.add_argument("--fy", type=int, default=None)
     s.add_argument("--form", default=None)
     s.add_argument("--chars", type=int, default=900)

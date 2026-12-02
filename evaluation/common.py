@@ -79,7 +79,7 @@ def build_retrievers(modes):
 
     modes = set(modes)
     retrievers = {"bm25": BM25Retriever()}
-    if modes & {"vector", "hybrid", "hybrid_fy"}:
+    if modes - {"direct", "oracle", "bm25"}:   # vector/hybrid modes AND every agentic mode (they use hybrid_fy)
         from src.retrieval.hybrid_retriever import HybridRetriever
         from src.retrieval.vector_store import VectorStore
 

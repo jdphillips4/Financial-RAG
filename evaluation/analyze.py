@@ -27,11 +27,12 @@ from src.utils.run_logger import read_jsonl  # noqa: E402
 SURFACE, INK, INK2, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]
 
-MODE_ORDER = ["direct", "vector", "bm25", "hybrid", "hybrid_fy", "oracle", "rag_calc", "rag_verified_flag", "rag_verified"]
+MODE_ORDER = ["direct", "vector", "bm25", "hybrid", "hybrid_fy", "oracle", "rag_calc", "rag_verified_flag", "rag_verified", "agent_nocritic", "agent"]
 
 # The four conditions of the study, in the order of the headline table.
 CONDITIONS = {"direct": "LLM-only", "hybrid_fy": "RAG", "rag_calc": "RAG + calculator",
-              "rag_verified": "RAG + claim verification"}
+              "rag_verified": "RAG + claim verification",
+              "agent_nocritic": "Agent (no critic)", "agent": "Planner-Executor-Critic agent"}
 
 
 def md_table(df, floatfmt="{:.3f}"):
@@ -165,7 +166,7 @@ def condition_table(runs):
 
 
 def verifier_summary(runs):
-    v = runs[runs["mode"].isin(["rag_verified", "rag_verified_flag"]) & runs["error"].isna()]
+    v = runs[runs["mode"].isin(["rag_verified", "rag_verified_flag", "agent"]) & runs["error"].isna()]
     if v.empty or "verifier_outcome" not in v:
         return pd.DataFrame()
     return v.groupby(["mode", "verifier_outcome"]).size().rename("runs").to_frame()
@@ -258,7 +259,7 @@ def main():
                    md_table(tok, "{:.5f}")]
 
         # 6. citations
-        cit = runs[runs["mode"].isin(["vector", "bm25", "hybrid", "hybrid_fy", "oracle", "rag_calc", "rag_verified"])]
+        cit = runs[runs["mode"].isin(["vector", "bm25", "hybrid", "hybrid_fy", "oracle", "rag_calc", "rag_verified", "agent_nocritic", "agent"])]
         cit = cit.groupby("mode")[["has_citation", "citation_valid_rate", "citation_relevant_rate"]].mean()
         report += ["## Citation behaviour (attribution proxy)\n",
                    "citation_relevant_rate = share of cited chunks that contain gold evidence. This does not check that "

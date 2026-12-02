@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence-Verified Financial Research</title>
+<style>
+:root{--ink:#14213D;--paper:#F7F5F0;--card:#fff;--line:#D8D2C3;--muted:#5A6475;--blue:#2F63C8;--amber:#B9770E;--ok:#1E7B4F;--bad:#B3261E;--warn:#9A6700}
+@media (prefers-color-scheme:dark){:root{--ink:#E9ECF4;--paper:#10172A;--card:#18213A;--line:#2C3757;--muted:#9AA6C0;--blue:#7FA6F5;--amber:#E2A33B;--ok:#5FD39A;--bad:#FF8A80;--warn:#E2A33B}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0;font-weight:650}header small{color:var(--muted)}header .sp{flex:1}
+select,button,input{font:inherit;color:inherit}select,button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1fr);gap:16px;padding:16px 20px;max-width:1300px;margin:auto}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:420px;max-height:calc(100vh - 110px)}
+#chat{flex:1;overflow:auto;padding:14px}.msg{margin:0 0 12px}.msg b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.msg.a .body{background:var(--paper);border-radius:8px;padding:8px 10px;white-space:pre-wrap}.msg.u .body{white-space:pre-wrap}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin:4px 6px 0 0;color:var(--muted)}
+.badge.ok{color:var(--ok);border-color:var(--ok)}.badge.bad{color:var(--bad);border-color:var(--bad)}.badge.warn{color:var(--warn);border-color:var(--warn)}
+form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}input[type=text]{flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+button.go{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}
+.chips{padding:0 14px 10px;display:flex;gap:6px;flex-wrap:wrap}.chips button{font-size:12.5px;padding:3px 9px;color:var(--muted)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}.tabs button{border:0;border-radius:0;background:none;padding:10px 14px;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--blue)}
+#detail{padding:12px 14px;overflow:auto;flex:1}.row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.row code,pre{font:12.5px ui-monospace,Menlo,Consolas,monospace}pre{white-space:pre-wrap;margin:6px 0 0;color:var(--muted)}
+.muted{color:var(--muted)}.kv{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:8px 14px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><h1>Evidence-Verified Financial Research</h1><small>SEC filings · NVDA QCOM AMD ADBE MSFT AMZN</small><span class="sp"></span>
+<label class="muted">Agent <select id="mode"></select></label><button id="reset" type="button">New session</button></header>
+<main>
+<section class="panel"><div id="chat" aria-live="polite"></div><div class="chips" id="chips"></div>
+<form id="f"><input type="text" id="q" placeholder="Ask about a company's filings…" maxlength="1000" autocomplete="off" required><button class="go" id="send">Ask</button></form></section>
+<section class="panel"><div class="tabs" role="tablist" id="tabs"></div><div id="detail"><p class="muted">Ask a question to see the claim checks, tool calls, evidence and memory here.</p></div><div class="kv" id="kv"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let sid=null,last=null,tab="claims";
+try{sid=localStorage.getItem("sid")}catch(e){}
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function msg(role,text,badges){const m=el("div","msg "+role);m.append(el("b",null,role=="u"?"You":"Assistant"),el("div","body",text));
+ (badges||[]).forEach(b=>m.append(el("span","badge "+b[1],b[0])));$("#chat").append(m);$("#chat").scrollTop=1e9;return m}
+fetch("/api/config").then(r=>r.json()).then(c=>{c.modes.forEach(m=>$("#mode").append(new Option(m=="agent"?"Planner-Executor-Critic":"No critic (ablation)",m)));
+ c.examples.forEach(x=>{const b=el("button",null,x);b.type="button";b.onclick=()=>{$("#q").value=x;$("#f").requestSubmit()};$("#chips").append(b)})});
+$("#reset").onclick=async()=>{await fetch("/api/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sid})});
+ sid=null;last=null;try{localStorage.removeItem("sid")}catch(e){};$("#chat").replaceChildren();$("#detail").replaceChildren(el("p","muted","New session."));$("#kv").replaceChildren()};
+$("#f").onsubmit=async e=>{e.preventDefault();const q=$("#q").value.trim();if(!q)return;$("#q").value="";$("#send").disabled=true;msg("u",q);const w=msg("a","Planning, retrieving, checking claims…");
+ try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,session_id:sid,mode:$("#mode").value})});
+  const d=await r.json();w.remove();if(d.error&&!d.final_answer){msg("a","Error: "+d.error);return}
+  sid=d.session_id;try{localStorage.setItem("sid",sid)}catch(e){}last=d;
+  const b=[];if(d.refused)b.push(["refused: "+d.guardrail,"warn"]);else if(d.abstained)b.push(["abstained","warn"]);
+  else if(d.outcome=="all_supported"||d.outcome=="replanned_and_verified")b.push(["all claims verified","ok"]);
+  else if(d.outcome=="no_critic")b.push(["not verified (no critic)","warn"]);
+  if(d.rounds>1)b.push([d.rounds+" planning rounds",""]);if(d.resolved_question)b.push(["used context: "+d.resolved_question,""]);
+  msg("a",d.final_answer||"(no answer)",b);render()}catch(err){w.remove();msg("a","Request failed: "+err)}finally{$("#send").disabled=false}};
+const TABS=[["claims","Claim checks"],["tools","Tool calls"],["evidence","Evidence"],["memory","Memory"]];
+TABS.forEach(([k,l])=>{const b=el("button",null,l);b.setAttribute("role","tab");b.dataset.k=k;b.onclick=()=>{tab=k;render()};$("#tabs").append(b)});
+function render(){[...$("#tabs").children].forEach(b=>b.setAttribute("aria-selected",b.dataset.k==tab));const d=$("#detail");d.replaceChildren();if(!last)return;
+ if(tab=="claims"){if(!last.claims.length)d.append(el("p","muted","No claim checks for this turn (refusal, abstention or no-critic mode)."));
+  last.claims.forEach(c=>{const r=el("div","row");const ok=c.verdict=="supported";r.append(el("span","badge "+(ok?"ok":"bad"),c.verdict),el("span",null,c.text),el("div","muted",c.type+" · "+(c.reason||"")));if(c.quote)r.append(el("pre",null,"“"+c.quote+"”"));d.append(r)})}
+ if(tab=="tools"){last.plan.forEach(p=>d.append(el("p","muted","Plan, round "+p.round+" ("+p.method+"): "+p.steps.map(s=>s.tool).join(" → "))));
+  if(!last.tool_calls.length)d.append(el("p","muted","No tools were called."));
+  last.tool_calls.forEach(t=>{const r=el("div","row");r.append(el("span","badge "+(t.ok?"ok":"bad"),t.ok?"ok":"failed"),el("code",null,t.tool+" "+JSON.stringify(t.args)),el("div","muted",(t.summary||t.error||"")+" · "+t.ms+" ms"));d.append(r)})}
+ if(tab=="evidence"){if(!last.evidence.length)d.append(el("p","muted","No evidence retrieved."));
+  last.evidence.forEach(e=>{const r=el("div","row"+(last.cited_ids.includes(+e.id.slice(1))?" cited":""));r.append(el("b",null,"["+e.id+"] "),el("span","muted",[e.ticker,"FY"+e.fiscal_year,e.filing_type,e.section].filter(Boolean).join(" · ")+(last.cited_ids.includes(+e.id.slice(1))?" · cited":"")),el("pre",null,e.text));d.append(r)})}
+ if(tab=="memory"){const m=last.memory;d.append(el("p","muted","Turns in window: "+m.turns));if(m.summary){const r=el("div","row");r.append(el("b",null,"Summary of earlier turns"),el("pre",null,m.summary));d.append(r)}
+  m.notes.forEach(n=>{const r=el("div","row");r.append(el("span","badge ok","verified note"),el("span",null,n.text));d.append(r)});if(!m.notes.length&&!m.summary)d.append(el("p","muted","Nothing stored yet. Verified claims are saved here and reused in later turns."))}
+ const k=$("#kv");k.replaceChildren();const x=last.metrics;[["latency",(x.total_ms/1000).toFixed(1)+" s"],["LLM calls",x.llm_calls],["tokens",x.total_tokens],["tool calls",x.tool_calls],["run",last.run_id]].forEach(([a,b])=>k.append(el("span",null,a+": "+b)))}
+render();
+</script></body></html>

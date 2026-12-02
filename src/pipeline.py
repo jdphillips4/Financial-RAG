@@ -11,6 +11,8 @@ Modes (the ablation axis):
 Agentic modes (src/agents/modes.py) register themselves in AGENTIC_MODES:
     rag_calc      hybrid_fy retrieval + calculator tool for all arithmetic
     rag_verified  hybrid_fy retrieval + claim splitting + claim-level verification + revision/abstain
+    agent         planner -> executor (3 logged tools) -> answer -> critic -> replan/abstain (src/agents/pec.py)
+    agent_nocritic  same without the critic
 
 The four conditions of the study: direct = LLM-only, hybrid_fy = RAG, rag_calc, rag_verified.
 """
@@ -131,6 +133,8 @@ class RAGPipeline:
         self.top_k = top_k
         self.logger = logger
         import src.agents.modes  # noqa: F401  registers rag_calc / rag_verified in AGENTIC_MODES
+        import src.agents.pec  # noqa: F401  registers agent / agent_nocritic
+        self.memory = None  # set to a SessionMemory by the web UI
 
     def retrieve(self, question, mode, top_k=None):
         top_k = top_k or self.top_k

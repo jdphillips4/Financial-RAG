@@ -1,0 +1,956 @@
+﻿"id","company_question","claim_type","claim","evidence","human_label","notes"
+"c01","Does Adobe have an improving Free cashflow conversion as of FY2022?","calculation","Adobe's free cash flow conversion was approximately 155.51% in FY2022.","[ADBE 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Our primary source of cash is receipts from revenue. Our primary uses of cash are our stock repurchase program as described below and general business expenses including payroll, marketing and third-party hosting services. Other sources of cash include proceeds from participation in the employee stock purchase plan. Other uses of cash include business acquisitions, purchases of property and equipment and payments for taxes related to net share settlement of equity awards.
+Cash Flows from Operating Activities
+For fiscal 2022, net cash provided by operating activities of $7.84 billion was primar
+---
+[ADBE 10-K FY2022 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] (In millions)
+[TABLE]
+Years Ended
+Deferred revenue | 536 | 1,053 | 258
+Net cash provided by operating activities | 7,838 | 7,230 | 5,727
+Cash flows from investing activities:
+Purchases of short-term investments | ( 909 ) | ( 1,533 ) | ( 1,071 )
+Maturities of short-term investments | 683 | 877 | 915
+Proceeds from sales of short-term investments | 270 | 191 | 167
+Acquisitions, net of cash acquired | ( 126 ) | ( 2,682 ) | —
+Purchases of property and equipment | ( 442 ) | ( 348 ) | ( 419 )
+Purchases of long-term investments, intangibles and other assets | ( 46 ) | ( 42 ) | ( 15 )
+Proceeds from sal
+---
+[ADBE 10-K FY2017 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Our primary source of cash is receipts from revenue. The primary uses of cash are payroll related expenses, general operating expenses including marketing, travel and office rent, and cost of revenue. Other sources of cash are proceeds from participation in the employee stock purchase plan. Other uses of cash include our stock repurchase program, which is described below, business acquisitions and purchases of property and equipment.
+Cash Flows from Operating Activities
+For fiscal 2017, net cash provided by operating activities of
+$2.91 billion
+---
+[ADBE 10-K FY2017 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Cash Flows from Investing Activities
+For fiscal 2017, net cash used for investing activities of
+$442.9 million
+was primarily due to purchases of short-term investments and our acquisition of TubeMogul. Other uses of cash included purchases of property and equipment, including the Almaden Tower and long-term investments and other assets. These cash outflows were offset in part by sales and maturities of short-term investments.
+For fiscal 2016, net cash used for investing activities of
+$960.0 million
+was primarily due to purchases of short-term investments. Other uses of cash represented purchas","not_supported","Operating cash flow: $7,838 million for FY2022, in the cash flow table.
+Capital spending: $442 million for ""Purchases of property and equipment"".
+The denominator: there's no net income figure on screen, and none of the passages define ""free cash flow conversion"". The FY2017 passages are from the wrong year."
+"c02","What was Amazon's total revenue in fiscal 2023?","reported_fact","The company reported $574,785 million in revenue for fiscal 2025.","[AMZN 10-K FY2023 ] 50
+Table of Contents
+2023. As of December 31, 2022 and 2023, our total self-insurance liabilities were $
+4.0
+billion and $
+6.3
+billion and are included in “Accrued expenses and other” on our consolidated balance sheets.
+Unearned Revenue
+Unearned revenue is recorded when payments are received or due in advance of performing our service obligations and is recognized over the service period. Unearned revenue primarily relates to prepayments of AWS services and Amazon Prime memberships. Our total unearned revenue as of December 31, 2022 was $
+16.1
+billion, of which $
+12.4
+billion was recognized as
+---
+[AMZN 10-K FY2023 ] •
+Operating income is expected to be between $8.0 billion and $12.0 billion, compared with $4.8 billion in first quarter 2023. This guidance includes approximately $0.9 billion lower depreciation expense due to an increase in the estimated useful life of our servers beginning on January 1, 2024.
+•
+This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded.
+31
+---
+[AMZN 10-K FY2023 ] 3.1
+billion. We had previously increased the useful life of our servers from
+four years
+to
+five years
+in January 2022.
+For the year ended December 31, 2022, we recorded approximately $
+1.1
+billion, of which $
+720
+million was recorded in the fourth quarter, of impairments of property and equipment and operating leases primarily related to physical stores. These charges were recorded in “Other operating expense (income), net” on our consolidated statements of operations and primarily impacted our North America segment. For the year ended December 31, 2022, we also recorded expenses of approximat
+---
+[AMZN 10-K FY2023 ] ___________________
+(1)
+The related tax benefits were $
+2.7
+billion, $
+4.3
+billion, and $
+5.4
+billion for 2021, 2022, and 2023.
+63
+Table of Contents","not_supported",""
+"c03","What was AMD's net income in fiscal 2022?","reported_fact","AMD reported net income of $2,311 million for fiscal 2022.","[AMD 10-K FY2023 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] [TABLE]
+December 31, 2022 | December 25, 2021
+(in millions)
+Net revenue | $24,117 | $20,150
+Net income | $2,311 | $8
+[/TABLE]
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Other Income (Expense), net
+Other income (expense), net is primarily comprised of interest income from short-term investments, changes in valuation of equity investments and foreign currency transaction gains and losses.
+Other income, net was $8 million in 2022 compared to $55 million of Other income, net in 2021. The change was primarily due to a $62 million decrease in the fair value of equity investments in 2022 compared to an increase in fair value of $56 million from equity investments in 2021, partially offset by $65 million of interest income driven mainly by rising interest rates in 20
+---
+[AMD 10-K FY2022 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] [TABLE]
+December 31, 2022 | December 25, 2021
+(in millions)
+Net revenue | $24,117 | $20,150
+Net income | $2,311 | $8
+[/TABLE]
+---
+[AMD 10-K FY2022 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] The following table summarizes the components of Other income (expense), net:
+[TABLE]
+Year Ended
+December 31, 2022 | December 25, 2021 | December 26, 2020
+(In millions)
+Interest income | $65 | $8 | $8
+Loss on debt redemption, repurchase and conversion | — | ( 7 ) | ( 54 )
+Gains (losses) on equity investments, net | ( 62 ) | 56 | 2
+Other income (expense) | 5 | ( 2 ) | ( 3 )
+Other income (expense), net | $8 | $55 | $( 47 )
+[/TABLE]","supported",""
+"c04","From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?","reported_fact","Data Center segment sales were $3,694 million in FY21.","[AMD 10-K FY2021 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] The following table provides a summary of net revenue and operating income (loss) by segment for 2021 and 2020:
+[TABLE]
+December 25, 2021 | December 26, 2020
+(In millions)
+Net revenue:
+Computing and Graphics | $9,332 | $6,432
+Enterprise, Embedded and Semi-Custom | 7,102 | 3,331
+Total net revenue | $16,434 | $9,763
+Operating income (loss):
+Computing and Graphics | $2,090 | $1,266
+Enterprise, Embedded and Semi-Custom | 1,979 | 391
+All Other | (421) | (288)
+Total operating income | $3,648 | $1,369
+[/TABLE]
+---
+[AMD 10-K FY2021 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] 72
+NOTE 14 –
+Segment Reporting
+Management, including the Chief Operating Decision Maker, who is the Company’s Chief Executive Officer, reviews and assesses operating performance using segment net revenue and operating income (loss). These performance measures include the allocation of expenses to the operating segments based on management’s judgment.
+The Company has the following
+two
+reportable segments:
+•
+the Computing and Graphics segment, which primarily includes desktop and notebook microprocessors, accelerated processing units that integrate microprocessors and graphics, chipsets, discret
+---
+[AMD 10-K FY2021 Item 1] Cloud Gaming and VDI
+.
+Our visual cloud GPU offerings include products in the Radeon Instinct and Radeon PRO V families. Our visual cloud data center GPUs include a range of solutions tailored towards workloads requiring remote visualization, such as Desktop-as-a-Service, Workstation-as-a-Service and Cloud Gaming. These GPUs are designed to cover the full range of graphical application acceleration, from light desktop to workstation tasks, multi-GPU high end rendering, and cloud gaming activities. Our software solutions carry certification for a number of professional software vendor applicati
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] The following table provides a summary of net revenue and operating income (loss) by segment for 2022 and 2021:
+[TABLE]
+Year Ended
+December 31, 2022 | December 25, 2021
+(In millions)
+Net revenue:
+Data Center | $6,043 | $3,694
+Client | 6,201 | 6,887
+Gaming | 6,805 | 5,607
+Embedded | 4,552 | 246
+Total net revenue | $23,601 | $16,434
+Operating income (loss):
+Data Center | $1,848 | $991
+Client | 1,190 | 2,088
+Gaming | 953 | 934
+Embedded | 2,252 | 44
+All Other | (4,979) | (409)
+Total operating income (loss) | $1,264 | $3,648
+[/TABLE]","supported",""
+"c05","What was AMD's operating margin in fiscal 2022, as a percentage of revenue?","reported_fact","AMD reported total net revenue of $23,601 million in fiscal 2022.","[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] The following table provides a summary of net revenue and operating income (loss) by segment for 2022 and 2021:
+[TABLE]
+Year Ended
+December 31, 2022 | December 25, 2021
+(In millions)
+Net revenue:
+Data Center | $6,043 | $3,694
+Client | 6,201 | 6,887
+Gaming | 6,805 | 5,607
+Embedded | 4,552 | 246
+Total net revenue | $23,601 | $16,434
+Operating income (loss):
+Data Center | $1,848 | $991
+Client | 1,190 | 2,088
+Gaming | 953 | 934
+Embedded | 2,252 | 44
+All Other | (4,979) | (409)
+Total operating income (loss) | $1,264 | $3,648
+[/TABLE]
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] reflected in cost of sales, resulting in a negative impact to our gross margin in that period. If in any period we are able to sell inventories that had been written down to a level below the ultimate realized selling price in a previous period, related revenue would be recorded with a lower or no offsetting charge to cost of sales resulting in a net benefit to our gross margin in that period. Overall, our estimates of inventory carrying value adjustments have been materially consistent with actual results.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Introduction
+In this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “us,” “our” or “AMD”), including a discussion of our results of operations for 2022 compared to 2021, an analysis of changes in our financial condition and a discussion of our off-balance sheet arrangements. Discussions of 2020 items and year-to-year comparisons between 2021 and 2020 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Resu
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] was 45%, compared to 48% in 2021. The decrease in gross margin was primarily due to amortization of intangible assets associated with the Xilinx acquisition. Operating income for 2022 was $1.3 billion compared to operating income of $3.6 billion for 2021. The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition. Net income for 2022 was $1.3 billion compared to $3.2 billion in the prior year. The decrease in net income was primarily driven by lower operating income.","supported",""
+"c06","What was AMD's operating margin in fiscal 2022, as a percentage of revenue?","reported_fact","AMD reported net revenue of $24,117 million in fiscal 2022.","[AMD 10-K FY2022 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] [TABLE]
+December 31, 2022 | December 25, 2021
+(in millions)
+Net revenue | $24,117 | $20,150
+Net income | $2,311 | $8
+[/TABLE]
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] reflected in cost of sales, resulting in a negative impact to our gross margin in that period. If in any period we are able to sell inventories that had been written down to a level below the ultimate realized selling price in a previous period, related revenue would be recorded with a lower or no offsetting charge to cost of sales resulting in a net benefit to our gross margin in that period. Overall, our estimates of inventory carrying value adjustments have been materially consistent with actual results.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Introduction
+In this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “us,” “our” or “AMD”), including a discussion of our results of operations for 2022 compared to 2021, an analysis of changes in our financial condition and a discussion of our off-balance sheet arrangements. Discussions of 2020 items and year-to-year comparisons between 2021 and 2020 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Resu
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] was 45%, compared to 48% in 2021. The decrease in gross margin was primarily due to amortization of intangible assets associated with the Xilinx acquisition. Operating income for 2022 was $1.3 billion compared to operating income of $3.6 billion for 2021. The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition. Net income for 2022 was $1.3 billion compared to $3.2 billion in the prior year. The decrease in net income was primarily driven by lower operating income.","supported",""
+"c07","What was Qualcomm's research and development expense in fiscal 2025?","reported_fact","The company reported $9.0 billion in revenue for fiscal 2025.","[QCOM 10-K FY2025 Item 7. Management] 2025 vs. 2024
+The increase in research and development expenses in fiscal 2025 was primarily due to a $118 million increase in share-based compensation expense. Our costs related to the development of wireless and integrated circuit technologies (including investments in key growth and diversification initiatives) remained approximately flat, primarily driven by $314 million in higher non-recurring engineering cost reimbursements for product-related development work, partially offset by an increase in employee-related costs.
+---
+[QCOM 10-K FY2025 Item 7. Management] •
+Our research and development expenditures were $9.0 billion in fiscal 2025 and $8.9 billion in fiscal 2024.
+•
+Cash outflows for capital expenditures were $1.2 billion in fiscal 2025 and $1.0 billion in fiscal 2024. We expect capital expenditures to increase from fiscal 2025 in the near term primarily to support the testing of our integrated circuits.
+•
+Amounts related to future lease payments for operating lease obligations at
+September 28, 2025
+totaled $1.1 billion, with $142 million expected to be paid within the next 12 months.
+•
+---
+[QCOM 10-K FY2025 Item 7. Management] 2025 vs. 2024
+The increase in selling, general and administrative expenses in fiscal 2025 was primarily due to:
++
+$231 million increase in sales and marketing expenses (including investments in key growth and diversification initiatives)
++
+---
+[QCOM 10-K FY2025 Item 7. Management] 2025 vs. 2024
+The increase in revenues in fiscal 2025 was primarily due to:
++
+$5.1 billion in higher equipment and services revenue from our QCT segment
++","not_supported",""
+"c08","What was Adobe's gross profit in fiscal 2023?","reported_fact","Adobe's Digital Media segment gross profit in fiscal 2023 was $13,551 million.","[ADBE 10-K FY2023 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] Our segment revenue and results for fiscal 2023, 2022 and 2021 were as follows:
+[TABLE]
+(dollars in millions) | Digital Media | Digital Experience | Publishing and Advertising | Total
+Fiscal 2023
+Revenue | $14,216 | $4,893 | $300 | $19,409
+Cost of revenue | 665 | 1,603 | 86 | 2,354
+Gross profit | $13,551 | $3,290 | $214 | $17,055
+Gross profit as a percentage of revenue | 95% | 67% | 71% | 88%
+Fiscal 2022
+Revenue | $12,842 | $4,422 | $342 | $17,606
+Cost of revenue | 561 | 1,502 | 102 | 2,165
+Gross profit | $12,281 | $2,920 | $240 | $15,441
+Gross profit as a percentage of revenue | 96% | 66% | 7
+---
+[ADBE 10-K FY2021 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] Our segment revenue and results for fiscal 2021, 2020 and 2019 were as follows:
+[TABLE]
+(dollars in millions) | Digital Media | Digital Experience | Publishing and Advertising | Total
+Fiscal 2021
+Revenue | $11,520 | $3,867 | $398 | $15,785
+Cost of revenue | 429 | 1,321 | 115 | 1,865
+Gross profit | $11,091 | $2,546 | $283 | $13,920
+Gross profit as a percentage of revenue | 96% | 66% | 71% | 88%
+Fiscal 2020
+Revenue | $9,233 | $3,125 | $510 | $12,868
+Cost of revenue | 352 | 1,126 | 244 | 1,722
+Gross profit | $8,881 | $1,999 | $266 | $11,146
+Gross profit as a percentage of revenue | 96% | 64% | 52
+---
+[ADBE 10-K FY2017 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] were as follows (dollars in thousands):
+[TABLE]
+Digital Media | Digital Marketing | Print and Publishing | Total
+Fiscal 2017
+Revenue | $5,010,579 | $2,120,032 | $170,894 | $7,301,505
+Cost of revenue | 239,994 | 763,468 | 7,029 | 1,010,491
+Gross profit | $4,770,585 | $1,356,564 | $163,865 | $6,291,014
+Gross profit as a percentage of revenue | 95% | 64% | 96% | 86%
+Fiscal 2016
+Revenue | $3,941,011 | $1,736,585 | $176,834 | $5,854,430
+Cost of revenue | 231,074 | 581,093 | 7,741 | 819,908
+Gross profit | $3,709,937 | $1,155,492 | $169,093 | $5,034,522
+Gross profit as a percentage of revenue | 94% |
+---
+[ADBE 10-K FY2015 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] were as follows (dollars in thousands):
+[TABLE]
+Digital Media | Digital Marketing | Print and Publishing | Total
+Fiscal 2015
+Revenue | $3,095,160 | $1,508,858 | $191,493 | $4,795,511
+Cost of revenue | 210,587 | 525,309 | 8,421 | 744,317
+Gross profit | $2,884,573 | $983,549 | $183,072 | $4,051,194
+Gross profit as a percentage of revenue | 93% | 65% | 96% | 84%
+Fiscal 2014
+Revenue | $2,603,179 | $1,355,216 | $188,670 | $4,147,065
+Cost of revenue | 148,958 | 463,772 | 9,350 | 622,080
+Gross profit | $2,454,221 | $891,444 | $179,320 | $3,524,985
+Gross profit as a percentage of revenue | 94% | 66% |","supported",""
+"c09","What was AMD's net income in fiscal 2022?","reported_fact","The reported figure is $2,311 million.","[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Other Income (Expense), net
+Other income (expense), net is primarily comprised of interest income from short-term investments, changes in valuation of equity investments and foreign currency transaction gains and losses.
+Other income, net was $8 million in 2022 compared to $55 million of Other income, net in 2021. The change was primarily due to a $62 million decrease in the fair value of equity investments in 2022 compared to an increase in fair value of $56 million from equity investments in 2021, partially offset by $65 million of interest income driven mainly by rising interest rates in 20
+---
+[AMD 10-K FY2022 Item 15. EXHIBITS, FINANCIAL STATEMENT SCHEDULES] Table of Contents
+[TABLE]
+*10.29 | 2017 Employee Stock Purchase Plan, as amended and restated October 12, 2017, filed as Exhibit 10.98 to AMD's Annual Report on Form 10-K for the fiscal year ended December 30, 2017, is hereby incorporated by reference.
+*10.30 | Form of Stock Option Agreement for Senior Vice Presidents and Above under the 2004 Equity Incentive Plan, filed as Exhibit 10.99 to AMD's Annual Report on Form 10-K for the fiscal year ended December 30, 2017, is hereby incorporated by reference.
+*10.31 | Form of Restricted Stock Unit Award Agreement for Senior Vice Presidents and Above
+---
+[AMD 10-K FY2022 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] [TABLE]
+December 31, 2022 | December 25, 2021
+(in millions)
+Net revenue | $24,117 | $20,150
+Net income | $2,311 | $8
+[/TABLE]
+---
+[AMD 10-K FY2022 Item 15. EXHIBITS, FINANCIAL STATEMENT SCHEDULES] [TABLE]
+Exhibit | Description of Exhibits
+4.2 | Indenture by and among Advanced Micro Devices, Inc. and Wells Fargo Bank N.A., dated September 14, 2016, filed as Exhibit 4.1 to AMD's Current Report on Form 8-K dated September 14, 2016, is hereby incorporated by reference.
+4.3 | First Supplemental Indenture governing 2.125% Convertible Senior Notes due 2026, including Form of 2.125% Note, between Advanced Micro Devices, Inc. and Wells Fargo Bank, N.A. dated September 14, 2016, filed as Exhibit 4.2 to AMD's Current Report on Form 8-K dated September 14, 2016, is hereby incorporated by reference.","not_supported","label vague claim not supported"
+"c10","What was Adobe's gross profit in fiscal 2023?","reported_fact","Adobe's total gross profit in fiscal 2023 was $17,055 million.","[ADBE 10-K FY2023 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] Our segment revenue and results for fiscal 2023, 2022 and 2021 were as follows:
+[TABLE]
+(dollars in millions) | Digital Media | Digital Experience | Publishing and Advertising | Total
+Fiscal 2023
+Revenue | $14,216 | $4,893 | $300 | $19,409
+Cost of revenue | 665 | 1,603 | 86 | 2,354
+Gross profit | $13,551 | $3,290 | $214 | $17,055
+Gross profit as a percentage of revenue | 95% | 67% | 71% | 88%
+Fiscal 2022
+Revenue | $12,842 | $4,422 | $342 | $17,606
+Cost of revenue | 561 | 1,502 | 102 | 2,165
+Gross profit | $12,281 | $2,920 | $240 | $15,441
+Gross profit as a percentage of revenue | 96% | 66% | 7
+---
+[ADBE 10-K FY2021 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] Our segment revenue and results for fiscal 2021, 2020 and 2019 were as follows:
+[TABLE]
+(dollars in millions) | Digital Media | Digital Experience | Publishing and Advertising | Total
+Fiscal 2021
+Revenue | $11,520 | $3,867 | $398 | $15,785
+Cost of revenue | 429 | 1,321 | 115 | 1,865
+Gross profit | $11,091 | $2,546 | $283 | $13,920
+Gross profit as a percentage of revenue | 96% | 66% | 71% | 88%
+Fiscal 2020
+Revenue | $9,233 | $3,125 | $510 | $12,868
+Cost of revenue | 352 | 1,126 | 244 | 1,722
+Gross profit | $8,881 | $1,999 | $266 | $11,146
+Gross profit as a percentage of revenue | 96% | 64% | 52
+---
+[ADBE 10-K FY2017 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] were as follows (dollars in thousands):
+[TABLE]
+Digital Media | Digital Marketing | Print and Publishing | Total
+Fiscal 2017
+Revenue | $5,010,579 | $2,120,032 | $170,894 | $7,301,505
+Cost of revenue | 239,994 | 763,468 | 7,029 | 1,010,491
+Gross profit | $4,770,585 | $1,356,564 | $163,865 | $6,291,014
+Gross profit as a percentage of revenue | 95% | 64% | 96% | 86%
+Fiscal 2016
+Revenue | $3,941,011 | $1,736,585 | $176,834 | $5,854,430
+Cost of revenue | 231,074 | 581,093 | 7,741 | 819,908
+Gross profit | $3,709,937 | $1,155,492 | $169,093 | $5,034,522
+Gross profit as a percentage of revenue | 94% |
+---
+[ADBE 10-K FY2015 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] were as follows (dollars in thousands):
+[TABLE]
+Digital Media | Digital Marketing | Print and Publishing | Total
+Fiscal 2015
+Revenue | $3,095,160 | $1,508,858 | $191,493 | $4,795,511
+Cost of revenue | 210,587 | 525,309 | 8,421 | 744,317
+Gross profit | $2,884,573 | $983,549 | $183,072 | $4,051,194
+Gross profit as a percentage of revenue | 93% | 65% | 96% | 84%
+Fiscal 2014
+Revenue | $2,603,179 | $1,355,216 | $188,670 | $4,147,065
+Cost of revenue | 148,958 | 463,772 | 9,350 | 622,080
+Gross profit | $2,454,221 | $891,444 | $179,320 | $3,524,985
+Gross profit as a percentage of revenue | 94% | 66% |","supported",""
+"c11","By what percentage did Microsoft's net income change between fiscal 2021 and fiscal 2022?","reported_fact","Microsoft reported net income of $72,738 million in fiscal 2022.","[MSFT 10-K FY2022 Item 8] COMPREHENSIVE INCOME STATEMENTS
+[TABLE]
+(In millions)
+Year Ended June 30, | 2022 | 2021 | 2020
+Net income | $72,738 | $61,271 | $44,281
+Other comprehensive income (loss), net of tax:
+Net change related to derivatives | 6 | 19 | ( 38)
+Net change related to investments | ( 5,360) | ( 2,266) | 3,990
+Translation adjustments and other | ( 1,146) | 873 | ( 426)
+Other comprehensive income (loss) | ( 6,500) | ( 1,374) | 3,526
+Comprehensive income | $66,238 | $59,897 | $47,807
+[/TABLE]
+---
+[MSFT 10-K FY2023 Item 8] billion, respectively.
+As of June 30, 2023, 2022, and 2021, we had accrued interest expense related to uncertain tax positions of $
+5.2
+billion, $
+4.3
+billion, and $
+4.3
+billion, respectively, net of income tax benefits. The provision for income taxes for fiscal years 2023, 2022, and 2021 included interest expense related to uncertain tax positions of $
+918
+million, $
+36
+million, and $
+274
+million, respectively, net of income tax benefits.
+---
+[MSFT 10-K FY2022 Item 8] Item 8
+As of June 30, 2022, 2021, and 2020, we had accrued interest expense related to uncertain tax positions of $
+4.3
+billion, $
+4.3
+billion, and $
+4.0
+billion, respectively, net of income tax benefits. The provision for income taxes for fiscal years 2022, 2021, and 2020 included interest expense related to uncertain tax positions of $
+36
+million, $
+274
+million, and $
+579
+million, respectively, net of income tax benefits.
+---
+[MSFT 10-K FY2022 Item 7] Adjusted
+net income and
+adjusted
+diluted earnings per share (“EPS”)
+are non-GAAP financial measures which
+exclude
+the net income
+tax
+benefit related to transfer of intangible properties
+in the first quarter of fiscal year 2022 and the net income tax benefit related to an India Supreme Court decision on withholding taxes in the third quarter of fiscal year 2021
+. Refer to the Non-GAAP Financial Measures section below for a reconciliation of our financial results reported in accordance with GAAP to non-GAAP financial results.
+See Note 12 – Income Taxes of the Notes to Financial Statements (Part ","supported",""
+"c12","What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explai","management_explanation","AMD's decrease in operating income in fiscal 2022 was primarily driven by the amortization of intangible assets associated with the Xilinx acquisition.","[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] was 45%, compared to 48% in 2021. The decrease in gross margin was primarily due to amortization of intangible assets associated with the Xilinx acquisition. Operating income for 2022 was $1.3 billion compared to operating income of $3.6 billion for 2021. The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition. Net income for 2022 was $1.3 billion compared to $3.2 billion in the prior year. The decrease in net income was primarily driven by lower operating income.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] reflected in cost of sales, resulting in a negative impact to our gross margin in that period. If in any period we are able to sell inventories that had been written down to a level below the ultimate realized selling price in a previous period, related revenue would be recorded with a lower or no offsetting charge to cost of sales resulting in a net benefit to our gross margin in that period. Overall, our estimates of inventory carrying value adjustments have been materially consistent with actual results.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Introduction
+In this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “us,” “our” or “AMD”), including a discussion of our results of operations for 2022 compared to 2021, an analysis of changes in our financial condition and a discussion of our off-balance sheet arrangements. Discussions of 2020 items and year-to-year comparisons between 2021 and 2020 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Resu
+---
+[AMD 10-K FY2015 Item 1A. RISK FACTORS] negative impact on our gross margin in that period. If in any period we are able to sell inventories that were not valued or that had been written down in a previous period, related revenues would be recorded without any offsetting charge to cost of sales, resulting in a net benefit to our gross margin in that period.","supported",""
+"c13","What was Qualcomm's net income in fiscal 2024?","reported_fact","Qualcomm's net income in fiscal 2024 was $10.1 billion.","[QCOM 10-K FY2024 Item 7. Management] 40
+Fiscal 2024 Overview
+Revenues were $39.0 billion, an increase of 9% compared to revenues of $35.8 billion in fiscal 2023, with net income of $10.1 billion, an increase of 40% compared to net income of $7.2 billion in fiscal 2023. Our fiscal 2024 results included:
+•
+QCT revenues increased by 9% in fiscal 2024 compared to the prior year, primarily due to higher handsets and automotive revenues, partially offset by lower IoT revenues.
+•
+QTL revenues increased by 5% in fiscal 2024 compared to the prior year, primarily due to an increase in estimated sales of 3G/4G/5G-based multimode products.
+•
+---
+[QCOM 10-K FY2025 Item 7. Management] 38
+Fiscal 2025 Overview
+Revenues were $44.3 billion, an increase of 14% compared to revenues of $39.0 billion in fiscal 2024, with net income of $5.5 billion, a decrease of 45% compared to net income of $10.1 billion in fiscal 2024. Key items from fiscal 2025 included:
+•
+QCT revenues increased by 16% in fiscal 2025 compared to the prior year, primarily due to higher handsets, IoT and automotive revenues.
+•
+QTL revenues remained approximately flat in fiscal 2025 compared to the prior year.
+•
+We recorded a charge of $5.7 billion to income tax expense to establish a valuation allowance in the fou
+---
+[QCOM 10-K FY2024 Item 16. Form 10-K Summary] The components of income from continuing operations before income taxes by U.S. and foreign jurisdictions were as follows (in millions):
+[TABLE]
+2024 | 2023 | 2022
+United States | $9,169 | $6,400 | $12,537
+Foreign | 1,167 | 1,043 | 2,461
+$10,336 | $7,443 | $14,998
+[/TABLE]
+---
+[QCOM 10-K FY2024 Item 7. Management] Cash, cash equivalents and marketable securities.
+The net increase in cash, cash equivalents and marketable securities in fiscal 2024 was primarily due to net cash provided by operating activities and $383 million in proceeds from the issuance of common stock (primarily under our Employee Stock Purchase Plan), partially offset by $4.1 billion in payments to repurchase shares of our common stock, $3.7 billion in cash dividends paid, $1.0 billion in capital expenditures, $932 million in payments of tax withholdings related to the vesting of share-based awards and $914 million in repayments of no","supported",""
+"c14","Did AMD report customer concentration in FY22?","reported_fact","One customer accounted for 16% of AMD’s consolidated net revenue in fiscal 2022.","[AMD 10-K FY2022 Item 1] We work closely with our customers to define product features, performance and timing of new products so that the products we are developing meet our customers’ needs. We also employ application engineers to assist our customers in designing, testing and qualifying system designs that incorporate our products. We believe that our commitment to customer service and design support improves our customers’ time-to-market and fosters relationships that encourage customers to use the next generation of our products.
+8
+Table of Contents
+We also work with our customers to create differentiated product
+---
+[AMD 10-K FY2022 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] The following table summarizes sales to major customers that accounted for at least 10% of the Company’s consolidated net revenue for the respective years:
+[TABLE]
+Year Ended
+December 31, 2022 | December 25, 2021 | December 26, 2020
+Customer A | 16% | 14% | *
+Customer B | * | 11% | *
+[/TABLE]
+---
+[AMD 10-K FY2023 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] The following table summarizes sales to major customers that accounted for at least 10% of the Company’s consolidated net revenue for the respective years:
+[TABLE]
+Year Ended
+Segment | December 30, 2023 | December 31, 2022 | December 25, 2021
+Customer A | Gaming | 18% | 16% | 14%
+Customer B | Client | * | * | 11%
+[/TABLE]
+---
+[AMD 10-K FY2021 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] The following table summarizes sales to major customers that accounted for at least 10% of the Company’s consolidated net revenue for the respective years:
+[TABLE]
+December 25, 2021 | December 26, 2020 | December 28, 2019
+Customer A | 14% | * | 12%
+Customer B | 11% | * | *
+[/TABLE]","supported",""
+"c15","What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explai","management_explanation","AMD's gross margin decrease in fiscal 2022 was primarily due to the amortization of intangible assets associated with the Xilinx acquisition.","[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] was 45%, compared to 48% in 2021. The decrease in gross margin was primarily due to amortization of intangible assets associated with the Xilinx acquisition. Operating income for 2022 was $1.3 billion compared to operating income of $3.6 billion for 2021. The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition. Net income for 2022 was $1.3 billion compared to $3.2 billion in the prior year. The decrease in net income was primarily driven by lower operating income.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] reflected in cost of sales, resulting in a negative impact to our gross margin in that period. If in any period we are able to sell inventories that had been written down to a level below the ultimate realized selling price in a previous period, related revenue would be recorded with a lower or no offsetting charge to cost of sales resulting in a net benefit to our gross margin in that period. Overall, our estimates of inventory carrying value adjustments have been materially consistent with actual results.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Introduction
+In this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “us,” “our” or “AMD”), including a discussion of our results of operations for 2022 compared to 2021, an analysis of changes in our financial condition and a discussion of our off-balance sheet arrangements. Discussions of 2020 items and year-to-year comparisons between 2021 and 2020 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Resu
+---
+[AMD 10-K FY2015 Item 1A. RISK FACTORS] negative impact on our gross margin in that period. If in any period we are able to sell inventories that were not valued or that had been written down in a previous period, related revenues would be recorded without any offsetting charge to cost of sales, resulting in a net benefit to our gross margin in that period.","supported",""
+"c16","By what percentage did Microsoft's net income change between fiscal 2021 and fiscal 2022?","calculation","Microsoft's net income increased by 18.72% from fiscal 2021 to fiscal 2022.","[MSFT 10-K FY2022 Item 8] COMPREHENSIVE INCOME STATEMENTS
+[TABLE]
+(In millions)
+Year Ended June 30, | 2022 | 2021 | 2020
+Net income | $72,738 | $61,271 | $44,281
+Other comprehensive income (loss), net of tax:
+Net change related to derivatives | 6 | 19 | ( 38)
+Net change related to investments | ( 5,360) | ( 2,266) | 3,990
+Translation adjustments and other | ( 1,146) | 873 | ( 426)
+Other comprehensive income (loss) | ( 6,500) | ( 1,374) | 3,526
+Comprehensive income | $66,238 | $59,897 | $47,807
+[/TABLE]
+---
+[MSFT 10-K FY2023 Item 8] billion, respectively.
+As of June 30, 2023, 2022, and 2021, we had accrued interest expense related to uncertain tax positions of $
+5.2
+billion, $
+4.3
+billion, and $
+4.3
+billion, respectively, net of income tax benefits. The provision for income taxes for fiscal years 2023, 2022, and 2021 included interest expense related to uncertain tax positions of $
+918
+million, $
+36
+million, and $
+274
+million, respectively, net of income tax benefits.
+---
+[MSFT 10-K FY2022 Item 8] Item 8
+As of June 30, 2022, 2021, and 2020, we had accrued interest expense related to uncertain tax positions of $
+4.3
+billion, $
+4.3
+billion, and $
+4.0
+billion, respectively, net of income tax benefits. The provision for income taxes for fiscal years 2022, 2021, and 2020 included interest expense related to uncertain tax positions of $
+36
+million, $
+274
+million, and $
+579
+million, respectively, net of income tax benefits.
+---
+[MSFT 10-K FY2022 Item 7] Adjusted
+net income and
+adjusted
+diluted earnings per share (“EPS”)
+are non-GAAP financial measures which
+exclude
+the net income
+tax
+benefit related to transfer of intangible properties
+in the first quarter of fiscal year 2022 and the net income tax benefit related to an India Supreme Court decision on withholding taxes in the third quarter of fiscal year 2021
+. Refer to the Non-GAAP Financial Measures section below for a reconciliation of our financial results reported in accordance with GAAP to non-GAAP financial results.
+See Note 12 – Income Taxes of the Notes to Financial Statements (Part ","supported",""
+"c17","What is the FY2016 COGS for Microsoft? Please state answer in USD millions. Provide a response to the question by primarily using the statement of income.","reported_fact","Microsoft's FY2016 total cost of revenue (COGS) was $32,780 million.","[MSFT 10-K FY2016 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] INCOME STATEMENTS
+[TABLE]
+(In millions, except per share amounts)
+Year Ended June 30, | 2016 | 2015 | 2014
+Revenue:
+Product | $61,502 | $75,956 | $72,948
+Service and other | 23,818 | 17,624 | 13,885
+Total revenue | 85,320 | 93,580 | 86,833
+Cost of revenue:
+Product | 17,880 | 21,410 | 16,681
+Service and other | 14,900 | 11,628 | 10,397
+Total cost of revenue | 32,780 | 33,038 | 27,078
+Gross margin | 52,540 | 60,542 | 59,755
+Research and development | 11,988 | 12,046 | 11,381
+Sales and marketing | 14,697 | 15,713 | 15,811
+General and administrative | 4,563 | 4,611 | 4,677
+Impairment, integration,
+---
+[MSFT 10-K FY2016 Item 8] [TABLE]
+(a) | Reflects the impact of the net revenue deferral from Windows 10 of $1.3 billion, $1.7 billion, $1.6 billion, and $2.0 billion, for the first, second,
+third, and fourth quarter of fiscal year 2016, respectively, and $6.6 billion for fiscal year 2016.
+[/TABLE]
+---
+[MSFT 10-K FY2016 Item 8] [TABLE]
+(a) | Revenue reconciling amounts and other for fiscal year 2016 primarily consisted of a net $6.6 billion of revenue deferrals related to sales of Windows 10.
+Revenue reconciling amounts for fiscal year 2015 included a net $303 million of previously deferred net revenue related to sales of bundled products and services (“Bundled Offerings”). Revenue reconciling amounts for fiscal year 2014
+included a net $349 million of revenue deferrals related to Bundled Offerings.
+[/TABLE]
+---
+[MSFT 10-K FY2016 Item 7] Key changes in expenses were:
+[TABLE]
+• | Cost of revenue decreased $258 million or 1%, mainly due to a reduction in phone sales, driven by the change in strategy for the phone business, offset in
+part by growth in commercial cloud and search advertising.
+[/TABLE]","supported",""
+"c18","What was Amazon's operating margin in fiscal 2023, as a percentage of revenue?","calculation","Amazon's operating margin in fiscal 2023 was approximately 6.41%.","[AMZN 10-K FY2023 ] (in millions, except per share data)
+[TABLE]
+Year Ended December 31,
+2021 | 2022 | 2023
+Net product sales | $241,787 | $242,901 | $255,887
+Net service sales | 228,035 | 271,082 | 318,898
+Total net sales | 469,822 | 513,983 | 574,785
+Operating expenses:
+Cost of sales | 272,344 | 288,831 | 304,739
+Fulfillment | 75,111 | 84,299 | 90,619
+Technology and infrastructure | 56,052 | 73,213 | 85,622
+Sales and marketing | 32,551 | 42,238 | 44,370
+General and administrative | 8,823 | 11,891 | 11,816
+Other operating expense (income), net | 62 | 1,263 | 767
+Total operating expenses | 444,943 | 501,735 | 537
+---
+[AMZN 10-K FY2023 ] •
+Operating income is expected to be between $8.0 billion and $12.0 billion, compared with $4.8 billion in first quarter 2023. This guidance includes approximately $0.9 billion lower depreciation expense due to an increase in the estimated useful life of our servers beginning on January 1, 2024.
+•
+This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded.
+31
+---
+[AMZN 10-K FY2023 ] Operating income was $12.2 billion and $36.9 billion for 2022 and 2023. We believe that operating income is a more meaningful measure than gross profit and gross margin due to the diversity of our product categories and services.
+The North America operating income in 2023, as compared to the operating loss in the prior year, is primarily due to increased unit sales and increased advertising sales, partially offset by increased shipping and fulfillment costs and increased technology and infrastructure costs.
+The decrease in International operating loss in absolute dollars in 2023, compared to t
+---
+[AMZN 10-K FY2023 ] 3.1
+billion. We had previously increased the useful life of our servers from
+four years
+to
+five years
+in January 2022.
+For the year ended December 31, 2022, we recorded approximately $
+1.1
+billion, of which $
+720
+million was recorded in the fourth quarter, of impairments of property and equipment and operating leases primarily related to physical stores. These charges were recorded in “Other operating expense (income), net” on our consolidated statements of operations and primarily impacted our North America segment. For the year ended December 31, 2022, we also recorded expenses of approximat","supported",""
+"c19","Does Adobe have an improving Free cashflow conversion as of FY2022?","cross_period","Adobe's free cash flow conversion improved from FY2021 to FY2022.","[ADBE 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Our primary source of cash is receipts from revenue. Our primary uses of cash are our stock repurchase program as described below and general business expenses including payroll, marketing and third-party hosting services. Other sources of cash include proceeds from participation in the employee stock purchase plan. Other uses of cash include business acquisitions, purchases of property and equipment and payments for taxes related to net share settlement of equity awards.
+Cash Flows from Operating Activities
+For fiscal 2022, net cash provided by operating activities of $7.84 billion was primar
+---
+[ADBE 10-K FY2022 Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA] (In millions)
+[TABLE]
+Years Ended
+Deferred revenue | 536 | 1,053 | 258
+Net cash provided by operating activities | 7,838 | 7,230 | 5,727
+Cash flows from investing activities:
+Purchases of short-term investments | ( 909 ) | ( 1,533 ) | ( 1,071 )
+Maturities of short-term investments | 683 | 877 | 915
+Proceeds from sales of short-term investments | 270 | 191 | 167
+Acquisitions, net of cash acquired | ( 126 ) | ( 2,682 ) | —
+Purchases of property and equipment | ( 442 ) | ( 348 ) | ( 419 )
+Purchases of long-term investments, intangibles and other assets | ( 46 ) | ( 42 ) | ( 15 )
+Proceeds from sal
+---
+[ADBE 10-K FY2017 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Our primary source of cash is receipts from revenue. The primary uses of cash are payroll related expenses, general operating expenses including marketing, travel and office rent, and cost of revenue. Other sources of cash are proceeds from participation in the employee stock purchase plan. Other uses of cash include our stock repurchase program, which is described below, business acquisitions and purchases of property and equipment.
+Cash Flows from Operating Activities
+For fiscal 2017, net cash provided by operating activities of
+$2.91 billion
+---
+[ADBE 10-K FY2017 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Cash Flows from Investing Activities
+For fiscal 2017, net cash used for investing activities of
+$442.9 million
+was primarily due to purchases of short-term investments and our acquisition of TubeMogul. Other uses of cash included purchases of property and equipment, including the Almaden Tower and long-term investments and other assets. These cash outflows were offset in part by sales and maturities of short-term investments.
+For fiscal 2016, net cash used for investing activities of
+$960.0 million
+was primarily due to purchases of short-term investments. Other uses of cash represented purchas","not_supported","assumes what conversion means"
+"c20","What was Amazon's operating income in fiscal 2022?","reported_fact","The amount is $12,248 million.","[AMZN 10-K FY2022 ] •
+Operating income is expected to be between $0 and $4.0 billion, compared with $3.7 billion in first quarter 2022.
+•
+This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded.
+30
+---
+[AMZN 10-K FY2022 ] Operating income (loss) by segment is as follows (in millions):
+[TABLE]
+Year Ended December 31,
+2021 | 2022
+Operating Income (Loss)
+North America | $7,271 | $(2,847)
+International | (924) | (7,746)
+AWS | 18,532 | 22,841
+Consolidated | $24,879 | $12,248
+[/TABLE]
+---
+[AMZN 10-K FY2022 ] Operating income was $24.9 billion and $12.2 billion for 2021 and 2022. We believe that operating income is a more meaningful measure than gross profit and gross margin due to the diversity of our product categories and services.
+The North America operating loss in 2022, as compared to the operating income in the prior year, is primarily due to increased fulfillment and shipping costs, due in part to increases in investments in our fulfillment network, transportation costs, and wage rates and incentives, increased technology and content costs, and growth in certain operating expenses, partiall
+---
+[AMZN 10-K FY2022 ] tax rate is greater when our pre-tax income is lower. In addition, we record valuation allowances against deferred tax assets when there is uncertainty about our ability to generate future income in relevant jurisdictions.","not_supported","vague"
+"c21","By what percentage did Adobe's net income change between fiscal 2020 and fiscal 2021?","reported_fact","Adobe's net income decreased by 8% from fiscal 2020 to fiscal 2021.","[ADBE 10-K FY2021 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] 42
+Table of Content
+s
+•
+Net income of $4.82 billion decreased by $438 million, or 8%, during fiscal 2021 from $5.26 billion in fiscal 2020 primarily due to the change in provision for income taxes, which was largely driven by the non-recurring benefit from income taxes recognized in fiscal 2020 associated with our intra-entity transfers of certain intellectual property rights. To a lesser extent, net income was also impacted by increases in operating expenses, offset by increases in revenue.
+•
+Net cash flows from operations of $7.23 billion during fiscal 2021 increased by $1.50 billion, or 26%
+---
+[ADBE 10-K FY2021 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] _________________________________________
+(**)
+Percentage is not meaningful.
+Our effective tax rate increased by approximately 41 percentage points during fiscal 2021 as compared to fiscal 2020. The higher effective tax rate was primarily due to the non-recurring tax benefits recognized during fiscal 2020 as a result of the change in our corporate tax trading structure, and the corresponding change in geographic mix of international income in fiscal 2021.
+Our effective tax rate for fiscal 2021 was lower than the U.S. federal statutory tax rate of 21% primarily due to tax benefits related to st
+---
+[ADBE 10-K FY2021 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Creative ARR exiting fiscal 2021 was $10.30 billion, up from $8.78 billion at the end of fiscal 2020. Document Cloud ARR exiting fiscal 2021 was $1.93 billion, up from $1.47 billion at the end of fiscal 2020. Total Digital Media ARR grew to $12.24 billion at the end of fiscal 2021, up from $10.26 billion at the end of fiscal 2020. Revaluing our ending ARR for fiscal 2021 using currency rates at the beginning of fiscal 2022, our Digital Media ARR at the end of fiscal 2021 would be $12.15 billion or approximately $86 million lower than the ARR reported above.
+Our success in driving growth in ARR
+---
+[ADBE 10-K FY2017 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] _________________________________________
+(*)
+Percentage is not meaningful.
+(**)
+Percentage is less than 1%.
+Interest and Other Income (Expense), Net
+Interest and other income (expense), net consists primarily of interest earned on cash, cash equivalents and short-term fixed income investments. Interest and other income (expense), net also includes gains and losses on fixed income investments and foreign exchange gains and losses other than any gains recorded to revenue from our hedging programs.
+Interest and other income (expense), net
+increased
+in fiscal 2017 as compared to fiscal 2016 due t","supported",""
+"c22","By what percentage did NVIDIA's total revenue change between fiscal 2023 and fiscal 2024?","calculation","The calculated change between -$760 million and $60,922 million is -8,116.05%.","[NVDA 10-K FY2024 Item 15. Exhibit and Financial Statement Schedules] :
+[TABLE]
+Year Ended
+Jan 28, 2024 | Jan 29, 2023 | Jan 30, 2022
+Revenue: | (In millions)
+United States | $26,966 | $8,292 | $4,349
+Taiwan | 13,405 | 6,986 | 8,544
+China (including Hong Kong) | 10,306 | 5,785 | 7,111
+Other countries | 10,245 | 5,911 | 6,910
+Total revenue | $60,922 | $26,974 | $26,914
+[/TABLE]
+---
+[NVDA 10-K FY2023 Item 15. EXHIBIT AND FINANCIAL STATEMENT SCHEDULES] No customer represented 10% or more of total revenue for fiscal years 2023, 2022 and 2021.
+85
+Table of Contents
+NVIDIA CORPORATION AND SUBSIDIARIES
+NOTES TO THE CONSOLIDATED FINANCIAL STATEMENTS
+(Continued)
+Two customers accounted for
+14
+% and
+11
+% of our accounts receivable balance as of January 29, 2023. Two customers each accounted for
+11
+% of our accounts receivable balance as of January 30, 2022.
+---
+[NVDA 10-K FY2025 Item 15. Exhibits and Financial Statement Schedules] * Less than 10% of total revenue.
+No customer represented 10% or more of total revenue for fiscal year 2023.
+---
+[NVDA 10-K FY2024 Item 15. Exhibit and Financial Statement Schedules] Revenue from sales to customers outside of the United States accounted for
+56
+%,
+69
+%, and
+84
+% of total revenue for fiscal years 2024, 2023, and 2022, respectively. The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.
+Sales to one customer represented
+13
+% of total revenue for fiscal year 2024, which was attributable to the Compute & Networking segment. No customer represented 10% or more of total revenue for fiscal years 2023 and 2022.","not_supported","splitter issue"
+"c23","What was Microsoft's research and development expense in fiscal 2022?","reported_fact","Microsoft's research and development expense in fiscal 2022 was $24,512 million.","[MSFT 10-K FY2023 Item 7] Research and Development
+[TABLE]
+(In millions, except percentages) | 2023 | 2022 | Percentage Change
+Research and development | $27,195 | $24,512 | 11%
+As a percent of revenue | 13% | 12% | 1ppt
+[/TABLE]
+---
+[MSFT 10-K FY2022 Item 7] Research and Development
+[TABLE]
+(In millions, except percentages) | 2022 | 2021 | Percentage Change
+Research and development | $24,512 | $20,716 | 18%
+As a percent of revenue | 12% | 12% | 0ppt
+[/TABLE]
+---
+[MSFT 10-K FY2022 Item 1] While our main product research and development facilities are located in Redmond, Washington, we also operate research and development facilities in other parts of the U.S. and around the world. This global approach helps us remain competitive in local markets and enables us to continue to attract top talent from across the world.
+We plan to continue to make significant investments in a broad range of product research and development activities, and as appropriate we will coordinate our research and development across operating segments and leverage the results across the Company.
+In addition
+---
+[MSFT 10-K FY2022 Item 7] Research and development expenses include payroll, employee benefits, stock-based compensation expense, and other headcount-related expenses associated with product development. Research and development expenses also include third-party development and programming costs, localization costs incurred to translate software for international markets, and the amortization of purchased software code and services content.
+Research and development expenses increased $3.8 billion or 18% driven by investments in cloud engineering, Gaming, and LinkedIn.","supported",""
+"c24","What was Qualcomm's net income in fiscal 2024?","reported_fact","The company reported $10.1 billion in revenue for fiscal 2025.","[QCOM 10-K FY2025 Item 7. Management] 38
+Fiscal 2025 Overview
+Revenues were $44.3 billion, an increase of 14% compared to revenues of $39.0 billion in fiscal 2024, with net income of $5.5 billion, a decrease of 45% compared to net income of $10.1 billion in fiscal 2024. Key items from fiscal 2025 included:
+•
+QCT revenues increased by 16% in fiscal 2025 compared to the prior year, primarily due to higher handsets, IoT and automotive revenues.
+•
+QTL revenues remained approximately flat in fiscal 2025 compared to the prior year.
+•
+We recorded a charge of $5.7 billion to income tax expense to establish a valuation allowance in the fou
+---
+[QCOM 10-K FY2024 Item 7. Management] 40
+Fiscal 2024 Overview
+Revenues were $39.0 billion, an increase of 9% compared to revenues of $35.8 billion in fiscal 2023, with net income of $10.1 billion, an increase of 40% compared to net income of $7.2 billion in fiscal 2023. Our fiscal 2024 results included:
+•
+QCT revenues increased by 9% in fiscal 2024 compared to the prior year, primarily due to higher handsets and automotive revenues, partially offset by lower IoT revenues.
+•
+QTL revenues increased by 5% in fiscal 2024 compared to the prior year, primarily due to an increase in estimated sales of 3G/4G/5G-based multimode products.
+•
+---
+[QCOM 10-K FY2024 Item 16. Form 10-K Summary] The components of income from continuing operations before income taxes by U.S. and foreign jurisdictions were as follows (in millions):
+[TABLE]
+2024 | 2023 | 2022
+United States | $9,169 | $6,400 | $12,537
+Foreign | 1,167 | 1,043 | 2,461
+$10,336 | $7,443 | $14,998
+[/TABLE]
+---
+[QCOM 10-K FY2024 Item 7. Management] Cash, cash equivalents and marketable securities.
+The net increase in cash, cash equivalents and marketable securities in fiscal 2024 was primarily due to net cash provided by operating activities and $383 million in proceeds from the issuance of common stock (primarily under our Employee Stock Purchase Plan), partially offset by $4.1 billion in payments to repurchase shares of our common stock, $3.7 billion in cash dividends paid, $1.0 billion in capital expenditures, $932 million in payments of tax withholdings related to the vesting of share-based awards and $914 million in repayments of no","not_supported",""
+"c25","What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explai","reported_fact","AMD's operating income was $1.3 billion in fiscal 2022.","[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] was 45%, compared to 48% in 2021. The decrease in gross margin was primarily due to amortization of intangible assets associated with the Xilinx acquisition. Operating income for 2022 was $1.3 billion compared to operating income of $3.6 billion for 2021. The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition. Net income for 2022 was $1.3 billion compared to $3.2 billion in the prior year. The decrease in net income was primarily driven by lower operating income.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] reflected in cost of sales, resulting in a negative impact to our gross margin in that period. If in any period we are able to sell inventories that had been written down to a level below the ultimate realized selling price in a previous period, related revenue would be recorded with a lower or no offsetting charge to cost of sales resulting in a net benefit to our gross margin in that period. Overall, our estimates of inventory carrying value adjustments have been materially consistent with actual results.
+---
+[AMD 10-K FY2022 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] Introduction
+In this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “us,” “our” or “AMD”), including a discussion of our results of operations for 2022 compared to 2021, an analysis of changes in our financial condition and a discussion of our off-balance sheet arrangements. Discussions of 2020 items and year-to-year comparisons between 2021 and 2020 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Resu
+---
+[AMD 10-K FY2015 Item 1A. RISK FACTORS] negative impact on our gross margin in that period. If in any period we are able to sell inventories that were not valued or that had been written down in a previous period, related revenues would be recorded without any offsetting charge to cost of sales, resulting in a net benefit to our gross margin in that period.","supported",""
+"c26","What was Amazon's total revenue in fiscal 2023?","reported_fact","The reported amount is $574,785 million.","[AMZN 10-K FY2023 ] 50
+Table of Contents
+2023. As of December 31, 2022 and 2023, our total self-insurance liabilities were $
+4.0
+billion and $
+6.3
+billion and are included in “Accrued expenses and other” on our consolidated balance sheets.
+Unearned Revenue
+Unearned revenue is recorded when payments are received or due in advance of performing our service obligations and is recognized over the service period. Unearned revenue primarily relates to prepayments of AWS services and Amazon Prime memberships. Our total unearned revenue as of December 31, 2022 was $
+16.1
+billion, of which $
+12.4
+billion was recognized as
+---
+[AMZN 10-K FY2023 ] •
+Operating income is expected to be between $8.0 billion and $12.0 billion, compared with $4.8 billion in first quarter 2023. This guidance includes approximately $0.9 billion lower depreciation expense due to an increase in the estimated useful life of our servers beginning on January 1, 2024.
+•
+This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded.
+31
+---
+[AMZN 10-K FY2023 ] 3.1
+billion. We had previously increased the useful life of our servers from
+four years
+to
+five years
+in January 2022.
+For the year ended December 31, 2022, we recorded approximately $
+1.1
+billion, of which $
+720
+million was recorded in the fourth quarter, of impairments of property and equipment and operating leases primarily related to physical stores. These charges were recorded in “Other operating expense (income), net” on our consolidated statements of operations and primarily impacted our North America segment. For the year ended December 31, 2022, we also recorded expenses of approximat
+---
+[AMZN 10-K FY2023 ] ___________________
+(1)
+The related tax benefits were $
+2.7
+billion, $
+4.3
+billion, and $
+5.4
+billion for 2021, 2022, and 2023.
+63
+Table of Contents","not_supported","vague splitter issue"
+"c27","By what percentage did Qualcomm's total revenue change between fiscal 2022 and fiscal 2023?","calculation","Qualcomm's total revenue decreased by 19% between fiscal 2022 and fiscal 2023.","[QCOM 10-K FY2022 Item 7. Management] The increase in revenues in fiscal 2022 was primarily due to $10.4 billion in higher equipment and services revenues and $216 million in higher licensing revenues from our QCT segment.
+[TABLE]
+Costs and Expenses (in millions, except percentages)
+2022 | 2021 | Change
+Cost of revenues | $18,635 | $14,262 | $4,373
+Gross margin | 58% | 58%
+[/TABLE]
+---
+[QCOM 10-K FY2023 Item 7. Management] 2023 vs. 2022
+The decrease in revenues in fiscal 2023 was primarily due to:
+-
+$7.2 billion in lower equipment and services revenue from our QCT segment
+-
+---
+[QCOM 10-K FY2022 Item 7. Management] Fiscal 2022 Overview and Other Recent Events
+Revenues were $44.2 billion, an increase of 32% compared to revenues of $33.6 billion in fiscal 2021, with net income of $12.9 billion, an increase of 43% compared to net income of $9.0 billion in fiscal 2021. Highlights from fiscal 2022 and other recent events included:
+•
+QCT revenues increased by 39% in fiscal 2022 compared to the prior year, primarily due to an increase in average selling prices and favorable mix toward higher-tier 5G products along with higher integrated circuit shipments in handsets, as well as higher IoT revenues.
+•
+---
+[QCOM 10-K FY2023 Item 7. Management] Fiscal 2023 Overview
+Revenues were $35.8 billion, a decrease of 19% compared to revenues of $44.2 billion in fiscal 2022, with net income of $7.2 billion, a decrease of 44% compared to net income of $12.9 billion in fiscal 2022. Key items from fiscal 2023 included:
+•
+Revenues were negatively impacted by the weakness in the macroeconomic environment (which negatively impacted consumer demand for smartphones and other devices that incorporate our products and technologies) and our customers drawing down on their inventory (which were at elevated levels).
+•
+QCT revenues decreased by 19% in fiscal","supported",""
+"c28","Has Microsoft increased its debt on balance sheet between FY2023 and the FY2022 period?","cross_period","Microsoft did not increase its long-term debt on its balance sheet between FY2022 and FY2023, with long-term debt decreasing over the period.","[MSFT 10-K FY2022 Item 8] The following table outlines maturities of our long-term debt, including the current portion, as of June 30, 2022:
+[TABLE]
+(In millions)
+Year Ending June 30,
+2023 | $2,750
+2024 | 5,250
+2025 | 2,250
+2026 | 3,000
+2027 | 8,000
+Thereafter | 34,261
+Total | $55,511
+[/TABLE]
+---
+[MSFT 10-K FY2022 Item 8] As of June 30, 2022 and 2021, the estimated fair value of long-term debt, including the current portion, was $
+50.9
+billion and $
+70.0
+billion, respectively. The estimated fair values are based on Level 2 inputs.
+Debt in the table above is comprised of senior unsecured obligations and ranks equally with our other outstanding obligations. Interest is paid semi-annually, except for the Euro-denominated debt, which is paid annually.
+Cash paid for interest on our debt for fiscal years 2022, 2021, and 2020 was $
+1.9
+billion, $
+2.0
+billion, and $
+2.4
+billion, respectively
+.
+---
+[MSFT 10-K FY2022 Item 8] The components of debt were as follows:
+[TABLE]
+(In millions, issuance by calendar year) | Maturities (calendar year) | Stated Interest Rate | Effective Interest Rate | June 30, 2022 | June 30, 2021
+2020 issuance of $ 10.0 billion (a) | 2050 | – | 2060 | 2.53 % | – | 2.68 % | 2.53 % | – | 2.68 % | 10,000 | 10,000
+2021 issuance of $ 8.2 billion (a) | 2052 | – | 2062 | 2.92 % | – | 3.04 % | 2.92 % | – | 3.04 % | 8,185 | 8,185
+Total face value | 55,511 | 63,910
+Unamortized discount and issuance costs | ( 471) | ( 511)
+Hedge fair value adjustments ( b ) | ( 68) | 40
+Premium on debt exchange (a) | 
+---
+[MSFT 10-K FY2022 Item 8] [TABLE]
+(a) | In March 2021 and June 2020, we exchanged a portion of our existing debt at a premium for cash and new debt with longer maturities. The premiums are amortized over the terms of the new debt.
+[/TABLE]","not_supported","wrong period"
+"c29","Has Microsoft increased its debt on balance sheet between FY2023 and the FY2022 period?","reported_fact","Microsoft reported long-term debt of $47,032 million as of June 30, 2022.","[MSFT 10-K FY2022 Item 8] The following table outlines maturities of our long-term debt, including the current portion, as of June 30, 2022:
+[TABLE]
+(In millions)
+Year Ending June 30,
+2023 | $2,750
+2024 | 5,250
+2025 | 2,250
+2026 | 3,000
+2027 | 8,000
+Thereafter | 34,261
+Total | $55,511
+[/TABLE]
+---
+[MSFT 10-K FY2022 Item 8] As of June 30, 2022 and 2021, the estimated fair value of long-term debt, including the current portion, was $
+50.9
+billion and $
+70.0
+billion, respectively. The estimated fair values are based on Level 2 inputs.
+Debt in the table above is comprised of senior unsecured obligations and ranks equally with our other outstanding obligations. Interest is paid semi-annually, except for the Euro-denominated debt, which is paid annually.
+Cash paid for interest on our debt for fiscal years 2022, 2021, and 2020 was $
+1.9
+billion, $
+2.0
+billion, and $
+2.4
+billion, respectively
+.
+---
+[MSFT 10-K FY2022 Item 8] The components of debt were as follows:
+[TABLE]
+(In millions, issuance by calendar year) | Maturities (calendar year) | Stated Interest Rate | Effective Interest Rate | June 30, 2022 | June 30, 2021
+2020 issuance of $ 10.0 billion (a) | 2050 | – | 2060 | 2.53 % | – | 2.68 % | 2.53 % | – | 2.68 % | 10,000 | 10,000
+2021 issuance of $ 8.2 billion (a) | 2052 | – | 2062 | 2.92 % | – | 3.04 % | 2.92 % | – | 3.04 % | 8,185 | 8,185
+Total face value | 55,511 | 63,910
+Unamortized discount and issuance costs | ( 471) | ( 511)
+Hedge fair value adjustments ( b ) | ( 68) | 40
+Premium on debt exchange (a) | 
+---
+[MSFT 10-K FY2022 Item 8] [TABLE]
+(a) | In March 2021 and June 2020, we exchanged a portion of our existing debt at a premium for cash and new debt with longer maturities. The premiums are amortized over the terms of the new debt.
+[/TABLE]","not_supported",""
+"c30","By what percentage did NVIDIA's total revenue change between fiscal 2023 and fiscal 2024?","reported_fact","A figure of -$760 million was reported for NVIDIA in the provided tool results.","[NVDA 10-K FY2023 Item 15. EXHIBIT AND FINANCIAL STATEMENT SCHEDULES] No customer represented 10% or more of total revenue for fiscal years 2023, 2022 and 2021.
+85
+Table of Contents
+NVIDIA CORPORATION AND SUBSIDIARIES
+NOTES TO THE CONSOLIDATED FINANCIAL STATEMENTS
+(Continued)
+Two customers accounted for
+14
+% and
+11
+% of our accounts receivable balance as of January 29, 2023. Two customers each accounted for
+11
+% of our accounts receivable balance as of January 30, 2022.
+---
+[NVDA 10-K FY2025 Item 15. Exhibits and Financial Statement Schedules] * Less than 10% of total revenue.
+No customer represented 10% or more of total revenue for fiscal year 2023.
+---
+[NVDA 10-K FY2024 Item 15. Exhibit and Financial Statement Schedules] Revenue from sales to customers outside of the United States accounted for
+56
+%,
+69
+%, and
+84
+% of total revenue for fiscal years 2024, 2023, and 2022, respectively. The increase in revenue to the United States for fiscal year 2024 was primarily due to higher U.S.-based Compute & Networking segment demand.
+Sales to one customer represented
+13
+% of total revenue for fiscal year 2024, which was attributable to the Compute & Networking segment. No customer represented 10% or more of total revenue for fiscal years 2023 and 2022.
+---
+[NVDA 10-K FY2023 Item 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS] 41
+Table of Contents
+Revenue","not_supported","weird claim"

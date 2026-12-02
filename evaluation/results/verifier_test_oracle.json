@@ -1,0 +1,3540 @@
+{
+  "summary": {
+    "none": {
+      "n": 91,
+      "supported_rate": 0.9560439560439561
+    },
+    "number_changed": {
+      "n": 91,
+      "detection_rate": 1.0,
+      "labelled_contradicted": 0.945054945054945
+    },
+    "wrong_year": {
+      "n": 60,
+      "detection_rate": 0.7666666666666667,
+      "labelled_contradicted": 0.7166666666666667
+    },
+    "wrong_metric": {
+      "n": 74,
+      "detection_rate": 1.0,
+      "labelled_contradicted": 1.0
+    },
+    "scale_error": {
+      "n": 74,
+      "detection_rate": 1.0,
+      "labelled_contradicted": 1.0
+    }
+  },
+  "rows": [
+    {
+      "id": "vt_xq_ADBE_016_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_ADBE_016_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [10.02, 481.0] for this metric in fiscal 2021, not $11.32",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_ADBE_017_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_ADBE_017_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [10.1, 470.9] for this metric in fiscal 2022, not $10.91",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_ADBE_017_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_ADBE_018_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_ADBE_018_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11.82, 459.1] for this metric in fiscal 2023, not $10.87",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_ADBE_018_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_AMD_004_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_004_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8505.0] for this metric in fiscal 2021, not $7,825 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_004_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8505.0] for this metric in fiscal 2021, not $16,434 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_004_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8505.0] for this metric in fiscal 2021, not $8,505,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_005_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_005_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11550.0, 12998.0] for this metric in fiscal 2022, not $14,688 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_005_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11550.0, 12998.0] for this metric in fiscal 2022, not $8,505 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_005_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11550.0, 12998.0] for this metric in fiscal 2022, not $23,601 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_005_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11550.0, 12998.0] for this metric in fiscal 2022, not $12,998,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_006_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_006_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11278.0, 12220.0] for this metric in fiscal 2023, not $13,198 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_006_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11278.0, 12220.0] for this metric in fiscal 2023, not $12,998 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_006_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11278.0, 12220.0] for this metric in fiscal 2023, not $22,680 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_006_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11278.0, 12220.0] for this metric in fiscal 2023, not $12,220,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_019_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_019_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [2.57, 1229.0, 3162.0] for this metric in fiscal 2021, not $2.36",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_020_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_020_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [0.84, 1320.0, 1571.0] for this metric in fiscal 2022, not $0.95",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_020_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_AMD_021_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_021_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [0.53, 854.0, 1625.0] for this metric in fiscal 2023, not $0.57",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_021_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_AMD_007_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_007_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [48.0, 7929.0] for this metric in fiscal 2021, not $7,295 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_007_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [48.0, 7929.0] for this metric in fiscal 2021, not $16,434 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_007_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [48.0, 7929.0] for this metric in fiscal 2021, not $7,929,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_008_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_008_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [45.0, 10603.0] for this metric in fiscal 2022, not $11,981 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_008_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [45.0, 10603.0] for this metric in fiscal 2022, not $7,929 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_008_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [45.0, 10603.0] for this metric in fiscal 2022, not $23,601 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_008_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [45.0, 10603.0] for this metric in fiscal 2022, not $10,603,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_009_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_009_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [46.0, 10460.0] for this metric in fiscal 2023, not $11,297 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_009_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [46.0, 10460.0] for this metric in fiscal 2023, not $10,603 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_009_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [46.0, 10460.0] for this metric in fiscal 2023, not $22,680 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_009_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [46.0, 10460.0] for this metric in fiscal 2023, not $10,460,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_013_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_013_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [3162.0] for this metric in fiscal 2021, not $2,909 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_013_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [3162.0] for this metric in fiscal 2021, not $16,434 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_013_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [3162.0] for this metric in fiscal 2021, not $3,162,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_014_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_014_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1320.0] for this metric in fiscal 2022, not $1,492 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_014_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_AMD_014_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1320.0] for this metric in fiscal 2022, not $23,601 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_014_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1320.0] for this metric in fiscal 2022, not $1,320,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_015_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_015_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [854.0] for this metric in fiscal 2023, not $922 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_015_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "sentence_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_AMD_015_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [854.0] for this metric in fiscal 2023, not $22,680 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_015_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [854.0] for this metric in fiscal 2023, not $854,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_010_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_010_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [3648.0] for this metric in fiscal 2021, not $3,356 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_010_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [3648.0] for this metric in fiscal 2021, not $16,434 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_010_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [3648.0] for this metric in fiscal 2021, not $3,648,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_011_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_011_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1264.0] for this metric in fiscal 2022, not $1,428 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_011_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1264.0] for this metric in fiscal 2022, not $3,648 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_011_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1264.0] for this metric in fiscal 2022, not $23,601 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_011_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1264.0] for this metric in fiscal 2022, not $1,264,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_012_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_012_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [401.0] for this metric in fiscal 2023, not $433 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_012_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "sentence_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_AMD_012_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [401.0] for this metric in fiscal 2023, not $22,680 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_012_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [401.0] for this metric in fiscal 2023, not $401,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_016_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_016_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [2845.0] for this metric in fiscal 2021, not $2,617 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_016_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [2845.0] for this metric in fiscal 2021, not $16,434 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_016_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [2845.0] for this metric in fiscal 2021, not $2,845,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_017_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_017_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5005.0] for this metric in fiscal 2022, not $5,656 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_017_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5005.0] for this metric in fiscal 2022, not $2,845 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_017_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5005.0] for this metric in fiscal 2022, not $23,601 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_017_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5005.0] for this metric in fiscal 2022, not $5,005,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_018_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_018_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5872.0] for this metric in fiscal 2023, not $6,342 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_018_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5872.0] for this metric in fiscal 2023, not $5,005 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_018_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5872.0] for this metric in fiscal 2023, not $22,680 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_018_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [5872.0] for this metric in fiscal 2023, not $5,872,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_001_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_001_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [16434.0] for this metric in fiscal 2021, not $15,119 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_001_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [16434.0] for this metric in fiscal 2021, not $8,505 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_001_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [16434.0] for this metric in fiscal 2021, not $16,434,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_002_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_002_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [23601.0] for this metric in fiscal 2022, not $26,669 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_002_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [23601.0] for this metric in fiscal 2022, not $16,434 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_002_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [23601.0] for this metric in fiscal 2022, not $12,998 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_002_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [23601.0] for this metric in fiscal 2022, not $23,601,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_003_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMD_003_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [22680.0] for this metric in fiscal 2023, not $24,494 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_003_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [22680.0] for this metric in fiscal 2023, not $23,601 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_003_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [22680.0] for this metric in fiscal 2023, not $12,220 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMD_003_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [22680.0] for this metric in fiscal 2023, not $22,680,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_004_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_004_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [17.0, 58.0, 272344.0] for this metric in fiscal 2021, not $307,749 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_004_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [17.0, 58.0, 272344.0] for this metric in fiscal 2021, not $469,822 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_004_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [17.0, 58.0, 272344.0] for this metric in fiscal 2021, not $272,344,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_005_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_005_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 56.2, 288831.0] for this metric in fiscal 2022, not $311,937 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_005_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 56.2, 288831.0] for this metric in fiscal 2022, not $272,344 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_005_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 56.2, 288831.0] for this metric in fiscal 2022, not $513,983 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_005_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 56.2, 288831.0] for this metric in fiscal 2022, not $288,831,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_006_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_006_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 53.0, 304739.0] for this metric in fiscal 2023, not $280,360 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_006_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 53.0, 304739.0] for this metric in fiscal 2023, not $288,831 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_006_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 53.0, 304739.0] for this metric in fiscal 2023, not $574,785 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_006_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [6.0, 53.0, 304739.0] for this metric in fiscal 2023, not $304,739,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_013_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_013_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_015_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_AMZN_015_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_015_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_010_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_010_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [33364.0] for this metric in fiscal 2021, not $37,701 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_010_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [33364.0] for this metric in fiscal 2021, not $469,822 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_010_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [33364.0] for this metric in fiscal 2021, not $33,364,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_012_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_012_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [30425.0] for this metric in fiscal 2023, not $27,991 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_012_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [30425.0] for this metric in fiscal 2023, not 2,722 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_012_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [30425.0] for this metric in fiscal 2023, not $574,785 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_012_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [30425.0] for this metric in fiscal 2023, not $30,425,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_007_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_007_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7271.0, 13272.0, 18532.0, 24879.0] for this metric in fiscal 2021, not $28,113 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_007_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7271.0, 13272.0, 18532.0, 24879.0] for this metric in fiscal 2021, not $469,822 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_007_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7271.0, 13272.0, 18532.0, 24879.0] for this metric in fiscal 2021, not $24,879,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_008_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_008_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-18184.0, -151.0, 12248.0, 14877.0, 22841.0] for this metric in fiscal 2022, not $13,228 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_008_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-18184.0, -151.0, 12248.0, 14877.0, 22841.0] for this metric in fiscal 2022, not $24,879 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_008_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-18184.0, -151.0, 12248.0, 14877.0, 22841.0] for this metric in fiscal 2022, not $513,983 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_008_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-18184.0, -151.0, 12248.0, 14877.0, 22841.0] for this metric in fiscal 2022, not $12,248,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_009_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_009_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-861.0, 705.0, 24631.0, 36852.0] for this metric in fiscal 2023, not $33,904 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_009_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-861.0, 705.0, 24631.0, 36852.0] for this metric in fiscal 2023, not $12,248 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_009_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-861.0, 705.0, 24631.0, 36852.0] for this metric in fiscal 2023, not $574,785 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_009_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-861.0, 705.0, 24631.0, 36852.0] for this metric in fiscal 2023, not $36,852,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_001_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_001_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [62202.0, 127787.0, 279833.0, 469822.0] for this metric in fiscal 2021, not $530,899 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_001_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [62202.0, 127787.0, 279833.0, 469822.0] for this metric in fiscal 2021, not $272,344 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_001_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [62202.0, 127787.0, 279833.0, 469822.0] for this metric in fiscal 2021, not $469,822,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_002_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_002_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [80096.0, 118007.0, 315880.0, 466018.0, 513983.0] for this metric in fiscal 2022, not $555,102 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_002_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [80096.0, 118007.0, 315880.0, 466018.0, 513983.0] for this metric in fiscal 2022, not $469,822 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_002_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [80096.0, 118007.0, 315880.0, 466018.0, 513983.0] for this metric in fiscal 2022, not $288,831 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_002_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [80096.0, 118007.0, 315880.0, 466018.0, 513983.0] for this metric in fiscal 2022, not $513,983,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_003_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_AMZN_003_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15495.0, 90757.0, 131200.0, 352828.0, 574785.0] for this metric in fiscal 2023, not $528,802 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_003_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15495.0, 90757.0, 131200.0, 352828.0, 574785.0] for this metric in fiscal 2023, not $513,983 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_003_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15495.0, 90757.0, 131200.0, 352828.0, 574785.0] for this metric in fiscal 2023, not $304,739 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_AMZN_003_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15495.0, 90757.0, 131200.0, 352828.0, 574785.0] for this metric in fiscal 2023, not $574,785,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_013_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_013_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [9.21, 9.65] for this metric in fiscal 2022, not $10.42",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_014_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_014_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [9.68, 9.81] for this metric in fiscal 2023, not $8.91",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_014_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [9.68, 9.81] for this metric in fiscal 2023, not $9.65",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_015_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_015_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11.8] for this metric in fiscal 2024, not $13.33",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_015_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11.8] for this metric in fiscal 2024, not $9.68",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_001_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_001_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [135620.0] for this metric in fiscal 2022, not $146,470 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_001_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [135620.0] for this metric in fiscal 2022, not $83,383 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_001_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [135620.0] for this metric in fiscal 2022, not $135,620,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_002_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_002_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [146052.0, 146204.0] for this metric in fiscal 2023, not $134,368 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_002_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [146052.0, 146204.0] for this metric in fiscal 2023, not $135,620 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_002_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [146052.0, 146204.0] for this metric in fiscal 2023, not $88,523 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_002_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [146052.0, 146204.0] for this metric in fiscal 2023, not $146,052,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_003_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_003_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [171008.0] for this metric in fiscal 2024, not $193,239 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_003_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [171008.0] for this metric in fiscal 2024, not $146,052 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_003_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [171008.0] for this metric in fiscal 2024, not $109,433 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_003_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [171008.0] for this metric in fiscal 2024, not $171,008,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_007_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_007_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-3291.0, -0.44, 0.0, 69447.0, 72738.0] for this metric in fiscal 2022, not $78,557 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_007_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-3291.0, -0.44, 0.0, 69447.0, 72738.0] for this metric in fiscal 2022, not $135,620 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_007_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-3291.0, -0.44, 0.0, 69447.0, 72738.0] for this metric in fiscal 2022, not $72,738,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_008_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_008_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [0.0, 72361.0, 73307.0] for this metric in fiscal 2023, not $66,572 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_008_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [0.0, 72361.0, 73307.0] for this metric in fiscal 2023, not $72,738 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_008_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [0.0, 72361.0, 73307.0] for this metric in fiscal 2023, not $146,052 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_008_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [0.0, 72361.0, 73307.0] for this metric in fiscal 2023, not $72,361,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_009_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_009_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88136.0] for this metric in fiscal 2024, not $99,594 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_009_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88136.0] for this metric in fiscal 2024, not $72,361 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_009_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88136.0] for this metric in fiscal 2024, not $171,008 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_009_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88136.0] for this metric in fiscal 2024, not $88,136,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_004_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_004_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [83383.0] for this metric in fiscal 2022, not $90,054 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_004_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [83383.0] for this metric in fiscal 2022, not $135,620 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_004_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [83383.0] for this metric in fiscal 2022, not $83,383,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_005_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_005_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88523.0, 89694.0] for this metric in fiscal 2023, not $81,441 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_005_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88523.0, 89694.0] for this metric in fiscal 2023, not $83,383 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_005_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88523.0, 89694.0] for this metric in fiscal 2023, not $146,052 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_005_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [88523.0, 89694.0] for this metric in fiscal 2023, not $88,523,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_006_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_006_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [109433.0] for this metric in fiscal 2024, not $123,659 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_006_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [109433.0] for this metric in fiscal 2024, not $88,523 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_006_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [109433.0] for this metric in fiscal 2024, not $171,008 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_006_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [109433.0] for this metric in fiscal 2024, not $109,433,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_010_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_010_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [24512.0] for this metric in fiscal 2022, not $26,473 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_010_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [24512.0] for this metric in fiscal 2022, not $135,620 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_010_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [24512.0] for this metric in fiscal 2022, not $24,512,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_011_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_011_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [27195.0] for this metric in fiscal 2023, not $25,019 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_011_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [27195.0] for this metric in fiscal 2023, not $24,512 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_011_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [27195.0] for this metric in fiscal 2023, not $146,052 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_011_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [27195.0] for this metric in fiscal 2023, not $27,195,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_012_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_MSFT_012_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [29510.0] for this metric in fiscal 2024, not $33,346 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_012_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [29510.0] for this metric in fiscal 2024, not $27,195 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_012_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [29510.0] for this metric in fiscal 2024, not $171,008 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_MSFT_012_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [29510.0] for this metric in fiscal 2024, not $29,510,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_004_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_004_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11618.0] for this metric in fiscal 2023, not $10,689 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_004_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11618.0] for this metric in fiscal 2023, not $26,974 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_004_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [11618.0] for this metric in fiscal 2023, not $11,618,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_005_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_005_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [16621.0] for this metric in fiscal 2024, not $18,782 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_005_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [16621.0] for this metric in fiscal 2024, not $11,618 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_005_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [16621.0] for this metric in fiscal 2024, not $60,922 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_005_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [16621.0] for this metric in fiscal 2024, not $16,621,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_006_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_006_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [32639.0] for this metric in fiscal 2025, not $35,250 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_006_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [32639.0] for this metric in fiscal 2025, not $16,621 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_006_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [32639.0] for this metric in fiscal 2025, not $130,497 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_006_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [32639.0] for this metric in fiscal 2025, not $32,639,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_019_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_019_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [0.17, 400.0, 25070.0] for this metric in fiscal 2023, not $0.16",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_020_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_020_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1.19, 150.0, 24940.0] for this metric in fiscal 2024, not $1.34",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_020_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [1.19, 150.0, 24940.0] for this metric in fiscal 2024, not $0.17",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_021_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_021_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [2.94, 51.0, 24804.0] for this metric in fiscal 2025, not $3.18",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_021_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_NVDA_007_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_007_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15356.0] for this metric in fiscal 2023, not $14,128 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_007_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15356.0] for this metric in fiscal 2023, not $26,974 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_007_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15356.0] for this metric in fiscal 2023, not $15,356,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_008_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_008_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [44301.0] for this metric in fiscal 2024, not $50,060 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_008_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [44301.0] for this metric in fiscal 2024, not $15,356 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_008_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [44301.0] for this metric in fiscal 2024, not $60,922 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_008_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [44301.0] for this metric in fiscal 2024, not $44,301,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_009_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_009_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [97858.0] for this metric in fiscal 2025, not $105,687 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_009_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [97858.0] for this metric in fiscal 2025, not $44,301 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_009_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [97858.0] for this metric in fiscal 2025, not $130,497 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_009_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [97858.0] for this metric in fiscal 2025, not $97,858,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_013_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_013_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-49.0, 1.0, 1.74, 4368.0] for this metric in fiscal 2023, not $4,019 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_013_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-49.0, 1.0, 1.74, 4368.0] for this metric in fiscal 2023, not $26,974 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_013_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-49.0, 1.0, 1.74, 4368.0] for this metric in fiscal 2023, not $4,368,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_014_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_014_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-48.0, 1.0, 1.19, 11.93, 29760.0] for this metric in fiscal 2024, not $33,629 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_014_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-48.0, 1.0, 1.19, 11.93, 29760.0] for this metric in fiscal 2024, not $4,368 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_014_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-48.0, 1.0, 1.19, 11.93, 29760.0] for this metric in fiscal 2024, not $60,922 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_014_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-48.0, 1.0, 1.19, 11.93, 29760.0] for this metric in fiscal 2024, not $29,760,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_015_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_015_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-21.0, 1.0, 2.94, 72880.0] for this metric in fiscal 2025, not $78,710 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_015_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-21.0, 1.0, 2.94, 72880.0] for this metric in fiscal 2025, not $29,760 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_015_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-21.0, 1.0, 2.94, 72880.0] for this metric in fiscal 2025, not $130,497 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_015_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-21.0, 1.0, 2.94, 72880.0] for this metric in fiscal 2025, not $72,880,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_010_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_010_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [4224.0] for this metric in fiscal 2023, not $3,886 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_010_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [4224.0] for this metric in fiscal 2023, not $26,974 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_010_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [4224.0] for this metric in fiscal 2023, not $4,224,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_011_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_011_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [32972.0] for this metric in fiscal 2024, not $37,258 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_011_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_NVDA_011_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [32972.0] for this metric in fiscal 2024, not $60,922 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_011_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [32972.0] for this metric in fiscal 2024, not $32,972,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_012_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_012_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [81453.0] for this metric in fiscal 2025, not $87,969 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_012_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_NVDA_012_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [81453.0] for this metric in fiscal 2025, not $130,497 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_012_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [81453.0] for this metric in fiscal 2025, not $81,453,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_016_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_016_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7339.0] for this metric in fiscal 2023, not $6,752 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_016_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7339.0] for this metric in fiscal 2023, not $26,974 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_016_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7339.0] for this metric in fiscal 2023, not $7,339,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_017_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_017_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8675.0] for this metric in fiscal 2024, not $9,803 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_017_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8675.0] for this metric in fiscal 2024, not $7,339 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_017_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8675.0] for this metric in fiscal 2024, not $60,922 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_017_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8675.0] for this metric in fiscal 2024, not $8,675,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_018_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_018_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12914.0] for this metric in fiscal 2025, not $13,947 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_018_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12914.0] for this metric in fiscal 2025, not $8,675 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_018_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12914.0] for this metric in fiscal 2025, not $130,497 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_018_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12914.0] for this metric in fiscal 2025, not $12,914,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_001_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_001_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [26974.0] for this metric in fiscal 2023, not $24,816 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_001_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [26974.0] for this metric in fiscal 2023, not $11,618 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_001_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [26974.0] for this metric in fiscal 2023, not $26,974,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_002_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_002_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [60922.0] for this metric in fiscal 2024, not $68,842 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_002_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_NVDA_002_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [60922.0] for this metric in fiscal 2024, not $16,621 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_002_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [60922.0] for this metric in fiscal 2024, not $60,922,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_003_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_NVDA_003_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [130497.0] for this metric in fiscal 2025, not $140,937 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_003_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_NVDA_003_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [130497.0] for this metric in fiscal 2025, not $32,639 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_NVDA_003_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [130497.0] for this metric in fiscal 2025, not $130,497,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_004_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_004_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15869.0] for this metric in fiscal 2023, not $17,932 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_004_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15869.0] for this metric in fiscal 2023, not $35,820 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_004_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [15869.0] for this metric in fiscal 2023, not $15,869,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_005_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_005_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [17060.0] for this metric in fiscal 2024, not $18,425 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_005_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [17060.0] for this metric in fiscal 2024, not $15,869 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_005_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [17060.0] for this metric in fiscal 2024, not $38,962 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_005_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [17060.0] for this metric in fiscal 2024, not $17,060,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_006_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_006_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [19738.0] for this metric in fiscal 2025, not $18,159 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_006_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [19738.0] for this metric in fiscal 2025, not $17,060 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_006_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [19738.0] for this metric in fiscal 2025, not $44,284 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_006_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [19738.0] for this metric in fiscal 2025, not $19,738,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_016_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_016_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_017_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_017_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_017_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_018_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_018_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_018_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "unsupported",
+      "method": "code",
+      "reason": "no row or sentence in the retrieved evidence states this figure for this metric and year",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_010_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_010_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [77.0, 7232.0] for this metric in fiscal 2023, not $8,172 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_010_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [77.0, 7232.0] for this metric in fiscal 2023, not $35,820 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_010_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [77.0, 7232.0] for this metric in fiscal 2023, not $7,232,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_011_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_011_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-1.0, 10142.0] for this metric in fiscal 2024, not $10,953 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_011_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_QCOM_011_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-1.0, 10142.0] for this metric in fiscal 2024, not $38,962 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_011_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-1.0, 10142.0] for this metric in fiscal 2024, not $10,142,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_012_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_012_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-31.0, 5541.0] for this metric in fiscal 2025, not $5,098 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_012_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "supported",
+      "method": "row_filing_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": false
+    },
+    {
+      "id": "vt_xq_QCOM_012_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-31.0, 5541.0] for this metric in fiscal 2025, not $44,284 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_012_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-31.0, 5541.0] for this metric in fiscal 2025, not $5,541,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_007_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_007_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7788.0] for this metric in fiscal 2023, not $8,800 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_007_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7788.0] for this metric in fiscal 2023, not $35,820 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_007_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [7788.0] for this metric in fiscal 2023, not $7,788,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_008_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_008_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [10071.0] for this metric in fiscal 2024, not $10,877 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_008_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [10071.0] for this metric in fiscal 2024, not $7,788 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_008_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [10071.0] for this metric in fiscal 2024, not $38,962 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_008_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [10071.0] for this metric in fiscal 2024, not $10,071,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_009_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_009_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12355.0] for this metric in fiscal 2025, not $11,367 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_009_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12355.0] for this metric in fiscal 2025, not $10,071 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_009_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12355.0] for this metric in fiscal 2025, not $44,284 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_009_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [12355.0] for this metric in fiscal 2025, not $12,355,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_013_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_013_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8818.0] for this metric in fiscal 2023, not $9,964 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_013_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8818.0] for this metric in fiscal 2023, not $35,820 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_013_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8818.0] for this metric in fiscal 2023, not $8,818,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_014_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_014_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8893.0] for this metric in fiscal 2024, not $9,604 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_014_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8893.0] for this metric in fiscal 2024, not $8,818 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_014_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8893.0] for this metric in fiscal 2024, not $38,962 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_014_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [8893.0] for this metric in fiscal 2024, not $8,893,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_015_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_015_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [9042.0] for this metric in fiscal 2025, not $8,319 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_015_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [9042.0] for this metric in fiscal 2025, not $8,893 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_015_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [9042.0] for this metric in fiscal 2025, not $44,284 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_015_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [9042.0] for this metric in fiscal 2025, not $9,042,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_001_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_001_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [35820.0] for this metric in fiscal 2023, not $40,477 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_001_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [35820.0] for this metric in fiscal 2023, not $15,869 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_001_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [35820.0] for this metric in fiscal 2023, not $35,820,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_002_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_002_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-40.0, 38962.0] for this metric in fiscal 2024, not $42,079 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_002_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-40.0, 38962.0] for this metric in fiscal 2024, not $35,820 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_002_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-40.0, 38962.0] for this metric in fiscal 2024, not $17,060 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_002_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [-40.0, 38962.0] for this metric in fiscal 2024, not $38,962,000 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_003_ok",
+      "perturbation": "none",
+      "expected": "supported",
+      "verdict": "supported",
+      "method": "row_year_match",
+      "reason": "figure found in a row/sentence for this metric and fiscal year",
+      "period_checked": true
+    },
+    {
+      "id": "vt_xq_QCOM_003_num",
+      "perturbation": "number_changed",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [143.0, 44284.0] for this metric in fiscal 2025, not $40,741 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_003_yr",
+      "perturbation": "wrong_year",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [143.0, 44284.0] for this metric in fiscal 2025, not $38,962 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_003_met",
+      "perturbation": "wrong_metric",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [143.0, 44284.0] for this metric in fiscal 2025, not $19,738 million",
+      "period_checked": null
+    },
+    {
+      "id": "vt_xq_QCOM_003_scale",
+      "perturbation": "scale_error",
+      "expected": "not_supported",
+      "verdict": "contradicted",
+      "method": "row_year_mismatch",
+      "reason": "filing reports [143.0, 44284.0] for this metric in fiscal 2025, not $44,284,000 million",
+      "period_checked": null
+    }
+  ]
+}

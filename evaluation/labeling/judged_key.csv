@@ -1,0 +1,21 @@
+﻿id,run_id,model,mode,judge_grade,judge_reason
+j01,7e5a67c6f63b,openai:gpt-6-luna,oracle,correct,"The candidate correctly concludes that the operating margin profile did not improve as of FY2022, citing the exact margin decline from 36.8% in FY2021 to 34.6% in FY2022."
+j02,b9e9f3ae54c5,openai:gpt-6-luna,direct,partial,"The candidate correctly answers yes, but omits the key detail from the reference that one customer accounted for 16% of consolidated net revenue."
+j03,18bd6914f2b0,gemini:gemini-3.8-flash,agent_nocritic,correct,"The candidate correctly identifies the Data Center segment as having the largest proportional sales increase, matching the reference answer."
+j04,5d4afdabe569,ollama:qwen3:4b-instruct,oracle,partial,"The candidate correctly answers 'No' to the question, but omits the supporting details and figures provided in the reference answer."
+j05,30ca400468aa,openai:gpt-6-luna,direct,correct,The candidate correctly identifies that the change in operating margin was driven by the amortization of intangible assets from the Xilinx acquisition.
+j06,925c1a3ea830,openai:gpt-6-luna,direct,correct,The candidate correctly identifies the Data Center segment as having the highest proportional sales increase.
+j07,58286f59a403,ollama:qwen3:4b-instruct,direct,partial,"The candidate correctly concludes that AMD has a reasonably healthy liquidity profile, but incorrectly states the quick ratio as 1.0 instead of 1.57."
+j08,a40953d6cb21,ollama:qwen3:4b-instruct,direct,incorrect,"The candidate answer incorrectly states that Microsoft increased its debt, directly contradicting the reference answer which shows a decrease."
+j09,8c601a07c782,openai:gpt-6-luna,oracle,partial,"The candidate correctly answers that debt did not increase, but reports long-term debt figures rather than total debt, differing from the reference's $2.5 billion total decrease."
+j10,c910b06dd184,openai:gpt-6-luna,direct,partial,"The candidate correctly concludes that free cash flow conversion improved, but provides figures (152% and 140%) that differ from the reference answer (156% and 143%)."
+j11,078af92b8ef7,gemini:gemini-3.8-flash,oracle,correct,"The candidate correctly identifies the Data Center segment as having the largest proportional sales increase, matching the reference answer."
+j12,ac1ecc813682,gemini:gemini-3.8-flash,oracle,correct,The candidate accurately answers that the operating margin profile did not improve in FY2022 and provides the correct declining percentages corresponding to the reference.
+j13,49720da1ed37,openai:gpt-6-luna,direct,correct,The candidate correctly answers that Microsoft did not increase its debt and accurately states that debt decreased by approximately $2.5 billion.
+j14,b3e2e796d584,openai:gpt-6-luna,oracle,correct,"The candidate answer correctly identifies that AMD reported customer concentration, specifying that one customer accounted for 16% of consolidated net revenue in FY2022."
+j15,89aa666ff66f,openai:gpt-6-luna,hybrid_fy,correct,The candidate correctly identifies the Data Center segment as having the largest proportional sales increase.
+j16,eb2bc19f0932,ollama:qwen3:4b-instruct,hybrid_fy,correct,"The candidate accurately identifies Data Center as the segment with the highest proportional sales increase, matching the reference answer."
+j17,2182d3ddc9de,gemini:gemini-3.8-flash,direct,correct,The candidate correctly states that Microsoft decreased its debt between FY2022 and FY2023 and provides the underlying figures that match the $2.5 billion decrease in the reference.
+j18,b5c7ae92635a,ollama:qwen3:4b-instruct,oracle,incorrect,"The candidate incorrectly concludes that operating margin is improving by comparing FY2022 to FY2020, contradicting the reference which shows it declined from 36.8% in FY2021 to 34.6% in FY2022."
+j19,13d0c69eea5c,openai:gpt-6-luna,oracle,correct,"The candidate correctly identifies the Data Center segment as having the largest proportional sales increase, matching the reference answer."
+j20,2dcb0831a15f,ollama:qwen3:4b-instruct,oracle,partial,The candidate correctly answers 'yes' but omits the key detail that one customer accounted for 16% of net revenue.

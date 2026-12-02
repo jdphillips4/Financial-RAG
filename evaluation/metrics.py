@@ -10,7 +10,7 @@ import re
 from evaluation.common import question_targets, targets_matched_by
 from src.pipeline import extract_final_answer
 
-KS = (1, 3, 5, 10)
+KS = (1, 3, 5, 10, 20)
 
 
 # --------------------------------------------------------------------------- #

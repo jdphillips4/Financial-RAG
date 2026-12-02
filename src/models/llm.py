@@ -166,7 +166,7 @@ class GeminiLLM(BaseLLM):
 # --------------------------------------------------------------------------- #
 class OpenAICompatLLM(BaseLLM):
     def __init__(self, model, base_url=None, api_key=None, temperature=0.0,
-                 max_retries=4, timeout=300, label="openai"):
+                 max_retries=4, timeout=300, label="openai", no_think=False):
         import requests  # already in requirements.txt
 
         self._requests = requests
@@ -178,17 +178,21 @@ class OpenAICompatLLM(BaseLLM):
         self.max_retries = max_retries
         self.timeout = timeout
         self.name = f"{label}:{model}"
+        self.no_think = no_think and "instruct" not in model.lower()   # instruct_skip: instruct builds never think
 
     def generate_with_meta(self, prompt):
         result = LLMResult(model_requested=self.requested)
+        if self.no_think:
+            prompt = "/no_think\n" + prompt
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
         payload = {
             "model": self.model,
-            "temperature": self.temperature,
             "messages": [{"role": "user", "content": prompt}],
         }
+        if self.temperature is not None:
+            payload["temperature"] = self.temperature
         start = time.perf_counter()
         last_error = None
 
@@ -198,12 +202,20 @@ class OpenAICompatLLM(BaseLLM):
                     f"{self.base_url}/chat/completions",
                     headers=headers, json=payload, timeout=self.timeout,
                 )
+                if resp.status_code == 400 and "temperature" in resp.text and "temperature" in payload:
+                    payload.pop("temperature")          # _drop_temperature: some newer models only allow the default
+                    self.temperature = None
+                    resp = self._requests.post(
+                        f"{self.base_url}/chat/completions",
+                        headers=headers, json=payload, timeout=self.timeout,
+                    )
                 if resp.status_code >= 400:
                     raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
                 data = resp.json()
                 text = data["choices"][0]["message"]["content"] or ""
                 # Qwen3 / reasoning models may emit <think>...</think> blocks.
                 text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+                text = re.sub(r"^.*?</think>", "", text, flags=re.DOTALL).strip()   # think_close_only
                 usage = data.get("usage") or {}
                 result.text = text
                 result.model_used = data.get("model", self.model)
@@ -214,6 +226,8 @@ class OpenAICompatLLM(BaseLLM):
                 return result
             except Exception as exc:
                 last_error = exc
+                if isinstance(exc, self._requests.exceptions.Timeout):
+                    break                   # a timeout will just time out again; do not burn 5 more minutes
                 if _looks_like(RETRYABLE_MARKERS, exc) and attempt < self.max_retries:
                     time.sleep(min(2 ** attempt * 2, 30))
                     continue
@@ -261,7 +275,7 @@ def get_llm(spec):
         return OpenAICompatLLM(
             model or "qwen3:8b",
             base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
-            api_key="ollama", label="ollama",
+            api_key="ollama", label="ollama", no_think=True, timeout=600,
         )
     if provider == "fake":
         return FakeLLM()

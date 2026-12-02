@@ -1,0 +1,31 @@
+﻿id,run_id,model,mode,verifier_verdict,verifier_reason,method
+c01,f8d54bdfefc3,gemini:gemini-3.8-flash,agent,unsupported,no operation/operands and no explicit arithmetic expression to recompute,calculator
+c02,9e67350dd9bd,ollama:qwen3:4b-instruct,rag_verified,unsupported,no row or sentence in the retrieved evidence states this figure for this metric and year,code
+c03,2df36908119e,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_year_match
+c04,4ca120268bef,gemini:gemini-3.8-flash,agent,contradicted,"filing reports [16434.0] for this metric in fiscal 2021, not $3,694 million",row_year_mismatch
+c05,9bee8c481393,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_year_match
+c06,9bee8c481393,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_year_match
+c07,3c4cbc4bc021,ollama:qwen3:4b-instruct,rag_verified,unsupported,no row or sentence in the retrieved evidence states this figure for this metric and year,code
+c08,3deb8e7e3cb6,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_year_match
+c09,9fc9dc47b545,gemini:gemini-3.8-flash,rag_verified,unsupported,claim has no checkable figure/metric,code
+c10,3deb8e7e3cb6,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_filing_year_match
+c11,6aeb2eacf7c4,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_year_match
+c12,ca8dc5321579,gemini:gemini-3.8-flash,agent,supported,entailed by a verbatim quote that states the cause/direction,llm_entailment+quote_guard
+c13,0e5b7b6b51e0,gemini:gemini-3.8-flash,rag_verified,supported,figure found in a row/sentence for this metric and fiscal year,sentence_match
+c14,2f6f8bb3f19e,openai:gpt-6-luna,agent,supported,figure found in a row/sentence for this metric and fiscal year,sentence_match
+c15,ca8dc5321579,gemini:gemini-3.8-flash,agent,supported,entailed by a verbatim quote that states the cause/direction,llm_entailment+quote_guard
+c16,6aeb2eacf7c4,gemini:gemini-3.8-flash,agent,supported,inputs verified; recomputed 18.715 matches claimed 18.72%,calculator
+c17,ed8de6d6c51f,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_year_match
+c18,1ff82702079d,gemini:gemini-3.8-flash,agent,supported,inputs verified; recomputed 6.411 matches claimed 6.41%,calculator
+c19,f8d54bdfefc3,gemini:gemini-3.8-flash,agent,unsupported,a per-year figure could not be verified,per_period_code
+c20,8fadcb80033d,gemini:gemini-3.8-flash,agent,unsupported,claim has no checkable figure/metric,code
+c21,9ad03fba52f8,openai:gpt-6-luna,rag_verified,supported,figure found in a row/sentence for this metric and fiscal year,sentence_match
+c22,3ee48e2a1010,gemini:gemini-3.8-flash,agent,unsupported,an input figure could not be verified,calculator
+c23,2d106e883b40,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,row_year_match
+c24,afca7e39f587,ollama:qwen3:4b-instruct,rag_verified,supported,figure found in a row/sentence for this metric and fiscal year,sentence_match
+c25,ca8dc5321579,gemini:gemini-3.8-flash,agent,supported,figure found in a row/sentence for this metric and fiscal year,sentence_match
+c26,ddafde6388b3,gemini:gemini-3.8-flash,rag_verified,unsupported,claim has no checkable figure/metric,code
+c27,989b70270616,gemini:gemini-3.8-flash,rag_verified,unsupported,no operation/operands and no explicit arithmetic expression to recompute,calculator
+c28,1c3db66362fa,gemini:gemini-3.8-flash,agent,unsupported,a per-year figure could not be verified,per_period_code
+c29,1c3db66362fa,gemini:gemini-3.8-flash,agent,unsupported,claim has no checkable figure/metric,code
+c30,3ee48e2a1010,gemini:gemini-3.8-flash,agent,unsupported,claim has no checkable figure/metric,code

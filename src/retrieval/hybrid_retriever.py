@@ -1,5 +1,8 @@
+import numpy as np
+
 from src.retrieval.bm25 import BM25Retriever
 from src.retrieval.filters import parse_query_hints
+from src.retrieval.query import clean_query, expand_query, wants_figures
 
 
 class HybridRetriever:
@@ -16,6 +19,8 @@ class HybridRetriever:
             vector_store = VectorStore()
         self.vector_store = vector_store
         self.bm25 = bm25 or BM25Retriever()
+        self.reranker = None
+        self._meta = None
 
     def build(self):
         self.vector_store.build()
@@ -82,3 +87,108 @@ class HybridRetriever:
 
         results.sort(key=lambda x: x["hybrid_score"], reverse=True)
         return results[:top_k]
+
+    # ------------------------------------------------------------------ retrieval v2
+    def _chunk_meta(self):
+        if self._meta is None:
+            chunks = self.bm25.chunks
+            self._meta = {
+                "ticker": np.array([c.get("ticker") or "" for c in chunks]),
+                "fy": np.array([c.get("fiscal_year") or -1 for c in chunks]),
+                "form": np.array([c.get("filing_type") or "" for c in chunks]),
+            }
+        return self._meta
+
+    def _candidate_mask(self, hints, filter_mode, fy_window, min_candidates):
+        """Boolean mask of chunks allowed by the question's company / fiscal-year / form hints.
+
+        'hard' keeps only chunks matching every hint the question gives. If that leaves fewer than
+        `min_candidates` chunks (the hint was wrong or the filing is not in the corpus), the filter is
+        relaxed step by step (drop form -> drop year -> drop company) so a question never gets nothing.
+        Returns (mask, level) where level 0 = every hint applied.
+        """
+        meta = self._chunk_meta()
+        n = len(meta["fy"])
+        if filter_mode == "none":
+            return np.ones(n, dtype=bool), -1
+        years = sorted({y + k for y in hints["fiscal_years"] for k in range(fy_window + 1)})
+        steps = [(True, True, True), (True, True, False), (True, False, False), (False, False, False)]
+        for level, (use_t, use_y, use_f) in enumerate(steps):
+            mask = np.ones(n, dtype=bool)
+            if use_t and hints["tickers"]:
+                mask &= np.isin(meta["ticker"], hints["tickers"])
+            if use_y and years:
+                mask &= np.isin(meta["fy"], years)
+            if use_f and hints["filing_type"]:
+                mask &= meta["form"] == hints["filing_type"]
+            if mask.sum() >= min_candidates:
+                return mask, level
+        return np.ones(n, dtype=bool), len(steps)
+
+    def search_v2(
+        self,
+        query,
+        top_k=5,
+        filter_mode="hard",      # "hard": search only the filing(s) the question names; "none": whole corpus
+        clean=True,              # strip role-play preambles / formatting instructions before searching
+        expand=True,             # append the wording filings use (COGS -> cost of revenue, ...)
+        rerank=False,            # rerank the candidate pool with a cross-encoder
+        pool=None,
+        vector_weight=0.5,
+        keyword_weight=0.5,
+        rrf_k=60,
+        fy_window=0,             # also allow filings up to N fiscal years AFTER the named year (comparative columns)
+        min_candidates=20,
+        table_boost=1.0,         # >1 favours table chunks for figure questions (not for "why / what drove" questions)
+    ):
+        """Filtered hybrid retrieval. Uses only the question text (company / year hints), never the gold evidence.
+
+        Same output keys as `search`, plus `filter_level` (0 = all hints applied; higher = filter was relaxed).
+        """
+        pool = pool or (max(top_k * 5, 50) if rerank else max(top_k * 3, 30))
+        hints = parse_query_hints(query)
+        q_dense = clean_query(query) if clean else query
+        q_sparse = expand_query(q_dense) if expand else q_dense
+
+        mask, level = self._candidate_mask(hints, filter_mode, fy_window, min_candidates)
+        idx = np.flatnonzero(mask)
+
+        v_scores = self.vector_store.score_all(q_dense)[idx] if vector_weight else None
+        b_scores = self.bm25.score_all(q_sparse)[idx] if keyword_weight else None
+
+        combined = {}
+
+        def add(pos, rank, weight, kind, score):
+            e = combined.setdefault(int(idx[pos]), {"rrf": 0.0, "vector_rank": None, "keyword_rank": None,
+                                                    "vector_score": None, "keyword_score": None})
+            e["rrf"] += weight / (rrf_k + rank)
+            e[f"{kind}_rank"], e[f"{kind}_score"] = rank, float(score)
+
+        if v_scores is not None:
+            for rank, pos in enumerate(np.argsort(-v_scores, kind="stable")[:pool], start=1):
+                add(pos, rank, vector_weight, "vector", v_scores[pos])
+        if b_scores is not None:
+            for rank, pos in enumerate(np.argsort(-b_scores, kind="stable")[:pool], start=1):
+                if b_scores[pos] <= 0:
+                    break
+                add(pos, rank, keyword_weight, "keyword", b_scores[pos])
+
+        if table_boost != 1.0 and wants_figures(q_dense):
+            for ci, e in combined.items():
+                if self.bm25.chunks[ci].get("chunk_type") == "table":
+                    e["rrf"] *= table_boost
+
+        ordered = sorted(combined.items(), key=lambda kv: -kv[1]["rrf"])[:pool]
+        candidates = []
+        for ci, e in ordered:
+            c = self.bm25.chunks[ci].copy()
+            c.update(vector_rank=e["vector_rank"], keyword_rank=e["keyword_rank"], vector_score=e["vector_score"],
+                     keyword_score=e["keyword_score"], hybrid_score=e["rrf"], filter_level=level)
+            candidates.append(c)
+
+        if rerank:
+            if self.reranker is None:
+                from src.retrieval.rerank import CrossEncoderReranker
+                self.reranker = CrossEncoderReranker()
+            return self.reranker.rerank(q_dense, candidates, top_k)
+        return candidates[:top_k]

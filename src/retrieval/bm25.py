@@ -20,6 +20,10 @@ class BM25Retriever:
             [tokenize(c.get("search_text") or c["text"]) for c in self.chunks]
         )
 
+    def score_all(self, query):
+        """BM25 score of every chunk (array aligned with self.chunks); lets callers filter before ranking."""
+        return np.asarray(self.bm25.get_scores(tokenize(query)), dtype="float64")
+
     def search(self, query, top_k=5):
         scores = np.asarray(self.bm25.get_scores(tokenize(query)))
         ranked = scores.argsort()[::-1][:top_k]

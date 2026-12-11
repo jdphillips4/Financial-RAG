@@ -23,8 +23,10 @@ from sentence_transformers import SentenceTransformer
 from src import config
 from src.config import CHUNKS_PATH, EMBEDDING_MODEL, PROCESSED_DATA_DIR
 
-INDEX_PATH = PROCESSED_DATA_DIR / "vector.index"
-META_PATH = PROCESSED_DATA_DIR / "vector.index.meta.json"
+_DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+_SUFFIX = "" if EMBEDDING_MODEL == _DEFAULT_MODEL else "." + EMBEDDING_MODEL.split("/")[-1]   # keep the default index untouched
+INDEX_PATH = PROCESSED_DATA_DIR / f"vector.index{_SUFFIX}"
+META_PATH = PROCESSED_DATA_DIR / f"vector.index{_SUFFIX}.meta.json"
 
 QUERY_PREFIX = getattr(config, "EMBEDDING_QUERY_PREFIX", "")
 
@@ -44,6 +46,7 @@ class VectorStore:
         print(f"[vector] {EMBEDDING_MODEL} max_seq_length={self.model.max_seq_length} tokens")
         self.chunks = []
         self.index = None
+        self._matrix = None
 
     def _load_chunks(self):
         with open(CHUNKS_PATH, "r", encoding="utf-8") as f:
@@ -81,6 +84,14 @@ class VectorStore:
             self.build()
         else:
             self.index = faiss.read_index(str(INDEX_PATH))
+
+    def score_all(self, query):
+        """Cosine score of every chunk (array aligned with self.chunks); lets callers filter before ranking."""
+        self._ensure_index()
+        if self._matrix is None:
+            self._matrix = self.index.reconstruct_n(0, self.index.ntotal)
+        q = self.model.encode([QUERY_PREFIX + query], normalize_embeddings=True)
+        return self._matrix @ np.asarray(q, dtype="float32")[0]
 
     def search(self, query, top_k=5):
         self._ensure_index()

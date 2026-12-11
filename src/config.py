@@ -86,8 +86,15 @@ CHUNK_OVERLAP = 30
 TOP_K = 5
 
 # Embedding model
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-EMBEDDING_QUERY_PREFIX = ""
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+EMBEDDING_QUERY_PREFIX = os.getenv("EMBEDDING_QUERY_PREFIX", "")   # bge models: "Represent this sentence for searching relevant passages: "
+
+# Optional cross-encoder for the *_rerank retrieval mode (downloaded on first use)
+RERANKER_MODEL = os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+
+# Retrieval used by the agent's tools and rag_calc / rag_verified. The submitted results used "hybrid_fy";
+# set AGENT_RETRIEVAL_MODE=hybrid_v2 to rerun them with the improved retriever.
+AGENT_RETRIEVAL_MODE = os.getenv("AGENT_RETRIEVAL_MODE", "hybrid_fy")
 
 # LLM
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")

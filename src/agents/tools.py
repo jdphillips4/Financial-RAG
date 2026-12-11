@@ -10,7 +10,7 @@ Every call is appended to ToolBox.log as {step, tool, args, ok, ms, summary, err
 import re
 import time
 
-from src.config import COMPANIES
+from src.config import AGENT_RETRIEVAL_MODE, COMPANIES
 from src.tools.calculator import calculate
 from src.verification.claims import METRICS
 from src.verification.verify import _label_ok, header_years, parse_cell, unit_factor
@@ -87,7 +87,7 @@ class ToolBox:
             q = f"{q} fiscal {int(fiscal_year)}"
         if form and form.upper() not in q.upper():
             q = f"{q} {form}"
-        hits = self.pipe.retrieve(q, "hybrid_fy", top_k=top_k * 2 if ticker else top_k)
+        hits = self.pipe.retrieve(q, AGENT_RETRIEVAL_MODE, top_k=top_k * 2 if ticker else top_k)
         if ticker:
             hits = [c for c in hits if c.get("ticker") == ticker] or hits
         hits = hits[:top_k]
@@ -101,7 +101,7 @@ class ToolBox:
             raise ToolError(f"unknown metric '{metric}' (use one of {sorted(METRICS)})")
         fy = int(fiscal_year)
         name = COMPANIES[ticker]["aliases"][0]
-        hits = self.pipe.retrieve(f"{name} {METRICS[metric][1][0]} fiscal {fy} 10-K", "hybrid_fy", top_k=8)
+        hits = self.pipe.retrieve(f"{name} {METRICS[metric][1][0]} fiscal {fy} 10-K", AGENT_RETRIEVAL_MODE, top_k=8)
         hits = [c for c in hits if c.get("ticker") == ticker]
         self._add_chunks(hits)
         for chunk in hits:

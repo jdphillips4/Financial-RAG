@@ -12,6 +12,7 @@
 import re
 import time
 
+from src.config import AGENT_RETRIEVAL_MODE
 from src.pipeline import (
     ABSTAIN_TOKEN, AGENTIC_MODES, build_prompt, extract_citation_ids, extract_final_answer,
     format_evidence, is_abstention,
@@ -54,7 +55,7 @@ class Usage:
 
 def _retrieve(pipe, question, record):
     t = time.perf_counter()
-    chunks = pipe.retrieve(question, "hybrid_fy")
+    chunks = pipe.retrieve(question, AGENT_RETRIEVAL_MODE)
     record["retrieval_ms"] = round(record.get("retrieval_ms", 0) + (time.perf_counter() - t) * 1000, 1)
     return chunks
 
@@ -151,7 +152,7 @@ def _verify_answer(pipe, usage, answer, chunks, question, record, round_no):
         usage.completion += m.completion_tokens or 0
         usage.ms += m.latency_ms or 0
         usage.calls += 1
-    retriever = lambda q, k: pipe.retrieve(q, "hybrid_fy", top_k=k)
+    retriever = lambda q, k: pipe.retrieve(q, AGENT_RETRIEVAL_MODE, top_k=k)
     verdicts, extra = verify_claims(claims, chunks, pipe.llm, retriever, default_ticker)
     for v in verdicts:                                       # entailment-call tokens
         llm = v.details.get("llm")

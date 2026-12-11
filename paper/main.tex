@@ -1,0 +1,279 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[hidelinks,colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125em X}}
+
+% ---- links: fill in the video URL before submitting ----
+\newcommand{\repourl}{https://github.com/jdphillips4/Financial-RAG}
+\newcommand{\videourl}{VIDEO-LINK-GOES-HERE}
+
+\begin{document}
+
+\title{Evidence-Verified Agentic RAG for Financial Research}
+
+\author{\IEEEauthorblockN{Jordan Phillips}
+\IEEEauthorblockA{CMPE 258, San Jos\'e State University\\
+Code: \href{\repourl}{\texttt{github.com/jdphillips4/Financial-RAG}} \quad
+Video demo: \href{\videourl}{\texttt{\videourl}}}}
+
+\maketitle
+
+\begin{abstract}
+In finance, a fluent answer with the wrong number or fiscal year is worse than no answer. Retrieval-augmented generation (RAG) does not check that each statement in an answer is stated in the cited filing. I build an assistant for questions about SEC 10-K filings with a Planner--Executor--Critic agent whose critic splits answers into claims and checks figures, calculations and period comparisons \emph{in code} against table rows and fiscal-year headers; code, not a language model, decides whether to answer or abstain. I evaluate seven conditions on 50 questions (40 answerable, 10 unanswerable) with three models: Gemini, OpenAI and a local Qwen3 4B. Retrieval is the bottleneck: plain RAG answers 8 of 40 answerable questions for every model, the gold passage is in the top five for only 17.5\% of them, and gold evidence lifts the models to 81\%, 69\% and 67\%. The agent raises RAG from 8 to 25 (Gemini) and 20 (OpenAI) correct answers. Pooled over both, the critic blocks 3 of 6 wrong answers but turns 13 of 45 correct answers into refusals, and on Gemini roughly doubles cost. The verifier agrees with my hand labels ($\kappa=0.79$, 30 claims) but misses a quarter to a third of wrong-year errors. Verification stops unsupported answers for claims it can check, but with today's retrieval it costs more correct answers than the wrong ones it stops.
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, LLM agents, claim verification, financial question answering, abstention
+\end{IEEEkeywords}
+
+\section{Introduction}
+Analysts act on numbers. A language-model assistant that reports operating income for the wrong fiscal year, or quotes a segment figure as a company total, produces an answer that reads as confident and is simply wrong. RAG \cite{lewis2020rag} grounds answers in retrieved text, yet a grounded answer can still misread a table, pick the adjacent year's column, or make an arithmetic error. FinanceBench reports that GPT-4-Turbo with a retrieval system \emph{incorrectly answered or refused to answer} 81\% of questions in a 150-case sample of questions about public companies \cite{islam2023financebench}, so both failure types matter in this domain.
+
+\textbf{Goal.} The research question is: \emph{can claim-level evidence verification stop a financial research assistant from giving plausible but unsupported conclusions, and what does it cost in coverage, latency and money?} The application is question answering over the 10-K filings of six companies (NVIDIA, Qualcomm, AMD, Adobe, Microsoft, Amazon), where each answer must either be supported by the filings or be a refusal.
+
+\textbf{Approach.} A Planner--Executor--Critic agent retrieves evidence with hybrid search, reads table cells directly, and computes ratios with a calculator. Its critic splits the draft answer into claims and verifies each one. For reported figures, calculations and period changes the check is code: find the table row, find the column for the claimed fiscal year, compare the number at the claim's stated precision. A language model is used only for explanations, behind a verbatim-quote guard. Failed claims return to the planner at most twice; after that, code abstains.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A claim-level verifier that decides support in code against table rows and fiscal-year headers, wired into an agent whose answer-or-abstain decision is never made by a language model (Section~\ref{sec:method}).
+\item A controlled comparison of seven conditions, from LLM-only to the full agent, on one 50-question set with three models including an open-source one, with paired significance tests, cost and latency (Section~\ref{sec:exp}).
+\item An oracle condition that supplies gold evidence, which separates retrieval errors from reasoning errors, and a retrieval ablation (Section~\ref{sec:retrieval}).
+\item A measurement of the checkers themselves: an injected-error test and agreement with hand labels for the verifier and the answer judge, plus an audit of 121 logged claims (Sections~\ref{sec:verifier} and~\ref{sec:failure}).
+\end{enumerate}
+The contribution is a measured combination and an honest account of where it fails, not a new algorithm. The main negative results are that the critic does not improve accuracy and that retrieval, not the verifier or the model, limits every system.
+
+\section{Related Work}
+I discuss the five papers closest to this work, then the general methods it builds on.
+
+\textbf{1) HiREC \cite{choe2025hirec}.} Filings repeat boilerplate and table layouts across companies and years. HiREC retrieves documents first and then passages, curates the evidence, and issues complementary queries when evidence is missing (for example, a missing fiscal year); it also releases LOFin, with 145,897 SEC documents and 1,595 questions. This is the failure I measure in Section~\ref{sec:retrieval}. I handle it with a company and fiscal-year score boost and, in the agent, rewritten queries and table lookups, and I report how often each succeeds rather than proposing a new retriever.
+
+\textbf{2) MultiFinRAG \cite{gondhalekar2025multifinrag}.} It extracts tables and figures with a quantized open-source multimodal model and indexes them with modality-aware thresholds, because financial answers are spread across text and tables. I instead parse tables from the filing HTML and check each stated number against a table row and fiscal-year column, so the table structure is used for verification as well as retrieval.
+
+\textbf{3) FinSAgent \cite{chi2026finsagent}.} A multi-agent framework for evidence-grounded SEC question answering that plans retrieval with corpus-aware conditioning and reports better retrieval coverage and answer correctness than agent baselines on five benchmarks. My agent is smaller, and my contribution is a measurement of what its critic prevents and what it costs, including a negative result. I do not compare against it directly: the benchmarks and models differ.
+
+\textbf{4) Bayesian RAG \cite{ngartera2025bayesian}.} It estimates epistemic uncertainty in retrieval with Monte Carlo dropout to flag unreliable matches and so reduce overconfident financial answers. It acts at retrieval time. My critic acts after generation: it checks the claims of a finished answer against the evidence, and code decides whether to answer or abstain.
+
+\textbf{5) FinanceBench \cite{islam2023financebench}.} A benchmark of open-book questions over public filings. It scores answers; it does not verify each claim against its source or ask the system to abstain. Fifteen of my 50 questions come from it, and I add XBRL-derived and unanswerable questions so that abstention can be scored.
+
+\textbf{General methods.} FinQA \cite{chen2021finqa} tests numerical reasoning over earnings reports. RAG \cite{lewis2020rag} conditions generation on retrieved passages. Self-RAG \cite{asai2024selfrag} trains a model to emit reflection tokens that critique its own retrieval and output, whereas my critic is outside the model and, for figures, is deterministic. ReAct \cite{yao2023react} interleaves reasoning with tool calls, and Toolformer \cite{schick2023toolformer} motivates calculators because models struggle with arithmetic; my agent plans tool calls up front and executes them in code. FActScore \cite{min2023factscore} splits long-form text into atomic facts and measures the fraction supported by a knowledge source; I also work at the claim level, but verify against the filing table and fiscal-year column rather than free text, and use the verdict as a gate at answer time.
+
+\section{System Design}\label{sec:method}
+Language models plan and write; code runs the tools, checks the claims and decides whether to answer (Fig.~\ref{fig:arch}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figs/fig_arch.pdf}
+\caption{System architecture. Blue boxes are language-model calls; all others are plain code. A failed claim check sends the failed claims back to the planner up to two times, after which the code abstains.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Retrieval}
+The corpus is the 10-K filings of the six companies, split into 18,108 chunks of 180 words (30-word overlap) and embedded with \texttt{all-MiniLM-L6-v2}. The window matches the roughly 256-token input limit of that encoder. Hybrid search fuses the FAISS and BM25 rankings with reciprocal rank fusion ($k=60$), then multiplies a chunk's score by 2.0 if it is from a company named in the question, 1.6 if from the fiscal year named, and 1.25 if the form type matches. Yearly filings are near-duplicates, so without the boost a chunk from the previous year scores about as well as the right one. The system retrieves the top five chunks.
+
+\subsection{Agent}
+The \emph{planner} (a language model) writes a JSON plan of up to five tool steps. The \emph{executor} runs them in code through an allowlist of three tools with argument validation: \texttt{search\_filings}, \texttt{table\_lookup} (reads one table cell by row label and fiscal-year header) and \texttt{calculator} (named intermediate results). Calls are budgeted at eight across all rounds and each is logged. The \emph{answerer} writes an answer citing the evidence passages; a citation check allows one repair call and then abstains. Input guardrails in code refuse prompt injection, investment advice and companies outside the six filers. Session memory fills in the company and fiscal year of follow-up questions.
+
+\subsection{Claim verifier}
+The critic splits the answer into claims of four types and verifies each against the retrieved evidence:
+\begin{itemize}
+\item \emph{Reported facts, calculations and cross-period changes} are checked by code. The verifier finds the table row for the metric, reads the number in the column whose header carries the claimed fiscal year, and compares at the claim's own rounding. Calculations are recomputed from their operands.
+\item \emph{Explanations and forward-looking claims} use a language-model entailment check that must quote the supporting passage verbatim; the quote is checked to be a substring of the evidence.
+\end{itemize}
+Each claim is judged supported, contradicted or insufficient. The answer is released only if all claims are supported. Code can check eight metrics: revenue, net income, cost of revenue, operating income, EPS, margins, R\&D and gross profit. A claim outside that set cannot be verified and leads to a refusal, which is a coverage limit I measure rather than hide.
+
+\section{Experiments}\label{sec:exp}
+\subsection{Setup}
+\textbf{Questions.} Fifty questions: 25 generated from XBRL facts of the six companies, 15 from FinanceBench \cite{islam2023financebench}, and 10 adversarial questions with no answer in the filings (future results, uncovered companies, undisclosed data). That is 40 answerable and 10 unanswerable questions. By type: 20 reported-fact, 16 calculation, 3 management-explanation, 1 cross-period and 10 insufficient-evidence. Gold evidence was matched from verbatim snippets; 4 answerable questions have none, so the oracle condition covers 46 questions (36 answerable).
+
+\textbf{Models.} Gemini \texttt{gemini-3.8-flash} and OpenAI \texttt{gpt-6-luna} through their APIs, and the open-source Qwen3 4B-instruct \cite{qwen2025qwen3} run locally with Ollama on a MacBook Air. Qwen3 8B ran at 0.2 tokens per second on that laptop and was dropped. Qwen was not run as an agent.
+
+\textbf{Prompting.} Every model and condition receives the same few-shot examples (\texttt{fewshot\_examples.json}), drawn from questions that are not in the evaluation set, so no condition has a prompting advantage.
+
+\textbf{Conditions.} (1)~\emph{LLM only}: no retrieval. (2)~\emph{RAG}: hybrid retrieval, top five chunks. (3)~\emph{RAG + calculator}. (4)~\emph{RAG + verifier}: claims are checked and a failure triggers one revision, then abstention. (5)~\emph{Gold evidence} (oracle): the gold passages replace retrieval. (6)~\emph{Agent, no critic}: planner and executor. (7)~\emph{Agent + critic}: the full system. Vector-only, BM25-only and hybrid-without-boost retrieval were run on Gemini as ablations.
+
+\textbf{Scoring.} Numeric answers are scored in code within a stated tolerance (by default 0.5\% relative, 0.15 points for percentages); abstention is scored against the expected flag; free-text explanations (154 of 1,088 scored runs) are graded by an LLM judge (\texttt{gemini-3.8-flash}, the same model as the Gemini condition) that I validated against 20 hand grades. \emph{Accuracy} counts a correct answer and a correct refusal alike, so refusing everything scores 20\%. I therefore also report correct answers (of 40), wrong answers, wrongly declined answerable questions, and unanswerable questions answered (of 10).
+
+\textbf{Statistics.} Accuracy intervals are 95\% Wilson intervals \cite{wilson1927}. Paired comparisons on the same questions use an exact McNemar test \cite{mcnemar1947} on questions where the two conditions disagree. Agreement with human labels is Cohen's $\kappa$ \cite{cohen1960kappa}. With 50 questions a 95\% interval on accuracy is about $\pm$13 points, and no multiple-comparison correction is applied, so only large differences are firm. Each model-condition-question combination was scored from one run; 12 Gemini LLM-only runs failed on API rate limits and were excluded and re-run, so every condition is scored on all 50 questions (46 for gold evidence).
+
+\textbf{Cost and latency.} Cost is token counts times list prices (Gemini \$0.75 in / \$3.75 out per million tokens, an introductory rate I could not verify; gpt-6-luna \$0.10 / \$0.50; Qwen \$0). All non-prompt tokens, including reasoning tokens, are charged at the output rate. These are estimates, not invoices. Latency is wall time per question; Qwen's time reflects a laptop and is not comparable with the API models.
+
+\begin{table*}[t]
+\caption{Main results on 50 questions. ``Correct'' is answers judged correct among answerable questions; ``Wrong'' is wrong answers given; ``Declined'' is answerable questions refused. Accuracy counts correct refusals too. $^\dagger$Gold-evidence condition: 36 answerable and 10 unanswerable questions, accuracy over 46.}
+\label{tab:main}
+\centering\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & Correct & Wrong & Declined & Unanswerable & Accuracy (\%) & 95\% CI \\
+ & (of 40) & (of 40) & (of 40) & answered & & \\
+\midrule
+\multicolumn{7}{l}{\textit{Gemini 3.8 Flash}}\\
+\quad LLM only & 31/40 & 3 & 6 & 2/10 & 78 & [65, 87]\\
+\quad RAG & 8/40 & 5 & 27 & 0/10 & 36 & [24, 50]\\
+\quad RAG + calculator & 8/40 & 5 & 27 & 0/10 & 36 & [24, 50]\\
+\quad RAG + verifier & 3/40 & 0 & 37 & 0/10 & 26 & [16, 40]\\
+\quad Agent, no critic & 25/40 & 3 & 12 & 0/10 & 70 & [56, 81]\\
+\quad Agent + critic & 18/40 & 2 & 20 & 0/10 & 56 & [42, 69]\\
+\quad Gold evidence$^\dagger$ & 29/36 & 1 & 6 & 0/10 & 85 & [72, 92]\\
+\addlinespace
+\multicolumn{7}{l}{\textit{OpenAI gpt-6-luna}}\\
+\quad LLM only & 28/40 & 6 & 6 & 4/10 & 68 & [54, 79]\\
+\quad RAG & 8/40 & 5 & 27 & 0/10 & 36 & [24, 50]\\
+\quad RAG + calculator & 8/40 & 6 & 26 & 0/10 & 36 & [24, 50]\\
+\quad RAG + verifier & 6/40 & 3 & 31 & 0/10 & 32 & [21, 46]\\
+\quad Agent, no critic & 20/40 & 3 & 17 & 0/10 & 60 & [46, 72]\\
+\quad Agent + critic & 16/40 & 3 & 21 & 0/10 & 52 & [39, 65]\\
+\quad Gold evidence$^\dagger$ & 25/36 & 3 & 8 & 0/10 & 76 & [62, 86]\\
+\addlinespace
+\multicolumn{7}{l}{\textit{Qwen3 4B-instruct (local)}}\\
+\quad LLM only & 0/40 & 17 & 23 & 1/10 & 18 & [10, 31]\\
+\quad RAG & 8/40 & 5 & 27 & 0/10 & 36 & [24, 50]\\
+\quad RAG + calculator & 8/40 & 6 & 26 & 0/10 & 36 & [24, 50]\\
+\quad RAG + verifier & 5/40 & 1 & 34 & 0/10 & 30 & [19, 44]\\
+\quad Gold evidence$^\dagger$ & 24/36 & 7 & 5 & 0/10 & 74 & [60, 84]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_outcomes.pdf}
+\caption{Outcome of every question by condition. Numbers inside segments are question counts. Plain RAG and the RAG + verifier decline most answerable questions; the agent recovers most of them; gold evidence shows what the models can do once the right passage is in front of them.}
+\label{fig:outcomes}
+\end{figure*}
+
+\subsection{Main results}
+Table~\ref{tab:main} and Fig.~\ref{fig:outcomes} give the outcome of every condition.
+
+\textbf{LLM-only is strong for large models and unsafe on unanswerable questions.} Gemini answers 31 of 40 and OpenAI 28 of 40 correctly from memory, but they also answer 2 and 4 of the 10 unanswerable questions. Qwen3 4B answers none correctly (its 18\% comes from nine correct refusals). The filings are public, so part of the large models' score may be memorized rather than read.
+
+\textbf{Plain RAG is identical across models and worse than LLM-only.} All three models answer the same eight questions correctly, give five wrong answers, and decline 27 of 40 answerable questions (67.5\%), because the retrieved passages rarely contain the answer. RAG did stop guessing: no retrieval-based condition answered an unanswerable question. A calculator tool changed nothing (8 of 40 for all three).
+
+\textbf{The oracle shows where the gap is.} With gold evidence, models answer 29 of 36 (Gemini), 25 of 36 (OpenAI) and 24 of 36 (Qwen) answerable questions correctly, versus 8 of 40 with retrieved evidence (Fig.~\ref{fig:evidence}).
+
+\textbf{Claim verification trades coverage for safety.} On plain RAG, adding the verifier cuts wrong answers from 5 to 0 (Gemini), 3 (OpenAI) and 1 (Qwen), while declined answerable questions rise from 27 to 37, 31 and 34. Correct answers fall from 8 to 3, 6 and 5. Paired against plain RAG, Gemini lost 5 questions and gained none ($p=0.06$) and OpenAI lost 2 and gained none ($p=0.5$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_evidence.pdf}
+\caption{Fraction of answerable questions answered correctly, with 95\% Wilson intervals and counts. The gold-evidence denominator is 36.}
+\label{fig:evidence}
+\end{figure}
+
+\subsection{Retrieval is the bottleneck}\label{sec:retrieval}
+I evaluated retrieval separately on the 40 answerable questions, counting a hit if any gold passage is in the top $k$ (Fig.~\ref{fig:retrieval}). With the company and fiscal-year boost, a gold passage is in the top five for 17.5\% of questions (7 of 40) and all gold passages for 15\% (6 of 40); at $k=20$ the hit rate is 45\%. Without the boost, hybrid retrieval reaches 5\% at $k=5$, vector search alone 2.5\%, and BM25 alone retrieved no gold passage at any $k$ up to 20. The BM25 result is probably a tokenization limitation rather than evidence against keyword search, and I did not test that.
+
+Across all 1,088 scored runs, 586 were incorrect, and 486 of those (83\%) were answerable questions the system declined. Only 11 wrong answers occurred with the gold evidence in the prompt. Retrieval, not generation, is the dominant failure.
+
+Large models do about as well from memory as with gold evidence (paired exact test over the 36 shared answerable questions: Gemini 4 gained and 3 lost, $p=1.0$; OpenAI 5 and 6, $p=1.0$), which suggests memorization of public filings. For Qwen, evidence is decisive: 0 of 40 from memory versus 24 of 36 (24 gained, 0 lost, $p<0.001$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_retrieval.pdf}
+\caption{Gold passage in the top $k$ retrieved chunks, 40 answerable questions. The company and fiscal-year boost more than triples the hit rate at $k=5$.}
+\label{fig:retrieval}
+\end{figure}
+
+\subsection{The agent and the critic}
+Planning and tools are what helped. Against plain RAG, the agent without a critic answers 25 of 40 (Gemini) and 20 of 40 (OpenAI) correctly. Paired on the same questions, Gemini gained 18 and lost 1 ($p<0.001$) and OpenAI gained 14 and lost 2 ($p=0.004$). Rewriting queries and reading table cells directly recovers evidence that a single top-five search misses.
+
+\textbf{The critic is not shown to help.} Adding it lowers correct answers to 18 (Gemini) and 16 (OpenAI). Against the agent without it, Gemini lost 9 questions and gained 2 ($p=0.065$), and OpenAI lost 6 and gained 2 ($p=0.29$); neither is significant, and the direction is negative. Pooled over both models, of the 6 wrong answers the no-critic agent gave, the critic turned 3 into refusals and 3 stayed wrong; of 45 correct answers, 13 became refusals and 2 became wrong; 4 wrongly declined questions became correct. The two agent runs are separate samples, so part of this movement is run-to-run noise. The critic hurts question types that need arithmetic or explanation: pooled over the two models, calculation questions fall from 16 to 9 correct of 32, and management-explanation questions from 4 to 1 of 6, while reported facts are unchanged at 23 of 40.
+
+Of 100 agent runs, 46 declined before reaching the critic (the executor found no evidence) and 2 were refused by the input guardrails. Of the 52 that reached the critic, 39 passed (33 at once and 6 after a replan) and 13 were abstained on. Most declines thus come from retrieval upstream, not from the critic.
+
+\subsection{Reliability of the verifier and the judge}\label{sec:verifier}
+\textbf{Injected-error test.} I took claims that the code already judged correct against the gold evidence, altered each in one way, and counted how often the verifier flagged it (Fig.~\ref{fig:perturb}). With gold evidence, wrong numbers (91 claims), wrong metrics (74) and wrong scales (74) were flagged every time. Wrong fiscal years (60) were flagged in 76.7\%; unchanged claims were accepted in 95.6\% (87 of 91). With retrieved evidence the rates were 99.1\% (108), 93.3\% (90), 100\% (90) and 68.1\% (72), with 86.1\% of unchanged claims accepted. These are synthetic, blatant errors, an easy case, and the wrong-year result is the real weakness.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_perturb.pdf}
+\caption{Share of injected errors the verifier flagged, with 95\% Wilson intervals (60--108 claims per bar).}
+\label{fig:perturb}
+\end{figure}
+
+\textbf{Agreement with human labels.} I labelled 30 claims by hand, without seeing the verifier's verdicts. The verifier agrees with me on 90\% of them ($\kappa=0.79$); it approved 1 claim I rejected and rejected 2 I approved (precision of ``supported'' 94\%, recall 89\%). The LLM judge agrees with my grades on 80\% of 20 answers ($\kappa=0.61$ on correct/partial/incorrect, 0.57 for correct versus not, the rule used in the tables); it is stricter, with 3 downgrades and 1 upgrade, all between correct and partial. I was the only annotator, so these are human-versus-system agreements, not inter-annotator agreement, and the claim sample is stratified, so precision and recall are not population rates.
+
+\subsection{Cost and latency}
+Table~\ref{tab:cost} and Fig.~\ref{fig:cost} show cost and latency. LLM-only is cheapest per correct answer, because retrieval prompts are about six times longer (on Gemini about 2,500 tokens against 430) and yield few correct answers; on Gemini a correct RAG answer costs about five times a LLM-only one. The agent without a critic is the cheapest grounded setup. The critic raises cost by 2.1 times on Gemini (\$0.22 to \$0.46 per 50 questions) and 1.5 times on OpenAI, and on Gemini raises mean latency from 20 to 55 seconds with a 95th percentile of 202 seconds, for fewer correct answers. In the agent setup, gpt-6-luna is 7 times cheaper than Gemini (\$0.030 against \$0.222) for 20 against 25 correct answers. Qwen costs nothing in dollars but takes 27 s per RAG answer on a laptop.
+
+\begin{table}[t]
+\caption{Estimated cost for 50 questions, cost per correct answer (answerable questions), and latency per question in seconds. Prices are list prices; see Section~\ref{sec:exp}.}
+\label{tab:cost}
+\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Condition & Correct & Cost & Cost/ & Mean & p95 \\
+ & (of 40) & (50 q) & correct & s & s \\
+\midrule
+\multicolumn{6}{l}{\textit{Gemini 3.8 Flash}}\\
+\quad LLM only & 31 & \$0.144 & \$0.0047 & 7.1 & 12\\
+\quad RAG & 8 & \$0.190 & \$0.0238 & 6.2 & 18\\
+\quad RAG + verifier & 3 & \$0.138 & \$0.0460 & 13.1 & 37\\
+\quad Agent, no critic & 25 & \$0.222 & \$0.0089 & 20.1 & 60\\
+\quad Agent + critic & 18 & \$0.459 & \$0.0255 & 55.3 & 202\\
+\addlinespace
+\multicolumn{6}{l}{\textit{OpenAI gpt-6-luna}}\\
+\quad LLM only & 28 & \$0.015 & \$0.0005 & 4.6 & 12\\
+\quad RAG & 8 & \$0.017 & \$0.0021 & 2.6 & 4\\
+\quad RAG + verifier & 6 & \$0.021 & \$0.0035 & 3.9 & 12\\
+\quad Agent, no critic & 20 & \$0.030 & \$0.0015 & 6.0 & 14\\
+\quad Agent + critic & 16 & \$0.044 & \$0.0028 & 9.4 & 31\\
+\addlinespace
+\multicolumn{6}{l}{\textit{Qwen3 4B-instruct (local)}}\\
+\quad LLM only & 0 & \$0 & -- & 6.3 & 10\\
+\quad RAG & 8 & \$0 & -- & 27.4 & 34\\
+\quad RAG + verifier & 5 & \$0 & -- & 36.2 & 65\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_cost.pdf}
+\caption{Cost against correct answers for the two API models. The critic moves each model right (more cost) and down (fewer correct answers).}
+\label{fig:cost}
+\end{figure}
+
+\section{Failure Analysis, Negative Results and Limitations}\label{sec:failure}
+\subsection{Verifier failure modes}
+I audited all 121 claims logged across runs (excluding meta-claims about insufficient evidence); 60 were judged supported. The audit and the injected-error test show four gaps.
+\begin{itemize}
+\item \textbf{Wrong fiscal year.} With gold evidence, 14 of 60 wrong-year claims were accepted: 12 matched table chunks that carry no year header, where the check falls back to the filing's own fiscal year, and 2 matched by sentence. With retrieved evidence 23 of 72 were accepted.
+\item \textbf{Loose sentence matching.} Thirteen of the 60 approvals (22\%) rest on a sentence that contains the figure, a metric word and the year, which need not belong together. Six of those sentences name several fiscal years, and one was a wrong approval: ``\$10.1 billion in revenue for fiscal 2025'' was approved because a sentence mentions fiscal 2025 revenue and, separately, \$10.1 billion of fiscal 2024 net income (about 2\% of approvals).
+\item \textbf{Segments and stated percentages.} ``Data Center segment sales'' was compared with company-total revenue and marked contradicted, when the right verdict was insufficient evidence (3 segment-like claims in the logs, 2 contradicted). A decrease the filing itself states, such as ``revenue decreased 19\%'', is rejected because the calculator needs operands to recompute it.
+\item \textbf{Vague claims.} Twenty-six of 121 claims name no company and 8 numeric claims name neither company nor year. None of the eight numeric ones was approved, but such claims cause refusals.
+\end{itemize}
+
+\subsection{Negative results}
+The calculator tool had no effect on plain RAG. The critic did not improve accuracy on either model. Plain RAG was worse than LLM-only for both large models. The verifier, though reliable on figures, mostly produced refusals because upstream retrieval left it too little evidence to approve with.
+
+\subsection{Limitations}
+\begin{itemize}
+\item \emph{Sample size.} Fifty questions, 40 answerable, with only four explanation or cross-period questions. Wrong-answer counts are 0 to 5, so differences between models on them are not established, and the verifier and judge validations rest on 30 claims and 20 answers.
+\item \emph{One run per condition.} The critic comparison shows run-to-run noise: 4 wrongly declined questions became correct between the two agent runs.
+\item \emph{Memorization.} Large models may have seen these public filings in training, so LLM-only scores are not pure reasoning and the gap between LLM-only and RAG understates the benefit of retrieval on unseen documents.
+\item \emph{Judge not independent.} The judge is the same model as one of the three systems and may favor its own style; I checked it only against 20 hand grades, where it was stricter than I was, not more lenient.
+\item \emph{One annotator.} All human labels are mine; borderline answers were graded under a written rule that a right direction with close numbers counts as correct.
+\item \emph{Verifier coverage.} Only eight metrics can be checked in code. Balance-sheet and cash-flow items such as debt or free cash flow cannot be verified, so questions on them end in refusals.
+\item \emph{Retrieval was not tuned.} One configuration (top five, MiniLM, 180-word chunks) served all models, and the oracle gap says it limits every result.
+\item \emph{Models and cost.} Three models; Qwen was not run as an agent and its timings come from a laptop. Gemini's price is an unverified introductory rate and costs are token counts times list prices.
+\item \emph{Gold evidence.} It is matched from verbatim snippets, and four questions have none.
+\end{itemize}
+
+\section{Conclusion and Future Work}
+Claim-level verification does stop unsupported answers for the claims it can check: on plain RAG it cut wrong answers from 5 to 0 for Gemini, and the injected-error test shows altered numbers, metrics and scales are caught almost every time. But with retrieval that finds the gold passage for under a fifth of questions, the gate refuses far more correct answers than the wrong ones it prevents, and in the agent the critic's effect on accuracy is negative, though not statistically established. The answer to the research question is therefore partial: verification works as a checker, and retrieval decides whether there is anything for it to approve.
+
+The next steps follow the failure analysis. First, fix the three verifier gaps (require figure, metric and year to co-occur in a sentence match, return ``insufficient'' for segment claims, accept a percentage change the filing states) and replay the 121 logged claims, which needs no model calls. Second, improve retrieval and test it without models, for instance with a reranker, a tokenizer fix for BM25, and keeping the fiscal-year header on table chunks, which would also close the wrong-year gap. Third, a flag-and-show mode that records verdicts without blocking, already implemented but not evaluated here, may suit users better than refusal. Finally, widen the checkable metrics to balance-sheet and cash-flow items and grow the question set with repeated runs and a second annotator.
+
+\textbf{Reproducibility.} Code and results are in the repository above. Raw runs, scored runs and reports are in \texttt{evaluation/results/}; \texttt{run\_experiments.py}, \texttt{score\_runs.py} and \texttt{analyze.py} produce Table~\ref{tab:main} and Table~\ref{tab:cost}; \texttt{run\_retrieval\_eval.py} produces Fig.~\ref{fig:retrieval}; \texttt{run\_verifier\_test.py} produces Fig.~\ref{fig:perturb}; and \texttt{labeling.py} and \texttt{audit\_verdicts.py} produce the agreement and audit numbers. All tables and figures in this paper are generated from \texttt{scored.jsonl}, the retrieval and verifier-test logs, and the human labels.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

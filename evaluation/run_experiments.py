@@ -25,6 +25,15 @@ from src.utils.run_logger import RunLogger
 MAX_ORACLE_CHUNKS = 6
 
 
+def refuse_to_mix(modes, out, default_out, agent_retrieval_mode):
+    """Runs made with the v3 retriever must never share a file with the submitted runs: the resume key is
+    (question, mode, model), so they would be silently skipped or duplicated and the paper's counts would change."""
+    uses_v3 = "hybrid_v3" in modes or agent_retrieval_mode != "hybrid_fy"
+    if uses_v3 and str(out) == str(default_out):
+        raise SystemExit("Refusing to write retrieval-v3 runs into the submitted results file "
+                         f"({default_out}). Pass --out evaluation/results/runs_v3.jsonl")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="gemini:gemini-2.5-flash")
@@ -44,6 +53,9 @@ def main():
         from pathlib import Path
         set_fewshot(json.loads(Path(args.fewshot).read_text(encoding="utf-8"))["examples"])
 
+    from src.config import AGENT_RETRIEVAL_MODE
+    refuse_to_mix([m.strip() for m in args.modes.split(",")], args.out, RESULTS_DIR / "runs.jsonl", AGENT_RETRIEVAL_MODE)
+
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
 
@@ -57,6 +69,8 @@ def main():
     chunks = load_chunks()
     retrievers = build_retrievers(modes) if set(modes) - {"direct", "oracle"} else {}
     cfg = config_snapshot() | {"n_chunks": len(chunks), "fewshot": bool(args.fewshot)}
+    if AGENT_RETRIEVAL_MODE != "hybrid_fy":      # recorded only when it differs, so the submitted runs' config is unchanged
+        cfg["agent_retrieval_mode"] = AGENT_RETRIEVAL_MODE
 
     logger = RunLogger(args.out)
     done = set() if args.no_resume else logger.completed(("qid", "mode", "model"))

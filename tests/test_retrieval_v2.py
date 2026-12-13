@@ -176,3 +176,15 @@ def test_compare_runs_outcomes():
     assert outcome({"should_abstain": False, "abstained": False, "correct": True}) == "correct"
     assert outcome({"should_abstain": True}) is None
     assert mcnemar(0, 0) == 1.0 and abs(mcnemar(5, 0) - 0.0625) < 1e-9
+
+
+def test_v3_runs_cannot_overwrite_submitted_results():
+    import pytest
+    from evaluation.run_experiments import refuse_to_mix
+    default = "evaluation/results/runs.jsonl"
+    with pytest.raises(SystemExit):
+        refuse_to_mix(["hybrid_v3"], default, default, "hybrid_fy")
+    with pytest.raises(SystemExit):
+        refuse_to_mix(["agent"], default, default, "hybrid_v3")          # AGENT_RETRIEVAL_MODE=hybrid_v3
+    refuse_to_mix(["hybrid_fy", "agent"], default, default, "hybrid_fy")  # the original setup is unaffected
+    refuse_to_mix(["hybrid_v3"], "evaluation/results/runs_v3.jsonl", default, "hybrid_v3")

@@ -55,18 +55,17 @@ Read it with these limits: the held-out questions are mostly templated XBRL ques
 prior were designed after reading the 50 original questions; and a few questions can never be a hit because their gold
 text is not in the corpus in that form (the sweep report prints this as "Attainable").
 
-## Does better retrieval improve answers? (costs a few cents to a few dollars)
-Write to NEW files so the submitted results are never touched:
+## Does better retrieval improve answers? End-to-end runs with retrieval v3
+The submitted results (`evaluation/results/runs.jsonl`, `scored.jsonl`) are never modified: `run_experiments` refuses to
+write v3 runs there, and all v3 output goes to `runs_v3.jsonl` / `scored_v3.jsonl`.
 
-    python -m evaluation.run_experiments --questions evaluation/questions_eval50.json --fewshot evaluation/fewshot_examples.json \
-        --models gemini:gemini-3.8-flash,openai:gpt-6-luna --modes hybrid_v3 --out evaluation/results/runs_v3.jsonl
-    python -m evaluation.score_runs --runs evaluation/results/runs_v3.jsonl --out evaluation/results/scored_v3.jsonl --judge gemini:gemini-3.8-flash
-    python -m evaluation.compare_runs --a evaluation/results/scored.jsonl --b evaluation/results/scored_v3.jsonl \
-        --mode-a hybrid_fy --mode-b hybrid_v3 --model gemini:gemini-3.8-flash
+    bash scripts/run_retrieval_v3_experiments.sh 1       # RAG, rag_calc, rag_verified: Gemini + OpenAI (~10 min)
+    bash scripts/run_retrieval_v3_experiments.sh 2       # agent_nocritic, agent: Gemini + OpenAI (~1 h)
+    bash scripts/run_retrieval_v3_experiments.sh 3       # local Qwen3 4B (~1 h, free)
+    bash scripts/run_retrieval_v3_experiments.sh score   # grade + comparison against the submitted runs
 
-For the agent and the verified mode, set the retriever with an environment variable:
-
-    AGENT_RETRIEVAL_MODE=hybrid_v3 python -m evaluation.run_experiments ... --modes agent_nocritic,agent --out evaluation/results/runs_v3.jsonl
+Each stage is resumable. `direct` and `oracle` do not use retrieval, so they are not rerun. In the v3 file the mode names
+are the same as in the submitted file except plain RAG, which is `hybrid_v3` (submitted: `hybrid_fy`).
 
 ## A fresh held-out set for any further tuning
 The first held-out set was used once to confirm the selected configuration. If you tune further, treat it as development

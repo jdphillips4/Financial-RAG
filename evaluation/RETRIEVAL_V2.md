@@ -45,3 +45,31 @@ embedding model:
 - The synonym list and the table prior were chosen after reading these 50 questions. Pick the configuration on 40
   questions, then confirm on a fresh set (`generate_xbrl_questions` with another seed) before quoting it.
 - A "hit" needs a verbatim gold snippet in a retrieved chunk, so it understates retrieval (see the paper's Limitations).
+
+## Result so far
+Dev set (40 questions): hit@5 7 -> 28 (17.5% -> 70%). Held-out (100 questions, never used to choose anything): 27 -> 71
+(27% -> 71%, 45 gained / 1 lost, exact McNemar p < 0.001). The preset is `BEST_V2` (mode `hybrid_v3`): filter + clean +
+expand, fusion weights 0.8 BM25 / 0.2 vector, table prior x2.5.
+
+Read it with these limits: the held-out questions are mostly templated XBRL questions; the synonym list and the table
+prior were designed after reading the 50 original questions; and a few questions can never be a hit because their gold
+text is not in the corpus in that form (the sweep report prints this as "Attainable").
+
+## Does better retrieval improve answers? (costs a few cents to a few dollars)
+Write to NEW files so the submitted results are never touched:
+
+    python -m evaluation.run_experiments --questions evaluation/questions_eval50.json --fewshot evaluation/fewshot_examples.json \
+        --models gemini:gemini-3.8-flash,openai:gpt-6-luna --modes hybrid_v3 --out evaluation/results/runs_v3.jsonl
+    python -m evaluation.score_runs --runs evaluation/results/runs_v3.jsonl --out evaluation/results/scored_v3.jsonl --judge gemini:gemini-3.8-flash
+    python -m evaluation.compare_runs --a evaluation/results/scored.jsonl --b evaluation/results/scored_v3.jsonl \
+        --mode-a hybrid_fy --mode-b hybrid_v3 --model gemini:gemini-3.8-flash
+
+For the agent and the verified mode, set the retriever with an environment variable:
+
+    AGENT_RETRIEVAL_MODE=hybrid_v3 python -m evaluation.run_experiments ... --modes agent_nocritic,agent --out evaluation/results/runs_v3.jsonl
+
+## A fresh held-out set for any further tuning
+The first held-out set was used once to confirm the selected configuration. If you tune further, treat it as development
+data and confirm on the questions that are left:
+
+    python -m evaluation.make_heldout --exclude evaluation/questions_heldout.json --n 100 --out evaluation/questions_heldout2.json

@@ -28,7 +28,7 @@ def describe(c):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", default=None)
-    ap.add_argument("--config", default="BM25 only + table prior x2.5", help="a name from run_retrieval_sweep.CONFIGS")
+    ap.add_argument("--config", default="hybrid 0.8 BM25 / 0.2 vector + table prior x2.5", help="a name from run_retrieval_sweep.CONFIGS")
     ap.add_argument("--out", default=str(RESULTS_DIR / "retrieval_failures.md"))
     args = ap.parse_args()
     if args.config not in CONFIGS or CONFIGS[args.config] is None:
@@ -39,7 +39,8 @@ def main():
     chunks = load_chunks()
     hybrid = build_retrievers(["hybrid"])["hybrid"]
 
-    gold_types, near, far, lines, n_eval, n_miss = Counter(), 0, 0, [], 0, 0
+    gold_types, gold_sections, near, far, lines, n_eval, n_miss = Counter(), Counter(), 0, 0, [], 0, 0
+    unmatchable = []
     for q in questions:
         results = hybrid.search_v2(q["question"], top_k=100, **kw)
         m = retrieval_metrics(results, q)
@@ -49,6 +50,9 @@ def main():
         gold = gold_chunks_for(q, chunks)
         for g in gold:
             gold_types[g.get("chunk_type") or "?"] += 1
+            gold_sections[short(g.get("section"), 14)] += 1
+        if not gold:
+            unmatchable.append(q["id"])
         if m["hit@5"]:
             continue
         n_miss += 1
@@ -67,7 +71,9 @@ def main():
     head = [f"# Retrieval failures - {args.config}", "",
             f"{n_miss} of {n_eval} answerable questions miss the top 5. Of these, gold ranks 6-20 for {near} ('near': a better "
             f"ordering would fix them) and is outside the top 20 for {far} ('far': the candidate pool lacks it).",
-            f"Chunk type of all gold chunks: {dict(gold_types)}", ""]
+            f"Chunk type of all gold chunks: {dict(gold_types)}",
+            f"Section of all gold chunks: {dict(gold_sections.most_common(8))}",
+            f"Questions whose gold text is not in the corpus (cannot be hit by any configuration): {len(unmatchable)} - {', '.join(unmatchable) or 'none'}", ""]
     text = "\n".join(head + lines)
     open(args.out, "w", encoding="utf-8").write(text)
     print(text)

@@ -22,7 +22,7 @@ import statistics
 import time
 from math import sqrt
 
-from evaluation.common import RESULTS_DIR, build_retrievers, load_questions
+from evaluation.common import RESULTS_DIR, build_retrievers, load_questions, norm, question_targets, source_ok
 from evaluation.metrics import KS, retrieval_metrics
 
 # name -> kwargs for HybridRetriever.search_v2, or None for the original hybrid_fy (boost) retriever
@@ -102,11 +102,31 @@ def evaluate(configs, questions, hybrid):
     return rows, per_q, hits5, by_cat
 
 
-def report(title, rows, per_q, hits5, by_cat, out):
+def attainable(questions, chunks):
+    """Questions for which at least one gold snippet appears verbatim in some chunk of an acceptable filing.
+
+    A question whose gold text is not in the corpus in that form (for example a value stored as 19,409,000 when the
+    filing prints $19,409 in millions) cannot be a retrieval hit for ANY configuration, so it caps hit@k."""
+    bodies = [norm(c.get("text")) for c in chunks]
+    ok, missing = 0, []
+    for q in questions:
+        kind, targets = question_targets(q)
+        if kind != "snippet":
+            continue
+        found = any(source_ok(c, q.get("acceptable_sources")) and any(t in b for t in targets) for c, b in zip(chunks, bodies))
+        ok += found
+        if not found:
+            missing.append(q["id"])
+    return ok, missing
+
+
+def report(title, rows, per_q, hits5, by_cat, out, cap=None):
     base = rows[0]["config"]
     lines = [f"# {title}", "",
              "Gold passage in the top k, of %d answerable questions. hit@5 shows a 95%% Wilson interval; p is an exact paired "
              "McNemar test of hit@5 against the first row (gained/lost = questions the row hits that the baseline misses, and the reverse)." % rows[0]["n"], "",
+             *([f"Attainable: gold text appears in the corpus for {cap[0]} of {rows[0]['n']} questions, so hit@k cannot exceed {cap[0]}. "
+                f"No gold text found for: {', '.join(cap[1]) or 'none'}.", ""] if cap else []),
              "| configuration | hit@1 | hit@3 | hit@5 | hit@20 | full@5 | MRR | gained/lost vs baseline | p | ms/query |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
@@ -150,7 +170,9 @@ def main():
             continue
         chosen.append((name, kw))
     rows, per_q, hits5, by_cat = evaluate(chosen, questions, hybrid)
-    print("\n" + report("Retrieval sweep", rows, per_q, hits5, by_cat, args.out))
+    chunk_list = hybrid.bm25.chunks
+    cap = attainable(questions, chunk_list)
+    print("\n" + report("Retrieval sweep", rows, per_q, hits5, by_cat, args.out, cap))
 
     if args.confirm:
         # fixed rule, decided before looking at the held-out set: most hit@5, then highest MRR, then earliest in the list
@@ -161,7 +183,7 @@ def main():
         h_rows, h_per_q, h_hits5, h_cat = evaluate(pair, held, hybrid)
         out = args.out.replace("retrieval_sweep", "retrieval_heldout")
         out = out if out != args.out else args.out + "_heldout"
-        print("\n" + report(f"Held-out confirmation (selected on the dev set: {best['config']})", h_rows, h_per_q, h_hits5, h_cat, out))
+        print("\n" + report(f"Held-out confirmation (selected on the dev set: {best['config']})", h_rows, h_per_q, h_hits5, h_cat, out, attainable(held, chunk_list)))
 
 
 if __name__ == "__main__":

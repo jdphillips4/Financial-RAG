@@ -154,3 +154,25 @@ def test_top_k_does_not_change_the_ranking():
     ids5 = [c["chunk_id"] for c in r.search_v2("NVIDIA revenue fiscal 2023", top_k=5, table_boost=2.0)]
     ids20 = [c["chunk_id"] for c in r.search_v2("NVIDIA revenue fiscal 2023", top_k=20, table_boost=2.0)]
     assert ids5 == ids20[:5]
+
+
+def test_best_preset_matches_the_sweep_row():
+    from evaluation.run_retrieval_sweep import CONFIGS
+    from src.retrieval.hybrid_retriever import BEST_V2
+    assert CONFIGS["hybrid 0.8 BM25 / 0.2 vector + table prior x2.5"] == BEST_V2
+
+
+def test_attainable_flags_gold_text_missing_from_corpus():
+    from evaluation.run_retrieval_sweep import attainable
+    chunks = [{"chunk_id": "a", "ticker": "ADBE", "fiscal_year": 2023, "text": "Total revenue | $19,409 | $17,606"}]
+    present = {"id": "q1", "gold_evidence_snippets": ["Total revenue $19,409"]}
+    missing = {"id": "q2", "gold_evidence_snippets": ["19,409,000"]}      # value stored in dollars, filing prints millions
+    assert attainable([present, missing], chunks) == (1, ["q2"])
+
+
+def test_compare_runs_outcomes():
+    from evaluation.compare_runs import mcnemar, outcome
+    assert outcome({"should_abstain": False, "abstained": True}) == "declined"
+    assert outcome({"should_abstain": False, "abstained": False, "correct": True}) == "correct"
+    assert outcome({"should_abstain": True}) is None
+    assert mcnemar(0, 0) == 1.0 and abs(mcnemar(5, 0) - 0.0625) < 1e-9

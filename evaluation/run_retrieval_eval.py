@@ -23,6 +23,9 @@ def search(retrievers, mode, question, top_k):
         return retrievers["hybrid"].search(question, top_k=top_k, boost_fiscal_year=True)
     if mode == "hybrid_v2":
         return retrievers["hybrid"].search_v2(question, top_k=top_k)
+    if mode == "hybrid_v3":
+        from src.retrieval.hybrid_retriever import BEST_V2
+        return retrievers["hybrid"].search_v2(question, top_k=top_k, **BEST_V2)
     if mode == "hybrid_v2_rerank":
         return retrievers["hybrid"].search_v2(question, top_k=top_k, rerank=True)
     return retrievers[mode].search(question, top_k=top_k)

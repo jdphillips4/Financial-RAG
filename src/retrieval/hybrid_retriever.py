@@ -5,6 +5,10 @@ from src.retrieval.filters import parse_query_hints
 from src.retrieval.query import clean_query, expand_query, wants_figures
 
 
+# The configuration selected on the development questions (hit@5 28/40) and confirmed on 100 held-out questions.
+BEST_V2 = dict(vector_weight=0.2, keyword_weight=0.8, table_boost=2.5)
+
+
 class HybridRetriever:
     """Reciprocal-rank fusion of vector + BM25, with optional fiscal-year boost.
 

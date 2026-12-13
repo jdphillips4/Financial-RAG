@@ -24,7 +24,7 @@ from src.retrieval.filters import parse_company_hints
 from src.utils.run_logger import Timer
 
 ABSTAIN_TOKEN = "INSUFFICIENT_EVIDENCE"
-RETRIEVAL_MODES = {"vector", "bm25", "hybrid", "hybrid_fy", "hybrid_v2", "hybrid_v2_rerank"}
+RETRIEVAL_MODES = {"vector", "bm25", "hybrid", "hybrid_fy", "hybrid_v2", "hybrid_v2_rerank", "hybrid_v3"}
 AGENTIC_MODES = {}  # filled by src/agents/modes.py
 
 
@@ -142,6 +142,9 @@ class RAGPipeline:
             return self.retrievers["hybrid"].search(question, top_k=top_k, boost_fiscal_year=True)
         if mode == "hybrid_v2":
             return self.retrievers["hybrid"].search_v2(question, top_k=top_k)
+        if mode == "hybrid_v3":
+            from src.retrieval.hybrid_retriever import BEST_V2
+            return self.retrievers["hybrid"].search_v2(question, top_k=top_k, **BEST_V2)
         if mode == "hybrid_v2_rerank":
             return self.retrievers["hybrid"].search_v2(question, top_k=top_k, rerank=True)
         return self.retrievers[mode].search(question, top_k=top_k)

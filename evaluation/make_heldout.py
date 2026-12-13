@@ -23,10 +23,14 @@ def main():
     ap.add_argument("--fewshot", default="evaluation/fewshot_examples.json")
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--seed", type=int, default=11)
+    ap.add_argument("--exclude", action="append", default=[], metavar="FILE.json",
+                    help="also leave out the questions in this file (repeat); use it to build a second, fresh held-out set")
     ap.add_argument("--out", default="evaluation/questions_heldout.json")
     args = ap.parse_args()
 
     used = {q["id"] for q in load_questions(args.eval)}
+    for path in args.exclude:
+        used |= {q["id"] for q in load_questions(path)}
     fs = json.load(open(args.fewshot, encoding="utf-8"))
     fs = fs if isinstance(fs, list) else fs.get("examples", [])
     used_text = {(x.get("question") or "").strip() for x in fs}

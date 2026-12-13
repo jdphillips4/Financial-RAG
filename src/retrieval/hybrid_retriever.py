@@ -145,7 +145,7 @@ class HybridRetriever:
 
         Same output keys as `search`, plus `filter_level` (0 = all hints applied; higher = filter was relaxed).
         """
-        pool = pool or (max(top_k * 5, 50) if rerank else max(top_k * 3, 30))
+        pool = pool or (100 if rerank else 60)   # fixed, so top_k=5 is exactly the first 5 of top_k=20
         hints = parse_query_hints(query)
         q_dense = clean_query(query) if clean else query
         q_sparse = expand_query(q_dense) if expand else q_dense

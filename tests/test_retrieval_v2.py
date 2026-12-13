@@ -147,3 +147,10 @@ def test_table_boost_promotes_table_chunks_for_figure_questions_only():
 def test_wants_figures():
     assert wants_figures("What was Adobe's FY2022 operating margin?")
     assert not wants_figures("What drove operating margin change as of FY22 for AMD?")
+
+
+def test_top_k_does_not_change_the_ranking():
+    r = retriever(boost_id="NVDA_2023_9")
+    ids5 = [c["chunk_id"] for c in r.search_v2("NVIDIA revenue fiscal 2023", top_k=5, table_boost=2.0)]
+    ids20 = [c["chunk_id"] for c in r.search_v2("NVIDIA revenue fiscal 2023", top_k=20, table_boost=2.0)]
+    assert ids5 == ids20[:5]

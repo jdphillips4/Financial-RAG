@@ -1,0 +1,3690 @@
+[
+ {
+  "id": "xq_ADBE_030",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's operating margin in fiscal 2023, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "34.3%",
+  "gold_numeric": {
+   "value": 34.26,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "6,650,000",
+   "19,409,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_AMD_027",
+  "ticker": "AMD",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did AMD's net income change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "-35.3% (decrease)",
+  "gold_numeric": {
+   "value": -35.3,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "854",
+   "1,320"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_AMZN_001",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's total revenue in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$469,822 million",
+  "gold_numeric": {
+   "value": 469822.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "469,822"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "id": "xq_MSFT_015",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's diluted earnings per share in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$11.80 per diluted share",
+  "gold_numeric": {
+   "value": 11.8,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "11.80"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_NVDA_017",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's research and development expense in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "research and development expense",
+  "metric_key": "rd_expense",
+  "gold_answer": "$8,675 million",
+  "gold_numeric": {
+   "value": 8675.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "8,675"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept ResearchAndDevelopmentExpense"
+ },
+ {
+  "id": "xq_QCOM_020",
+  "ticker": "QCOM",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Qualcomm's total revenue change between fiscal 2023 and fiscal 2024?",
+  "category": "calculation",
+  "gold_answer": "8.8% (increase)",
+  "gold_numeric": {
+   "value": 8.77,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "38,962",
+   "35,820"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_ADBE_027",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's gross margin in fiscal 2023, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "87.9%",
+  "gold_numeric": {
+   "value": 87.87,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "17,055,000",
+   "19,409,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_AMD_010",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's operating income in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$3,648 million",
+  "gold_numeric": {
+   "value": 3648.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "3,648"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_AMZN_010",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's net income in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$33,364 million",
+  "gold_numeric": {
+   "value": 33364.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "33,364"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_MSFT_004",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's operating income in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$83,383 million",
+  "gold_numeric": {
+   "value": 83383.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "83,383"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_NVDA_032",
+  "ticker": "NVDA",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's operating margin in fiscal 2024, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "54.1%",
+  "gold_numeric": {
+   "value": 54.12,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "32,972",
+   "60,922"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_QCOM_003",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's total revenue in fiscal 2025?",
+  "category": "reported_fact",
+  "fiscal_year": 2025,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$44,284 million",
+  "gold_numeric": {
+   "value": 44284.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "44,284"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept Revenues"
+ },
+ {
+  "id": "xq_ADBE_011",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's operating income in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$6,098 million",
+  "gold_numeric": {
+   "value": 6098.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "6,098,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_AMD_012",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's operating income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$401 million",
+  "gold_numeric": {
+   "value": 401.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "401"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_AMZN_009",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's operating income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$36,852 million",
+  "gold_numeric": {
+   "value": 36852.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "36,852"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_MSFT_009",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's net income in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$88,136 million",
+  "gold_numeric": {
+   "value": 88136.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "88,136"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_NVDA_021",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's diluted earnings per share in fiscal 2025?",
+  "category": "reported_fact",
+  "fiscal_year": 2025,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$2.94 per diluted share",
+  "gold_numeric": {
+   "value": 2.94,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "2.94"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_QCOM_002",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's total revenue in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$38,962 million",
+  "gold_numeric": {
+   "value": 38962.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "38,962"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept Revenues"
+ },
+ {
+  "id": "xq_ADBE_013",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's net income in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$4,822 million",
+  "gold_numeric": {
+   "value": 4822.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "4,822,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_AMD_030",
+  "ticker": "AMD",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's gross margin in fiscal 2023, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "46.1%",
+  "gold_numeric": {
+   "value": 46.12,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "10,460",
+   "22,680"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_AMZN_016",
+  "ticker": "AMZN",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Amazon's total revenue change between fiscal 2020 and fiscal 2021?",
+  "category": "calculation",
+  "gold_answer": "21.7% (increase)",
+  "gold_numeric": {
+   "value": 21.7,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "469,822",
+   "386,064"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_MSFT_014",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's diluted earnings per share in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$9.68 per diluted share",
+  "gold_numeric": {
+   "value": 9.68,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "9.68"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_NVDA_029",
+  "ticker": "NVDA",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's gross margin in fiscal 2024, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "72.7%",
+  "gold_numeric": {
+   "value": 72.72,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "44,301",
+   "60,922"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_QCOM_025",
+  "ticker": "QCOM",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's operating margin in fiscal 2023, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "21.7%",
+  "gold_numeric": {
+   "value": 21.74,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "7,788",
+   "35,820"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_ADBE_004",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's cost of revenue in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$1,865 million",
+  "gold_numeric": {
+   "value": 1865.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "1,865,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfRevenue"
+ },
+ {
+  "id": "xq_AMD_009",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's gross profit in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "gross profit",
+  "metric_key": "gross_profit",
+  "gold_answer": "$10,460 million",
+  "gold_numeric": {
+   "value": 10460.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "10,460"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept GrossProfit"
+ },
+ {
+  "id": "xq_AMZN_018",
+  "ticker": "AMZN",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Amazon's total revenue change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "11.8% (increase)",
+  "gold_numeric": {
+   "value": 11.83,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "574,785",
+   "513,983"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_MSFT_002",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's gross profit in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "gross profit",
+  "metric_key": "gross_profit",
+  "gold_answer": "$146,052 million",
+  "gold_numeric": {
+   "value": 146052.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "146,052"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept GrossProfit"
+ },
+ {
+  "id": "xq_NVDA_033",
+  "ticker": "NVDA",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's operating margin in fiscal 2025, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "62.4%",
+  "gold_numeric": {
+   "value": 62.42,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "81,453",
+   "130,497"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_QCOM_007",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's operating income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$7,788 million",
+  "gold_numeric": {
+   "value": 7788.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "7,788"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_ADBE_012",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's operating income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$6,650 million",
+  "gold_numeric": {
+   "value": 6650.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "6,650,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_AMD_021",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's diluted earnings per share in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$0.53 per diluted share",
+  "gold_numeric": {
+   "value": 0.53,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "0.53"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_AMZN_013",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's diluted earnings per share in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$3.24 per diluted share",
+  "gold_numeric": {
+   "value": 3.24,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "3.24"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_MSFT_013",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's diluted earnings per share in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$9.65 per diluted share",
+  "gold_numeric": {
+   "value": 9.65,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "9.65"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_NVDA_030",
+  "ticker": "NVDA",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's gross margin in fiscal 2025, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "75.0%",
+  "gold_numeric": {
+   "value": 74.99,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "97,858",
+   "130,497"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_QCOM_008",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's operating income in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$10,071 million",
+  "gold_numeric": {
+   "value": 10071.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "10,071"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_ADBE_029",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's operating margin in fiscal 2022, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "34.6%",
+  "gold_numeric": {
+   "value": 34.64,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "6,098,000",
+   "17,606,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_AMD_011",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's operating income in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$1,264 million",
+  "gold_numeric": {
+   "value": 1264.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "1,264"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_AMZN_014",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's diluted earnings per share in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$-0.27 per diluted share",
+  "gold_numeric": {
+   "value": -0.27,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "-0.27"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_MSFT_005",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's operating income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$88,523 million",
+  "gold_numeric": {
+   "value": 88523.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "88,523"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_NVDA_020",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's diluted earnings per share in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$1.19 per diluted share",
+  "gold_numeric": {
+   "value": 1.19,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "1.19"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_QCOM_001",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's total revenue in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$35,820 million",
+  "gold_numeric": {
+   "value": 35820.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "35,820"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept Revenues"
+ },
+ {
+  "id": "xq_ADBE_001",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's total revenue in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$15,785 million",
+  "gold_numeric": {
+   "value": 15785.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "15,785,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept Revenues"
+ },
+ {
+  "id": "xq_AMD_001",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's total revenue in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$16,434 million",
+  "gold_numeric": {
+   "value": 16434.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "16,434"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "id": "xq_AMZN_019",
+  "ticker": "AMZN",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Amazon's net income change between fiscal 2020 and fiscal 2021?",
+  "category": "calculation",
+  "gold_answer": "56.4% (increase)",
+  "gold_numeric": {
+   "value": 56.41,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "33,364",
+   "21,331"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_MSFT_012",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's research and development expense in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "research and development expense",
+  "metric_key": "rd_expense",
+  "gold_answer": "$29,510 million",
+  "gold_numeric": {
+   "value": 29510.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "29,510"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept ResearchAndDevelopmentExpense"
+ },
+ {
+  "id": "xq_NVDA_022",
+  "ticker": "NVDA",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did NVIDIA's total revenue change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "0.2% (increase)",
+  "gold_numeric": {
+   "value": 0.22,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "26,974",
+   "26,914"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_QCOM_017",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's diluted earnings per share in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$8.97 per diluted share",
+  "gold_numeric": {
+   "value": 8.97,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "8.97"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_ADBE_016",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's diluted earnings per share in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$10.02 per diluted share",
+  "gold_numeric": {
+   "value": 10.02,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "10.02"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_AMD_003",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's total revenue in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$22,680 million",
+  "gold_numeric": {
+   "value": 22680.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "22,680"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "id": "xq_AMZN_002",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's total revenue in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$513,983 million",
+  "gold_numeric": {
+   "value": 513983.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "513,983"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "id": "xq_MSFT_001",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's gross profit in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "gross profit",
+  "metric_key": "gross_profit",
+  "gold_answer": "$135,620 million",
+  "gold_numeric": {
+   "value": 135620.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "135,620"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept GrossProfit"
+ },
+ {
+  "id": "xq_NVDA_008",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's gross profit in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "gross profit",
+  "metric_key": "gross_profit",
+  "gold_answer": "$44,301 million",
+  "gold_numeric": {
+   "value": 44301.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "44,301"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept GrossProfit"
+ },
+ {
+  "id": "xq_QCOM_012",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's net income in fiscal 2025?",
+  "category": "reported_fact",
+  "fiscal_year": 2025,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$5,541 million",
+  "gold_numeric": {
+   "value": 5541.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "5,541"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_ADBE_005",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's cost of revenue in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$2,165 million",
+  "gold_numeric": {
+   "value": 2165.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "2,165,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfRevenue"
+ },
+ {
+  "id": "xq_AMD_023",
+  "ticker": "AMD",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did AMD's total revenue change between fiscal 2021 and fiscal 2022?",
+  "category": "calculation",
+  "gold_answer": "43.6% (increase)",
+  "gold_numeric": {
+   "value": 43.61,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "23,601",
+   "16,434"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_AMZN_023",
+  "ticker": "AMZN",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's operating margin in fiscal 2022, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "2.4%",
+  "gold_numeric": {
+   "value": 2.38,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "12,248",
+   "513,983"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_MSFT_017",
+  "ticker": "MSFT",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Microsoft's net income change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "-0.5% (decrease)",
+  "gold_numeric": {
+   "value": -0.52,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "72,361",
+   "72,738"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_NVDA_007",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's gross profit in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "gross profit",
+  "metric_key": "gross_profit",
+  "gold_answer": "$15,356 million",
+  "gold_numeric": {
+   "value": 15356.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "15,356"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept GrossProfit"
+ },
+ {
+  "id": "xq_QCOM_022",
+  "ticker": "QCOM",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Qualcomm's net income change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "-44.1% (decrease)",
+  "gold_numeric": {
+   "value": -44.09,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "7,232",
+   "12,936"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_ADBE_026",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's gross margin in fiscal 2022, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "87.7%",
+  "gold_numeric": {
+   "value": 87.7,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "15,441,000",
+   "17,606,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_AMD_005",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's cost of revenue in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$12,998 million",
+  "gold_numeric": {
+   "value": 12998.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "12,998"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfGoodsAndServicesSold"
+ },
+ {
+  "id": "xq_AMZN_004",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's cost of revenue in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$272,344 million",
+  "gold_numeric": {
+   "value": 272344.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "272,344"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfGoodsAndServicesSold"
+ },
+ {
+  "id": "xq_MSFT_011",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's research and development expense in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "research and development expense",
+  "metric_key": "rd_expense",
+  "gold_answer": "$27,195 million",
+  "gold_numeric": {
+   "value": 27195.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "27,195"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept ResearchAndDevelopmentExpense"
+ },
+ {
+  "id": "xq_NVDA_027",
+  "ticker": "NVDA",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did NVIDIA's net income change between fiscal 2024 and fiscal 2025?",
+  "category": "calculation",
+  "gold_answer": "144.9% (increase)",
+  "gold_numeric": {
+   "value": 144.89,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "72,880",
+   "29,760"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_QCOM_010",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's net income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$7,232 million",
+  "gold_numeric": {
+   "value": 7232.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "7,232"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_ADBE_020",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Adobe's total revenue change between fiscal 2021 and fiscal 2022?",
+  "category": "calculation",
+  "gold_answer": "11.5% (increase)",
+  "gold_numeric": {
+   "value": 11.54,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "17,606,000",
+   "15,785,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_AMD_016",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's research and development expense in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "research and development expense",
+  "metric_key": "rd_expense",
+  "gold_answer": "$2,845 million",
+  "gold_numeric": {
+   "value": 2845.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "2,845"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept ResearchAndDevelopmentExpense"
+ },
+ {
+  "id": "xq_AMZN_005",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's cost of revenue in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$288,831 million",
+  "gold_numeric": {
+   "value": 288831.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "288,831"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfGoodsAndServicesSold"
+ },
+ {
+  "id": "xq_MSFT_008",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's net income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$72,361 million",
+  "gold_numeric": {
+   "value": 72361.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "72,361"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_NVDA_019",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's diluted earnings per share in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$0.17 per diluted share",
+  "gold_numeric": {
+   "value": 0.17,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "0.17"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_QCOM_004",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's cost of revenue in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$15,869 million",
+  "gold_numeric": {
+   "value": 15869.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "15,869"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfRevenue"
+ },
+ {
+  "id": "xq_ADBE_014",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's net income in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$4,756 million",
+  "gold_numeric": {
+   "value": 4756.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "4,756,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_AMD_024",
+  "ticker": "AMD",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did AMD's total revenue change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "-3.9% (decrease)",
+  "gold_numeric": {
+   "value": -3.9,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "22,680",
+   "23,601"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_AMZN_011",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's net income in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$-2,722 million",
+  "gold_numeric": {
+   "value": -2722.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "-2,722"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_MSFT_006",
+  "ticker": "MSFT",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Microsoft's operating income in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$109,433 million",
+  "gold_numeric": {
+   "value": 109433.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "109,433"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "MSFT",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_NVDA_024",
+  "ticker": "NVDA",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did NVIDIA's total revenue change between fiscal 2024 and fiscal 2025?",
+  "category": "calculation",
+  "gold_answer": "114.2% (increase)",
+  "gold_numeric": {
+   "value": 114.2,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "130,497",
+   "60,922"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_QCOM_009",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's operating income in fiscal 2025?",
+  "category": "reported_fact",
+  "fiscal_year": 2025,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$12,355 million",
+  "gold_numeric": {
+   "value": 12355.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "12,355"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_ADBE_002",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's total revenue in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$17,606 million",
+  "gold_numeric": {
+   "value": 17606.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "17,606,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept Revenues"
+ },
+ {
+  "id": "fb_01279",
+  "ticker": "AMD",
+  "fb_id": "financebench_id_01279",
+  "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?",
+  "category": "calculation",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_answer": "In 2022, AMD brought in the most cashflow from Operations",
+  "gold_numeric": null,
+  "gold_evidence_snippets": [
+   "year ended december 31, 2022 december 25, 2021 december 26, 2020 (in millions) cash flows from operating activities: net income $1,320 $3,162 $2,490 adjustments to reconcile net income to net cash provided by operating activities: depreciation and amortization 4,174 407"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   }
+  ],
+  "gold_chunk_ids": [],
+  "gold_source": "financebench",
+  "fb_evidence_text": [
+   "Advanced Micro Devices, Inc.\nConsolidated Statements of Cash Flows\nYear Ended\nDecember 31,\n2022\nDecember 25,\n2021\nDecember 26,\n2020\n(In millions)\nCash flows from operating activities:\nNet income\n$\n1,320 \n$\n3,162 \n$\n2,490 \nAdjustments to reconcile net income to net cash provided by operating activities:\nDepreciation and amortization\n4,174 \n407 \n312 \nStock-based compensation\n1,081 \n379 \n274 \nAmortization of debt discount and issuance costs\n \n5 \n14 \nAmortization of operating lease right-of-use assets\n88 \n56 \n42 \nAmortization of inventory fair value adjustment\n189 \n \n \nLoss on debt redemption, repurchase and conversion\n \n7 \n54 \nLoss on sale or disposal of property and equipment\n16 \n34 \n33 \nDeferred income taxes\n(1,505)\n308 \n(1,223)\n(Gains) losses on equity investments, net\n62 \n(56)\n(2)\nOther\n(14)\n(7)\n8 \nChanges in operating assets and liabilities:\nAccounts receivable, net\n(1,091)\n(640)\n(219)\nInventories\n(1,401)\n(556)\n(417)\nReceivables from related parties\n(13)\n8 \n10 \nPrepaid expenses and other assets\n(1,197)\n(920)\n(231)\nPayables to related parties\n379 \n7 \n(135)\nAccounts payable\n931 \n801 \n(513)\nAccrued liabilities and other\n546 \n526 \n574 \nNet cash provided by operating activities\n3,565 \n3,521 \n1,071 \nCash flows from investing activities:\nPurchases of property and equipment\n(450)\n(301)\n(294)\nPurchases of short-term investments\n(2,667)\n(2,056)\n(850)\nProceeds from maturity of short-term investments\n4,310 \n1,678 \n192 \nCash received from acquisition of Xilinx\n2,366 \n \n \nAcquisition of Pensando, net of cash acquired\n(1,544)\n \n \nOther\n(16)\n(7)\n \nNet cash provided by (used in) investing activities\n1,999 \n(686)\n(952)\nCash flows from financing activities:\nProceeds from debt, net of issuance costs\n991 \n \n200 \nRepayment of debt\n(312)\n \n(200)\nProceeds from sales of common stock through employee equity plans\n167 \n104 \n85 \nRepurchases of common stock\n(3,702)\n(1,762)\n \nCommon stock repurchases for tax withholding on employee equity plans\n(406)\n(237)\n(78)\nOther\n(2)\n \n(1)\nNet cash (used in) provided by financing activities\n(3,264)\n(1,895)\n6 \nNet increase in cash and cash equivalents\n2,300 \n940 \n125 \nCash and cash equivalents at beginning of year\n2,535 \n1,595 \n1,470 \nCash and cash equivalents at end of year\n$\n4,835 \n$\n2,535 \n$\n1,595"
+  ],
+  "verified": false,
+  "annotator": "financebench",
+  "needs_review": false,
+  "scoring_notes": "FinanceBench reference answer; free-text answers need the LLM judge."
+ },
+ {
+  "id": "xq_AMZN_012",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's net income in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "net income",
+  "metric_key": "net_income",
+  "gold_answer": "$30,425 million",
+  "gold_numeric": {
+   "value": 30425.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "30,425"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept NetIncomeLoss"
+ },
+ {
+  "id": "xq_NVDA_005",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's cost of revenue in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$16,621 million",
+  "gold_numeric": {
+   "value": 16621.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "16,621"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfRevenue"
+ },
+ {
+  "id": "xq_QCOM_014",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's research and development expense in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "research and development expense",
+  "metric_key": "rd_expense",
+  "gold_answer": "$8,893 million",
+  "gold_numeric": {
+   "value": 8893.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "8,893"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept ResearchAndDevelopmentExpense"
+ },
+ {
+  "id": "xq_ADBE_023",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Adobe's net income change between fiscal 2021 and fiscal 2022?",
+  "category": "calculation",
+  "gold_answer": "-1.4% (decrease)",
+  "gold_numeric": {
+   "value": -1.37,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "4,756,000",
+   "4,822,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_AMD_008",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's gross profit in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "gross profit",
+  "metric_key": "gross_profit",
+  "gold_answer": "$10,603 million",
+  "gold_numeric": {
+   "value": 10603.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "10,603"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept GrossProfit"
+ },
+ {
+  "id": "xq_AMZN_015",
+  "ticker": "AMZN",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Amazon's diluted earnings per share in fiscal 2023?",
+  "category": "reported_fact",
+  "fiscal_year": 2023,
+  "metric_label": "diluted earnings per share",
+  "metric_key": "diluted_eps",
+  "gold_answer": "$2.90 per diluted share",
+  "gold_numeric": {
+   "value": 2.9,
+   "unit": "usd",
+   "tolerance_rel": null,
+   "tolerance_abs": 0.011
+  },
+  "gold_evidence_snippets": [
+   "2.90"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept EarningsPerShareDiluted"
+ },
+ {
+  "id": "xq_NVDA_009",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's gross profit in fiscal 2025?",
+  "category": "reported_fact",
+  "fiscal_year": 2025,
+  "metric_label": "gross profit",
+  "metric_key": "gross_profit",
+  "gold_answer": "$97,858 million",
+  "gold_numeric": {
+   "value": 97858.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "97,858"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept GrossProfit"
+ },
+ {
+  "id": "xq_QCOM_005",
+  "ticker": "QCOM",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's cost of revenue in fiscal 2024?",
+  "category": "reported_fact",
+  "fiscal_year": 2024,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$17,060 million",
+  "gold_numeric": {
+   "value": 17060.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "17,060"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfRevenue"
+ },
+ {
+  "id": "xq_ADBE_024",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Adobe's net income change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "14.1% (increase)",
+  "gold_numeric": {
+   "value": 14.13,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "5,428,000",
+   "4,756,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_AMD_002",
+  "ticker": "AMD",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was AMD's total revenue in fiscal 2022?",
+  "category": "reported_fact",
+  "fiscal_year": 2022,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$23,601 million",
+  "gold_numeric": {
+   "value": 23601.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "23,601"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "id": "xq_AMZN_021",
+  "ticker": "AMZN",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Amazon's net income change between fiscal 2022 and fiscal 2023?",
+  "category": "calculation",
+  "gold_answer": "-1217.7% (decrease)",
+  "gold_numeric": {
+   "value": -1217.74,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "30,425",
+   "-2,722"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_NVDA_006",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's cost of revenue in fiscal 2025?",
+  "category": "reported_fact",
+  "fiscal_year": 2025,
+  "metric_label": "cost of revenue",
+  "metric_key": "cost_of_revenue",
+  "gold_answer": "$32,639 million",
+  "gold_numeric": {
+   "value": 32639.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "32,639"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept CostOfRevenue"
+ },
+ {
+  "id": "xq_QCOM_027",
+  "ticker": "QCOM",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Qualcomm's operating margin in fiscal 2025, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "27.9%",
+  "gold_numeric": {
+   "value": 27.9,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "12,355",
+   "44,284"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "xq_ADBE_010",
+  "ticker": "ADBE",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's operating income in fiscal 2021?",
+  "category": "reported_fact",
+  "fiscal_year": 2021,
+  "metric_label": "operating income",
+  "metric_key": "operating_income",
+  "gold_answer": "$5,802 million",
+  "gold_numeric": {
+   "value": 5802.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "5,802,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "XBRL concept OperatingIncomeLoss"
+ },
+ {
+  "id": "xq_AMD_026",
+  "ticker": "AMD",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did AMD's net income change between fiscal 2021 and fiscal 2022?",
+  "category": "calculation",
+  "gold_answer": "-58.3% (decrease)",
+  "gold_numeric": {
+   "value": -58.25,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "1,320",
+   "3,162"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_AMZN_020",
+  "ticker": "AMZN",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Amazon's net income change between fiscal 2021 and fiscal 2022?",
+  "category": "calculation",
+  "gold_answer": "-108.2% (decrease)",
+  "gold_numeric": {
+   "value": -108.16,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "-2,722",
+   "33,364"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "AMZN",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_NVDA_003",
+  "ticker": "NVDA",
+  "difficulty": "easy",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was NVIDIA's total revenue in fiscal 2025?",
+  "category": "reported_fact",
+  "fiscal_year": 2025,
+  "metric_label": "total revenue",
+  "metric_key": "revenue",
+  "gold_answer": "$130,497 million",
+  "gold_numeric": {
+   "value": 130497.0,
+   "unit": "usd_millions",
+   "tolerance_rel": 0.005,
+   "tolerance_abs": null
+  },
+  "gold_evidence_snippets": [
+   "130,497"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "NVDA",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "XBRL concept Revenues"
+ },
+ {
+  "id": "xq_QCOM_021",
+  "ticker": "QCOM",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "By what percentage did Qualcomm's total revenue change between fiscal 2024 and fiscal 2025?",
+  "category": "calculation",
+  "gold_answer": "13.7% (increase)",
+  "gold_numeric": {
+   "value": 13.66,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "44,284",
+   "38,962"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2024
+   },
+   {
+    "ticker": "QCOM",
+    "filing_type": "10-K",
+    "fiscal_year": 2025
+   }
+  ],
+  "scoring_notes": "Needs both years' figures; percent change computed from XBRL values."
+ },
+ {
+  "id": "xq_ADBE_028",
+  "ticker": "ADBE",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_source": "sec_xbrl_companyfacts",
+  "verified": true,
+  "annotator": "xbrl",
+  "gold_chunk_ids": [],
+  "question": "What was Adobe's operating margin in fiscal 2021, as a percentage of revenue?",
+  "category": "calculation",
+  "gold_answer": "36.8%",
+  "gold_numeric": {
+   "value": 36.76,
+   "unit": "percent",
+   "tolerance_abs": 0.3
+  },
+  "gold_evidence_snippets": [
+   "5,802,000",
+   "15,785,000"
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2021
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   },
+   {
+    "ticker": "ADBE",
+    "filing_type": "10-K",
+    "fiscal_year": 2023
+   }
+  ],
+  "scoring_notes": "Ratio of two XBRL figures; the filing may also state the margin directly."
+ },
+ {
+  "id": "fb_00995",
+  "ticker": "AMD",
+  "fb_id": "financebench_id_00995",
+  "question": "What are the major products and services that AMD sells as of FY22?",
+  "category": "reported_fact",
+  "difficulty": "medium",
+  "should_abstain": false,
+  "gold_answer": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+  "gold_numeric": null,
+  "gold_evidence_snippets": [
+   "embedded cpus, gpus, apus, fpgas, and adaptive soc products. from time to time, we may also sell or license portions of our intellectual property (ip) portfolio."
+  ],
+  "acceptable_sources": [
+   {
+    "ticker": "AMD",
+    "filing_type": "10-K",
+    "fiscal_year": 2022
+   }
+  ],
+  "gold_chunk_ids": [],
+  "gold_source": "financebench",
+  "fb_evidence_text": [
+   "Overview\nWe are a global semiconductor company primarily offering:\n\nserver microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and\nAdaptive System-on-Chip (SoC) products for data centers;\n\nCPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers;\n\ndiscrete GPUs, and semi-custom SoC products and development services; and\n\nembedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio."
+  ],
+  "verified": false,
+  "annotator": "financebench",
+  "needs_review": false,
+  "scoring_notes": "FinanceBench reference answer; free-text answers need the LLM judge."
+ }
+]

@@ -24,11 +24,13 @@ hit@5 went 7 -> 24 of 40 with filter + clean + expand + table prior x2.5; filter
 hybrid (14), and the cross-encoder did not help (13) and is ~20x slower. These were chosen on the same 40 questions
 they are reported on, so treat them as development numbers and confirm on the held-out set below.
 
-## Protocol: choose, freeze, confirm
-    python -m evaluation.run_retrieval_sweep --questions evaluation/questions_eval50.json          # choose (dev set)
-    python -m evaluation.make_heldout                                                               # 100 fresh questions
-    python -m evaluation.run_retrieval_sweep --questions evaluation/questions_heldout.json \
-        --only "BM25 only + table prior x4" --out evaluation/results/retrieval_heldout              # confirm, once
+## Protocol: choose, freeze, confirm (one command)
+    python -m evaluation.make_heldout
+    python -m evaluation.run_retrieval_sweep --questions evaluation/questions_eval50.json --confirm evaluation/questions_heldout.json
+
+The sweep picks the best configuration on the 50-question set by a fixed rule (most hit@5, then highest MRR, then the
+earlier one in the list), then runs only that configuration and the baseline on the held-out questions and writes
+`evaluation/results/retrieval_heldout.md`. Quote the held-out number.
 
 ## Run (no API cost)
     python -m evaluation.run_retrieval_sweep --questions evaluation/questions_eval50.json

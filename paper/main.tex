@@ -12,7 +12,7 @@
 
 % ---- links: fill in the video URL before submitting ----
 \newcommand{\repourl}{https://github.com/jdphillips4/Financial-RAG}
-\newcommand{\videourl}{VIDEO-LINK-GOES-HERE}
+\newcommand{\videourl}{https://drive.google.com/file/d/1lSDhgtCpGU0tsgL-9Aomt2qTUGJnSVO7/view?usp=sharing}
 
 \begin{document}
 
@@ -20,8 +20,8 @@
 
 \author{\IEEEauthorblockN{Jordan Phillips}
 \IEEEauthorblockA{CMPE 258, San Jos\'e State University\\
-Code: \href{\repourl}{\texttt{github.com/jdphillips4/Financial-RAG}} \quad
-Video demo: \href{\videourl}{\texttt{\videourl}}}}
+Code: \href{\repourl}{\texttt{github.com/jdphillips4/Financial-RAG}}\\
+Video demo: \href{\videourl}{\texttt{drive.google.com/file/d/1lSDhgtCpGU0tsgL-9Aomt2qTUGJnSVO7}}}}
 
 \maketitle
 
@@ -263,7 +263,7 @@ The calculator tool had no effect on plain RAG. The critic did not improve accur
 \item \emph{Verifier coverage.} Only eight metrics can be checked in code. Balance-sheet and cash-flow items such as debt or free cash flow cannot be verified, so questions on them end in refusals.
 \item \emph{Retrieval was not tuned.} One configuration (top five, MiniLM, 180-word chunks) served all models, and the oracle gap says it limits every result.
 \item \emph{Models and cost.} Three models; Qwen was not run as an agent and its timings come from a laptop. Gemini's price is an unverified introductory rate and costs are token counts times list prices.
-\item \emph{Gold evidence.} It is matched from verbatim snippets, and four questions have none.
+\item \emph{Gold evidence.} It is matched from verbatim snippets, and four questions have none. A retrieval hit means a top-five chunk contains a gold snippet, so a different passage that states the same figure counts as a miss: of the 8 questions plain RAG answered correctly with Gemini, 4 had no gold snippet in the top five (the answer came from another passage or from memory). The 17.5\% hit rate therefore understates how often answer-bearing text is retrieved, although the gap to the gold-evidence condition (8 versus 29 correct) remains. With 40 questions, 7 hits has a 95\% Wilson interval of about 9--32\%.
 \end{itemize}
 
 \section{Conclusion and Future Work}

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Final report | [`paper/main.pdf`](paper/main.pdf) (LaTeX source in [`paper/`](paper/)) |
-| Video demo | VIDEO-LINK-GOES-HERE |
+| Video demo | https://drive.google.com/file/d/1lSDhgtCpGU0tsgL-9Aomt2qTUGJnSVO7/view?usp=sharing |
 | Code | this repository |
 
 **Research question.** Can claim-level evidence verification stop an assistant for SEC 10-K questions from giving plausible but unsupported financial answers, and what does it cost in correct answers, money and time?
